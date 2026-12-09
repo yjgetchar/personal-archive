@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Small Talk — 2026 AI 패러다임 오버뷰</title>
+  <style>
+    :root {
+      --k-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --k-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --k-bg:
+        radial-gradient(ellipse 75% 44% at 50% 0%, rgba(41, 151, 255, 0.24), transparent 62%),
+        radial-gradient(circle at 86% 88%, rgba(88, 86, 214, 0.16), transparent 48%),
+        #000000;
+      --k-surface: rgba(18, 20, 26, 0.92);
+      --k-surface-2: rgba(28, 31, 40, 0.88);
+      --k-fg: #f5f5f7;
+      --k-muted: #a1a1a6;
+      --k-subtle: #6e6e73;
+      --k-border: rgba(255, 255, 255, 0.12);
+      --k-accent: #2997ff;
+      --k-accent-soft: rgba(41, 151, 255, 0.16);
+      --k-green: #30d158;
+      --k-green-soft: rgba(48, 209, 88, 0.16);
+      --k-amber: #ff9f0a;
+      --k-purple: #bf5af2;
+      --k-bar-bg: rgba(10, 10, 14, 0.84);
+      --k-shadow: 0 36px 96px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --k-code-bg: rgba(0, 0, 0, 0.52);
+    }
+    body.light-stage {
+      --k-bg:
+        radial-gradient(ellipse 75% 44% at 50% 0%, rgba(0, 113, 227, 0.12), transparent 60%),
+        linear-gradient(180deg, #f5f7fc 0%, #edf1f8 100%);
+      --k-surface: #ffffff;
+      --k-surface-2: #f4f6fa;
+      --k-fg: #1d1d1f;
+      --k-muted: #515154;
+      --k-subtle: #86868b;
+      --k-border: rgba(0, 0, 0, 0.10);
+      --k-accent: #0071e3;
+      --k-accent-soft: rgba(0, 113, 227, 0.10);
+      --k-green: #248a3d;
+      --k-green-soft: rgba(52, 199, 89, 0.14);
+      --k-amber: #c2410c;
+      --k-purple: #7c3aed;
+      --k-bar-bg: rgba(255, 255, 255, 0.82);
+      --k-shadow: 0 24px 64px rgba(0, 0, 0, 0.10);
+      --k-code-bg: #141720;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: var(--k-font);
+      background: var(--k-bg);
+      color: var(--k-fg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      letter-spacing: -0.012em;
+    }
+
+    /* Top Bar */
+    .shell-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 20px; background: var(--k-bar-bg); border-bottom: 1px solid var(--k-border);
+      backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+      z-index: 20; flex-shrink: 0;
+    }
+    .shell-brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; min-width: 0; }
+    .shell-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .k-progress { height: 3px; width: 100%; background: var(--k-border); flex-shrink: 0; }
+    .k-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158); transition: width 0.28s ease; }
+
+    /* Main Viewport */
+    .shell-body { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }
+    .stage-scroll {
+      flex: 1; min-width: 0; overflow-y: auto; touch-action: pan-y;
+      padding: clamp(16px, 2.8vw, 36px) clamp(16px, 3.8vw, 56px);
+      display: flex; align-items: flex-start; justify-content: center;
+    }
+    #slide-mount {
+      width: 100%; max-width: 1200px; margin: auto 0;
+      background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 24px;
+      padding: clamp(22px, 3.2vw, 42px); box-shadow: var(--k-shadow);
+      backdrop-filter: saturate(160%) blur(24px); -webkit-backdrop-filter: saturate(160%) blur(24px);
+    }
+    #slide-mount.anim-next { animation: kSlideNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-mount.anim-prev { animation: kSlidePrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes kSlideNext { from { opacity: 0; transform: translateX(22px) scale(0.992); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes kSlidePrev { from { opacity: 0; transform: translateX(-22px) scale(0.992); } to { opacity: 1; transform: translateX(0) scale(1); } }
+
+    /* Keynote Motion Kit (declarative stagger, fade-up, SVG draw) */
+    [data-anim] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--anim-delay, 0ms);
+    }
+    [data-anim="scale"] { transform: scale(0.96) translateY(8px); }
+    [data-anim="fade"] { transform: none; }
+    .k-motion-ready [data-anim] { opacity: 1; transform: none; }
+    .k-meter-track { height: 11px; border-radius: 999px; background: rgba(130, 140, 160, 0.18); overflow: hidden; }
+    .k-meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158); transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Shared Keynote Slide Typography & Utility Components */
+    .slide-root { display: flex; flex-direction: column; gap: 18px; }
+    .k-head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .k-eyebrow { font-family: var(--k-mono); font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em; color: var(--k-accent); text-transform: uppercase; }
+    .k-slide-num { font-family: var(--k-mono); font-size: 11.5px; font-weight: 700; color: var(--k-subtle); }
+    .k-title {
+      margin: 0; font-size: clamp(24px, 3.1vw, 40px); font-weight: 800; line-height: 1.2; letter-spacing: -0.028em;
+      background: linear-gradient(180deg, #ffffff 24%, #9ec8ff 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    body.light-stage .k-title { background: none; color: #1d1d1f; }
+    .k-sub { margin: 0; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.62; color: var(--k-muted); }
+    .k-callout {
+      padding: 13px 16px; border-radius: 12px; border-left: 4px solid var(--k-accent);
+      background: var(--k-accent-soft); font-size: 13.2px; line-height: 1.62; color: var(--k-fg);
+    }
+    .k-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: clamp(13.5px, 1.18vw, 15.2px); line-height: 1.68; color: var(--k-muted); }
+    .k-list strong { color: var(--k-fg); }
+    .k-code-inline { font-family: var(--k-mono); font-size: 0.88em; padding: 1px 6px; border-radius: 5px; background: var(--k-accent-soft); color: var(--k-accent); }
+    .k-code-block {
+      margin: 0; padding: 13px 15px; border-radius: 11px; background: var(--k-code-bg);
+      border: 1px solid var(--k-border); font-family: var(--k-mono); font-size: 11.8px; line-height: 1.62;
+      color: #e2e8f0; overflow-x: auto; white-space: pre;
+    }
+
+    .k-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-block-size: 32px; padding: 6px 13px; border-radius: 9px;
+      border: 1px solid var(--k-border); background: var(--k-surface-2); color: var(--k-fg);
+      font-family: var(--k-font); font-size: 12.4px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .k-btn:hover { transform: translateY(-1px); border-color: var(--k-accent); }
+    .k-btn:focus-visible, .k-tab:focus-visible, .k-card-btn:focus-visible { outline: 2.5px solid var(--k-accent); outline-offset: 2px; }
+    .k-btn:disabled { opacity: 0.38; cursor: default; transform: none; }
+    .k-btn-primary { background: var(--k-accent); color: #ffffff; border-color: transparent; }
+    .k-btn-soft { background: var(--k-accent-soft); color: var(--k-accent); border-color: rgba(41, 151, 255, 0.30); }
+    .k-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent);
+    }
+    .k-pill-green { background: var(--k-green-soft); color: var(--k-green); }
+
+    .k-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .k-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .k-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .k-grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 860px) {
+      .k-grid-2, .k-grid-3 { grid-template-columns: 1fr; }
+      .k-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .k-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .k-card {
+      padding: 16px 18px; border-radius: 14px; background: var(--k-surface-2);
+      border: 1px solid var(--k-border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .k-card-btn {
+      text-align: left; padding: 14px 15px; border-radius: 13px; background: var(--k-surface-2);
+      border: 1.5px solid var(--k-border); color: var(--k-fg); font: inherit; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+    }
+    .k-card-btn:hover { transform: translateY(-1px); border-color: var(--k-accent); }
+    .k-card-btn[aria-selected="true"] { border-color: var(--k-accent); background: var(--k-accent-soft); box-shadow: inset 0 -3px 0 var(--k-accent); }
+
+    .k-tablist { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--k-border); padding-bottom: 2px; }
+    .k-tab {
+      position: relative; flex: none; border: none; background: transparent; color: var(--k-muted);
+      padding: 9px 14px 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 8px 8px 0 0;
+    }
+    .k-tab:hover { background: var(--k-surface-2); color: var(--k-fg); }
+    .k-tab[aria-selected="true"] { color: var(--k-accent); }
+    .k-tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 8px 0 8px; border-bottom: 3px solid var(--k-accent); }
+
+    .k-svg-box { padding: 14px; border-radius: 14px; background: var(--k-surface-2); border: 1px solid var(--k-border); overflow-x: auto; }
+    .k-svg-box svg { display: block; width: 100%; height: auto; max-height: 270px; }
+    .k-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .k-table th, .k-table td { padding: 10px 13px; border-bottom: 1px solid var(--k-border); text-align: left; line-height: 1.55; }
+    .k-table th { background: var(--k-surface-2); font-weight: 700; color: var(--k-muted); font-size: 12px; }
+    .k-kpi-num { font-size: clamp(22px, 2.4vw, 31px); font-weight: 800; letter-spacing: -0.03em; color: var(--k-accent); line-height: 1.15; }
+    .k-qa { padding: 12px 15px; border-radius: 12px; background: var(--k-surface-2); border: 1px solid var(--k-border); }
+    .k-qa summary { cursor: pointer; font-weight: 700; font-size: 13.6px; }
+    .k-qa p { margin: 8px 0 0; font-size: 12.8px; color: var(--k-muted); line-height: 1.62; }
+
+    /* Drawers & Overview */
+    .side-drawer {
+      width: 340px; flex-shrink: 0; border-left: 1px solid var(--k-border); background: var(--k-surface);
+      padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .side-drawer[hidden] { display: none; }
+    @media (max-width: 960px) {
+      .side-drawer { position: absolute; inset: 0 0 0 auto; z-index: 15; width: min(340px, 90vw); box-shadow: -14px 0 40px rgba(0,0,0,0.45); }
+    }
+    .overview-layer {
+      position: absolute; inset: 0; z-index: 18; padding: 28px; overflow-y: auto;
+      background: rgba(6, 9, 18, 0.90); backdrop-filter: blur(14px);
+    }
+    .overview-layer[hidden] { display: none; }
+    .overview-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .ov-tile {
+      text-align: left; padding: 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.07); color: #f5f5f7; font: inherit; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .ov-tile.active { border-color: #2997ff; background: rgba(41,151,255,0.22); }
+
+    /* Bottom HUD */
+    .shell-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 20px; background: var(--k-bar-bg); border-top: 1px solid var(--k-border);
+      backdrop-filter: saturate(180%) blur(24px); flex-shrink: 0;
+    }
+
+    /* Print / Landscape PDF Support (1 slide per page in standalone bundle) */
+    #print-all-slides { display: none; }
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { overflow: visible !important; height: auto !important; background: #ffffff !important; color: #1d1d1f !important; }
+      .shell-bar, .k-progress, .shell-body, .shell-hud { display: none !important; }
+      #print-all-slides { display: block !important; }
+      .print-slide-page {
+        page-break-after: always; break-after: page;
+        padding: 14px 18px; border: 1px solid #d1d5db; border-radius: 12px; margin-bottom: 12px;
+        background: #ffffff; color: #1d1d1f;
+      }
+      .print-slide-page .k-title { background: none !important; color: #111827 !important; }
+      .print-slide-page [data-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .print-slide-meta { font-family: monospace; font-size: 10px; color: #0071e3; font-weight: 700; margin-bottom: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #slide-mount, #slide-mount.anim-next, #slide-mount.anim-prev { animation: none !important; }
+      [data-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .k-progress-fill, .k-btn, .k-card-btn, .k-meter-fill { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell-bar">
+    <div class="shell-brand">
+      <span style="color:var(--k-accent);">🎬</span>
+      <span id="deck-title-bar">AI Small Talk</span>
+    </div>
+    <div class="shell-controls">
+      <span id="timer-display" style="font-family:var(--k-mono); font-size:12px; font-weight:700; padding:4px 9px; border-radius:7px; background:var(--k-surface-2); border:1px solid var(--k-border);">00:00</span>
+      <button type="button" class="k-btn" id="btn-timer" aria-label="타이머 일시정지">⏸</button>
+      <button type="button" class="k-btn" id="btn-overview">⊞ 목차 (G)</button>
+      <button type="button" class="k-btn" id="btn-notes">🗒️ 노트 (S)</button>
+      <button type="button" class="k-btn" id="btn-refs">📚 출처 (R)</button>
+      <button type="button" class="k-btn" id="btn-theme">☀️ 밝은 무대</button>
+      <button type="button" class="k-btn" id="btn-fs">⛶ 전체화면 (F)</button>
+    </div>
+  </header>
+  <div class="k-progress"><div class="k-progress-fill" id="progress-fill"></div></div>
+
+  <div class="shell-body">
+    <main class="stage-scroll" id="stage-scroll">
+      <div id="slide-mount" aria-live="polite">불러오는 중...</div>
+    </main>
+
+    <aside class="side-drawer" id="notes-drawer" hidden aria-label="발표자 노트">
+      <div class="k-head-row">
+        <strong style="font-size:13.5px; color:var(--k-accent);">🗒️ 발표자 노트 (notes.md)</strong>
+        <button type="button" class="k-btn" style="min-block-size:26px; padding:2px 8px; font-size:11px;" id="btn-notes-close">닫기</button>
+      </div>
+      <div id="notes-body" style="font-size:13.2px; line-height:1.72; white-space:pre-line; color:var(--k-fg);"></div>
+      <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--k-border);">
+        <div style="font-size:11px; font-weight:700; color:var(--k-subtle); margin-bottom:4px;">다음 슬라이드</div>
+        <div id="next-preview" style="font-size:12.5px; font-weight:700; color:var(--k-muted);"></div>
+      </div>
+    </aside>
+
+    <aside class="side-drawer" id="refs-drawer" hidden aria-label="참고 출처">
+      <div class="k-head-row">
+        <strong style="font-size:13.5px; color:var(--k-accent);">📚 참고 자료 (references.md)</strong>
+        <button type="button" class="k-btn" style="min-block-size:26px; padding:2px 8px; font-size:11px;" id="btn-refs-close">닫기</button>
+      </div>
+      <div id="refs-body" style="font-size:12.6px; line-height:1.7; color:var(--k-muted); overflow-wrap:anywhere;"></div>
+    </aside>
+
+    <div class="overview-layer" id="overview-layer" hidden>
+      <div style="max-width:1140px; margin:0 auto 16px; display:flex; justify-content:space-between; align-items:center; color:#fff;">
+        <strong style="font-size:16px;">⊞ 전체 슬라이드 목차 (클릭해 바로 이동)</strong>
+        <button type="button" class="k-btn" id="btn-overview-close">✕ 닫기</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <footer class="shell-hud">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="k-btn" id="btn-prev">← 이전</button>
+      <span id="slide-counter" style="font-family:var(--k-mono); font-size:13px; font-weight:800; padding:0 8px;">01 / 12</span>
+      <button type="button" class="k-btn k-btn-primary" id="btn-next">다음 →</button>
+    </div>
+    <div style="font-size:11.5px; color:var(--k-subtle);">단축키 · ← / → / Space 이동 · G 목차 · S 발표자 노트 · R 출처 · T 밝은/어두운 무대 · F 전체화면</div>
+  </footer>
+
+  <!-- STANDALONE_INJECT_SLOT -->
+
+  <script>
+    (async function bootSlidePack() {
+      const standalone = window.__STANDALONE_SEMINAR__ || null;
+      let manifest = null;
+      let notesMd = '';
+      let refsMd = '';
+      const slideCache = new Map();
+
+      function parseNotesBySlide(md) {
+        const out = {};
+        if (!md) return out;
+        const parts = md.split(/(?:^|\n)##\s+(?:Slide\s*)?(\d+)[^\n]*\n/);
+        for (let i = 1; i < parts.length - 1; i += 2) {
+          out[Number(parts[i])] = parts[i + 1].trim();
+        }
+        return out;
+      }
+
+      function renderMarkdownLite(md) {
+        const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return esc(md)
+          .replace(/^### (.+)$/gm, '<h4 style="margin:12px 0 4px; color:var(--k-fg);">$1</h4>')
+          .replace(/^## (.+)$/gm, '<h3 style="margin:14px 0 6px; color:var(--k-accent);">$1</h3>')
+          .replace(/^# (.+)$/gm, '<h2 style="margin:0 0 8px; color:var(--k-fg); font-size:16px;">$1</h2>')
+          .replace(/\*\*([^*\n]+)\*\*/g, '<strong style="color:var(--k-fg);">$1</strong>')
+          .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--k-accent);">$1 ↗</a>')
+          .replace(/\n/g, '<br>');
+      }
+
+      if (standalone) {
+        manifest = standalone.manifest;
+        notesMd = standalone.notes_md || '';
+        refsMd = standalone.references_md || '';
+        Object.entries(standalone.slides_html || {}).forEach(([k, v]) => slideCache.set(k, v));
+      } else {
+        manifest = await fetch('seminar.json', { cache: 'no-store' }).then(r => r.json());
+        try { notesMd = await fetch('notes.md', { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')); } catch {}
+        try { refsMd = await fetch('references.md', { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')); } catch {}
+      }
+
+      const slides = manifest.slides || [];
+      const notesMap = parseNotesBySlide(notesMd);
+      document.title = manifest.title || 'Seminar';
+      document.getElementById('refs-body').innerHTML = renderMarkdownLite(refsMd || '등록된 참고 자료가 없습니다.');
+
+      let curIdx = 0;
+      const hashNum = parseInt((location.hash || '').replace('#', ''), 10);
+      if (Number.isFinite(hashNum) && hashNum >= 1 && hashNum <= slides.length) curIdx = hashNum - 1;
+
+      let timerSec = 0, timerOn = true;
+      setInterval(() => {
+        if (!timerOn) return;
+        timerSec += 1;
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+      }, 1000);
+
+      async function loadSlideHtml(sl) {
+        if (slideCache.has(sl.file)) return slideCache.get(sl.file);
+        const resp = await fetch(sl.file, { cache: 'no-store' });
+        const text = await resp.text();
+        slideCache.set(sl.file, text);
+        return text;
+      }
+
+      function executeMountedScripts(container) {
+        const scripts = [...container.querySelectorAll('script')];
+        scripts.forEach(old => {
+          const fresh = document.createElement('script');
+          fresh.textContent = `(function(root){\n${old.textContent}\n})(document.getElementById('slide-mount'));`;
+          old.replaceWith(fresh);
+        });
+      }
+
+      const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function runKeynoteMotion(container) {
+        container.classList.remove('k-motion-ready');
+        const items = [...container.querySelectorAll('[data-anim]')];
+        items.forEach((el, idx) => {
+          const customDelay = el.dataset.delay ? Number(el.dataset.delay) : idx * 55;
+          el.style.setProperty('--anim-delay', `${Math.min(customDelay, 420)}ms`);
+        });
+        if (prefersReducedMotion()) {
+          container.classList.add('k-motion-ready');
+          return;
+        }
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            container.classList.add('k-motion-ready');
+          });
+        });
+
+        // Smooth numeric counters ([data-count-to])
+        container.querySelectorAll('[data-count-to]').forEach(el => {
+          const target = parseFloat(el.dataset.countTo);
+          if (!Number.isFinite(target)) return;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = Number(el.dataset.decimals || 0);
+          const duration = 680;
+          const start = performance.now();
+          const tick = now => {
+            if (!container.contains(el)) return;
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = target * eased;
+            el.textContent = prefix + (decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString()) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+
+        // Smooth SVG path stroke draw ([data-draw-svg])
+        container.querySelectorAll('[data-draw-svg]').forEach(path => {
+          if (typeof path.getTotalLength !== 'function') return;
+          try {
+            const len = path.getTotalLength();
+            path.style.strokeDasharray = `${len}`;
+            path.style.strokeDashoffset = `${len}`;
+            path.getBoundingClientRect();
+            path.style.transition = 'stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+            path.style.strokeDashoffset = '0';
+          } catch {}
+        });
+      }
+
+      let prevIdx = -1;
+      async function renderSlide(idx) {
+        if (typeof window.__slideCleanup === 'function') {
+          try { window.__slideCleanup(); } catch {}
+          window.__slideCleanup = null;
+        }
+        const nextIdx = Math.max(0, Math.min(idx, slides.length - 1));
+        const direction = prevIdx >= 0 && nextIdx < prevIdx ? 'prev' : 'next';
+        prevIdx = nextIdx;
+        curIdx = nextIdx;
+        const sl = slides[curIdx];
+        const mount = document.getElementById('slide-mount');
+        const html = await loadSlideHtml(sl);
+
+        // Directional Keynote transition + declarative motion kit
+        mount.classList.remove('anim-next', 'anim-prev', 'k-motion-ready');
+        void mount.offsetWidth;
+        mount.innerHTML = html;
+        mount.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+        executeMountedScripts(mount);
+        runKeynoteMotion(mount);
+
+        const total = slides.length;
+        document.getElementById('deck-title-bar').textContent = `${manifest.title} (${curIdx + 1}/${total})`;
+        document.getElementById('slide-counter').textContent = `${String(curIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        document.getElementById('progress-fill').style.width = `${((curIdx + 1) / total) * 100}%`;
+        document.getElementById('btn-prev').disabled = curIdx <= 0;
+        document.getElementById('btn-next').disabled = curIdx >= total - 1;
+        document.getElementById('notes-body').textContent = notesMap[curIdx + 1] || sl.notes || '작성된 발표자 노트가 없습니다.';
+        const next = slides[curIdx + 1];
+        document.getElementById('next-preview').textContent = next ? `${curIdx + 2}. ${next.title}` : '마지막 슬라이드입니다.';
+        document.getElementById('stage-scroll').scrollTop = 0;
+
+        if (!standalone) history.replaceState(null, '', `#${curIdx + 1}`);
+        renderOverviewGrid();
+      }
+
+      function renderOverviewGrid() {
+        const grid = document.getElementById('overview-grid');
+        grid.innerHTML = slides.map((s, i) => `
+          <button type="button" class="ov-tile ${i === curIdx ? 'active' : ''}" data-go="${i}">
+            <span style="font-family:var(--k-mono); font-size:11px; color:#64d2ff; font-weight:800;">SLIDE ${String(i + 1).padStart(2, '0')} · ${s.eyebrow || ''}</span>
+            <strong style="font-size:14px; line-height:1.35;">${s.title}</strong>
+            <span style="font-size:11px; opacity:0.7;">${s.file}</span>
+          </button>
+        `).join('');
+      }
+
+      const notesDrawer = document.getElementById('notes-drawer');
+      const refsDrawer = document.getElementById('refs-drawer');
+      const ovLayer = document.getElementById('overview-layer');
+
+      document.getElementById('btn-prev').onclick = () => renderSlide(curIdx - 1);
+      document.getElementById('btn-next').onclick = () => renderSlide(curIdx + 1);
+      document.getElementById('btn-timer').onclick = e => { timerOn = !timerOn; e.currentTarget.textContent = timerOn ? '⏸' : '▶'; };
+      document.getElementById('btn-notes').onclick = () => { refsDrawer.hidden = true; notesDrawer.hidden = !notesDrawer.hidden; };
+      document.getElementById('btn-notes-close').onclick = () => { notesDrawer.hidden = true; };
+      document.getElementById('btn-refs').onclick = () => { notesDrawer.hidden = true; refsDrawer.hidden = !refsDrawer.hidden; };
+      document.getElementById('btn-refs-close').onclick = () => { refsDrawer.hidden = true; };
+      document.getElementById('btn-overview').onclick = () => { ovLayer.hidden = !ovLayer.hidden; };
+      document.getElementById('btn-overview-close').onclick = () => { ovLayer.hidden = true; };
+      document.getElementById('overview-grid').onclick = e => {
+        const tile = e.target.closest('[data-go]');
+        if (!tile) return;
+        ovLayer.hidden = true;
+        renderSlide(Number(tile.dataset.go));
+      };
+      document.getElementById('btn-theme').onclick = e => {
+        const light = document.body.classList.toggle('light-stage');
+        e.currentTarget.textContent = light ? '🌙 시네마 다크' : '☀️ 밝은 무대';
+      };
+      document.getElementById('btn-fs').onclick = () => {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+        else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      };
+
+      window.addEventListener('keydown', e => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.target.closest('input, textarea, select')) return;
+        const onCtrl = e.target.closest('button, a, summary, [role="tab"]');
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); renderSlide(curIdx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(curIdx - 1); }
+        else if (e.key === ' ' && !onCtrl) { e.preventDefault(); renderSlide(curIdx + 1); }
+        else if (e.key === 'Home') { e.preventDefault(); renderSlide(0); }
+        else if (e.key === 'End') { e.preventDefault(); renderSlide(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'g') { e.preventDefault(); ovLayer.hidden = !ovLayer.hidden; }
+        else if (e.key.toLowerCase() === 's') { e.preventDefault(); refsDrawer.hidden = true; notesDrawer.hidden = !notesDrawer.hidden; }
+        else if (e.key.toLowerCase() === 'r') { e.preventDefault(); notesDrawer.hidden = true; refsDrawer.hidden = !refsDrawer.hidden; }
+        else if (e.key.toLowerCase() === 't') { e.preventDefault(); document.getElementById('btn-theme').click(); }
+        else if (e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('btn-fs').click(); }
+        else if (e.key === 'Escape') { ovLayer.hidden = true; }
+      });
+
+      let tx = null, ty = null;
+      const stageEl = document.getElementById('stage-scroll');
+      stageEl.addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+      stageEl.addEventListener('touchend', e => {
+        if (tx === null || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+        tx = ty = null;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) renderSlide(curIdx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      await renderSlide(curIdx);
+    })();
+  </script>
+</body>
+</html>

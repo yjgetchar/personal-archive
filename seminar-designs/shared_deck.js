@@ -123,6 +123,9 @@
     if (!root) return;
 
     function renderWidget(s) {
+      if (s.type === 'html-slide' && s.html) {
+        return `<div class="sd-html-host">${s.html}</div>`;
+      }
       const d = s.data || {};
       const u1 = safeUrl(s.linkUrl), u2 = safeUrl(s.secondaryLinkUrl);
       if (s.type === 'hero-link') {
@@ -317,7 +320,7 @@
       const folderView = `
         <section class="sd-folder-grid">
           <article class="sd-deck-card is-featured">
-            <div class="sd-row-between"><span class="sd-badge">🎯 기본 세미나 · 9 Slides</span><span class="sd-mono-accent">${esc(deck.duration)}</span></div>
+            <div class="sd-row-between"><span class="sd-badge">🎯 기본 세미나 · ${slides.length} Slides</span><span class="sd-mono-accent">${esc(deck.duration)}</span></div>
             <h2>${esc(deck.title)}</h2>
             <p class="sd-muted">${esc(deck.description)}</p>
             <div class="sd-btn-row">
@@ -345,19 +348,22 @@
           <span>${esc(sl.title)}</span>
         </button>`).join('');
 
+      const isHtmlPack = s.type === 'html-slide' && Boolean(s.html);
       const presentView = `
         <div class="sd-workspace ${state.notesOpen ? 'has-notes' : ''}">
           <aside class="sd-rail" aria-label="슬라이드 목록">${slideRails}</aside>
           <main class="sd-stage">
             <div class="sd-stage-card">
-              <div class="sd-row-between">
-                <span class="sd-eyebrow">${esc(s.eyebrow || `SLIDE ${state.slideIdx + 1}`)}</span>
-                <span class="sd-mono-accent">${String(state.slideIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>
-              </div>
-              <h1 class="sd-title">${esc(s.title)}</h1>
-              ${s.subtitle ? `<p class="sd-subtitle">${rich(s.subtitle)}</p>` : ''}
-              <div class="sd-widget-area">${renderWidget(s)}</div>
-              ${s.callout ? `<div class="sd-callout">${rich(s.callout)}</div>` : ''}
+              ${isHtmlPack ? `<div class="sd-widget-area">${renderWidget(s)}</div>` : `
+                <div class="sd-row-between">
+                  <span class="sd-eyebrow">${esc(s.eyebrow || `SLIDE ${state.slideIdx + 1}`)}</span>
+                  <span class="sd-mono-accent">${String(state.slideIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>
+                </div>
+                <h1 class="sd-title">${esc(s.title)}</h1>
+                ${s.subtitle ? `<p class="sd-subtitle">${rich(s.subtitle)}</p>` : ''}
+                <div class="sd-widget-area">${renderWidget(s)}</div>
+                ${s.callout ? `<div class="sd-callout">${rich(s.callout)}</div>` : ''}
+              `}
             </div>
             <footer class="sd-hud">
               <div class="sd-btn-row">
@@ -373,6 +379,11 @@
           ${state.notesOpen ? `<aside class="sd-notes"><strong>🗒️ 발표자 노트</strong><p>${esc(s.speakerNotes || '')}</p></aside>` : ''}
         </div>`;
 
+      if (typeof window.__slideCleanup === 'function') {
+        try { window.__slideCleanup(); } catch {}
+        window.__slideCleanup = null;
+      }
+
       root.innerHTML = `
         <header class="sd-topbar">
           <div class="sd-brand">
@@ -387,6 +398,14 @@
         </header>
         <div class="sd-body-wrap">${state.mode === 'folder' ? folderView : presentView}</div>
       `;
+
+      const htmlHost = root.querySelector('.sd-html-host');
+      if (htmlHost) {
+        [...htmlHost.querySelectorAll('script')].forEach(old => {
+          try { new Function('root', old.textContent || '')(htmlHost); } catch {}
+          old.remove();
+        });
+      }
     }
 
     root.addEventListener('click', e => {

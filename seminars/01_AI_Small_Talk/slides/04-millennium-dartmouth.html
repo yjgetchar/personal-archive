@@ -1,0 +1,100 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">04 · DEEP DIVE — 1956 TO 2026</span>
+    <span class="k-slide-num">04 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">70년의 수미상관: 다트머스에서 탄생한 AI, 수학의 정점에 서다</h1>
+  <p class="k-sub" data-anim="up">1956년 ‘Artificial Intelligence’가 명명된 바로 그 대학에서 70년 뒤 수학과 박사 모집이 중단되기까지 — 6개의 결정적 변곡점을 따라가 봅니다.</p>
+
+  <div class="k-grid-6" role="tablist" aria-label="1956–2026 변곡점 타임라인" id="s04-track" data-anim="up"></div>
+
+  <div class="k-card" id="s04-panel" role="tabpanel" data-anim="up" style="gap:12px;"></div>
+
+  <div class="k-callout" data-anim="up">
+    <strong>정확한 팩트체크 기준</strong>: 클레이 수학연구소(CMI) 공식 밀레니엄 상금은 학술지 게재 후 <strong>2년 동료 검증</strong>이 필요하며, 다트머스 수학과 모집 중단에는 대학 $50M 예산 감축·내부 재정비도 함께 작용했습니다(재학생 지원 유지). 중요한 것은 <strong>“형식 증명기 + AI 스웜”</strong>이 연구의 기본 게임 규칙을 바꿨다는 사실입니다.
+  </div>
+</section>
+
+<script>
+  const milestones = [
+    {
+      year: '1956', tag: '탄생', title: '다트머스 워크숍',
+      metric: '‘Artificial Intelligence’ 명명',
+      summary: '존 매카시·마빈 민스키·클로드 섀넌 등이 다트머스 대학에 모여 인간의 논리 추론과 수학 증명을 기계로 구현하는 AI 분야를 공식 출범했습니다.',
+      impact: '기계 지능 연구의 공식 출발점 — “수학적 논리 추론”이 AI의 첫 번째 꿈이었습니다.',
+    },
+    {
+      year: '1997', tag: '탐색', title: 'IBM Deep Blue',
+      metric: '초당 2억 수 탐색 · 체스 챔피언 승리',
+      summary: '가리 카스파로프를 꺾으며 규칙이 닫힌 게임 영역에서 기계의 탐색 능력이 인간 최고수를 넘어섰음을 증명했습니다.',
+      impact: '닫힌 규칙 공간(Closed Rules)에서의 연산 우위 확립.',
+    },
+    {
+      year: '2016', tag: '직관', title: 'DeepMind AlphaGo',
+      metric: '강화학습 + 몬테카를로 트리 탐색',
+      summary: '인간 고유 영역으로 여겨졌던 바둑의 직관과 형세 판단을 딥러닝 + 강화학습으로 돌파했습니다.',
+      impact: '명시적 규칙 없이 보상 신호만으로 초인적 전략을 학습.',
+    },
+    {
+      year: '2022', tag: '언어', title: 'ChatGPT 대중화',
+      metric: '출시 2개월 만에 MAU 1억 명',
+      summary: '대규모 언어 모델(LLM)이 일반 대중의 손에 들어가며 코딩·글쓰기·번역·리서치의 기본 인터페이스가 대화형으로 전환됐습니다.',
+      impact: '자연어가 곧 프로그래밍 인터페이스가 되는 시대의 개막.',
+    },
+    {
+      year: '2026.09', tag: '수학 정점', title: '밀레니엄 난제 스웜 돌파',
+      metric: '10,000 에이전트 × 88시간 · Lean 검증',
+      summary: 'OpenAI 스웜의 나비에-스토크스 특이점 증명 제안과 Levent Alpöge × Claude의 리만 가설 Lean 형식화 돌파구가 연달아 공개되며 수학계 전체를 흔들었습니다.',
+      impact: 'AI + 형식 증명기(Lean)가 “인간 직관 단독”에서 “기계 검증 협업”으로 수학 연구 방식을 재편.',
+    },
+    {
+      year: '2026.11', tag: '제도 변화', title: '다트머스 수학과 PhD 중단',
+      metric: '64년 만에 2027–28 신입생 모집 중단',
+      summary: 'AI가 태어난 다트머스 대학이 64년 이어온 수학과 박사 신입생 모집을 일시 중단($50M 예산·내부 재검토 + AI 연구 전환과 맞물림)하며 학계에 상징적 질문을 던졌습니다.',
+      impact: '“지식을 암기·계산하는 훈련”에서 “문제를 정의하고 AI 검증을 지휘하는 훈련”으로 교육의 축 이동.',
+    },
+  ];
+
+  let idx = 5;
+  const track = root.querySelector('#s04-track');
+  const panel = root.querySelector('#s04-panel');
+
+  function render() {
+    track.innerHTML = milestones.map((m, i) => `
+      <button type="button" role="tab" class="k-card-btn" aria-selected="${i === idx}" data-i="${i}" style="padding:11px 12px;">
+        <span style="font-family:var(--k-mono); font-size:11px; font-weight:800; color:var(--k-accent);">${m.year}</span>
+        <strong style="font-size:12.6px; line-height:1.35;">${m.title}</strong>
+      </button>
+    `).join('');
+
+    const m = milestones[idx];
+    panel.innerHTML = `
+      <div class="k-head-row">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="k-pill">${m.year} · ${m.tag}</span>
+          <strong style="font-size:19px;">${m.title}</strong>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="k-btn" id="s04-prev" ${idx <= 0 ? 'disabled' : ''}>← 이전 시대</button>
+          <button type="button" class="k-btn k-btn-soft" id="s04-next" ${idx >= milestones.length - 1 ? 'disabled' : ''}>다음 시대 →</button>
+        </div>
+      </div>
+      <div style="font-size:14px; font-weight:700; color:var(--k-accent);">핵심 지표 · ${m.metric}</div>
+      <div style="font-size:14.2px; line-height:1.72; color:var(--k-fg);">${m.summary}</div>
+      <div style="padding:10px 14px; border-radius:10px; background:var(--k-green-soft); color:var(--k-green); font-size:13px; font-weight:700;">
+        ✦ 패러다임 변화: ${m.impact}
+      </div>
+    `;
+
+    panel.querySelector('#s04-prev').onclick = () => { if (idx > 0) { idx -= 1; render(); } };
+    panel.querySelector('#s04-next').onclick = () => { if (idx < milestones.length - 1) { idx += 1; render(); } };
+  }
+
+  track.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    idx = Number(b.dataset.i);
+    render();
+  });
+  render();
+</script>

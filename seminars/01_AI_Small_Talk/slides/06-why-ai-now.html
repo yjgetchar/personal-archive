@@ -1,0 +1,82 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">06 · WHY WE MUST UNDERSTAND AI NOW</span>
+    <span class="k-slide-num">06 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">이제 우리는 AI를 ‘사용법’이 아니라 ‘구조적 문해력’으로 알아야 한다</h1>
+  <p class="k-sub" data-anim="up">모델 이름이나 프롬프트 요령의 유통기한은 6개월입니다. 직군에 상관없이 AI가 일하는 구조를 이해해야 변화의 속도에 끌려가지 않고 레버리지를 잡을 수 있습니다.</p>
+
+  <div class="k-tablist" role="tablist" aria-label="직군별 AI 문해력 관점" id="s06-tabs" data-anim="up"></div>
+  <div class="k-card" id="s06-panel" role="tabpanel" data-anim="up" style="gap:14px;"></div>
+
+  <ul class="k-list" data-anim="up">
+    <li><strong>유통기한 6개월 vs 5년</strong>: 특정 툴 버튼 위치는 6개월 뒤 바뀌지만, <strong>컨텍스트 · 도구 연결(MCP) · 절차(SKILL) · 검증 루프(Harness)</strong> 원리는 모델이 바뀌어도 그대로 남습니다.</li>
+    <li><strong>Part 2 예고</strong>: 지금부터 70년 AI 역사부터 최신 <strong>5단계 엔지니어링 진화(Prompt→Graph)</strong>와 <strong>MCP·SKILL·HARNESS</strong>를 한 번에 정리합니다.</li>
+  </ul>
+</section>
+
+<script>
+  const personas = [
+    {
+      icon: '🧭',
+      role: '기획 · 운영 · 비즈니스 실무자',
+      headline: '“프롬프트 한 줄 사용자”에서 “업무 플레이북(SKILL) 설계자”로',
+      shift: '보고서·데이터 취합·CS 분류를 매번 채팅으로 시키는 대신, 사내 정책과 체크리스트를 담은 재사용 가능한 <strong>업무 스킬과 자동화 흐름</strong>을 정의하는 역할로 이동합니다.',
+      gap: 'AI의 컨텍스트 한계와 할루시네이션 원인을 모르면 “AI는 못 믿겠다”며 수작업에 머물거나, 반대로 무검증 결과물을 배포하는 양극단에 빠집니다.',
+      action: '내가 매주 반복하는 문서·취합 업무 1가지를 골라 <strong>입력 → 판단 기준 → 출력 양식 → 금지 규칙</strong>을 1페이지 마크다운(SKILL 초안)으로 적어보기.',
+    },
+    {
+      icon: '💻',
+      role: '소프트웨어 엔지니어',
+      headline: '“코드 타이핑 생산자”에서 “검증 하네스 & 시스템 아키텍트”로',
+      shift: '구현 자체의 한계비용이 0에 수렴하면서, <strong>아키텍처 경계·타입 안전성·자동 테스트·CI 가드레일</strong>을 얼마나 촘촘히 설계하느냐가 실력의 핵심이 됩니다.',
+      gap: '에이전트 없이 혼자 코딩하는 개발자와, <strong>하네스+검증 루프</strong>로 3~5개 서브에이전트를 병렬 지휘하는 개발자 사이의 처리량 격차가 10배 이상 벌어집니다.',
+      action: '오늘 리뷰에서 발견한 반복 실수 1가지를 구두 피드백 대신 <strong>린트 규칙·단위 테스트·AGENTS.md</strong> 중 하나로 코드화하기.',
+    },
+    {
+      icon: '🎯',
+      role: '팀장 · 테크 리더 · 의사결정자',
+      headline: '“인원 수 기반 일정 관리”에서 “인간 + 에이전트 협업 체계 설계”로',
+      shift: '단순 라이선스 배포가 아니라 <strong>사내 데이터 연결(MCP) · 보안 권한 · 팀 공유 스킬 저장소 · 평가 기준(Evals)</strong>을 표준 인프라로 구축하는 것이 ROI를 결정합니다.',
+      gap: '도입 효과를 “AI 툴 결제 여부”로만 측정하면 Shadow AI와 보안 사고가 늘고, 정작 핵심 병목(리뷰·배포·검증)은 그대로 남습니다.',
+      action: '팀 내 가장 아픈 반복 병목 1개를 선정해 <strong>4주 파일럿(SKILL → 읽기 전용 MCP → 검증 루프 → Evals)</strong>을 작게 시작하기.',
+    },
+  ];
+
+  let idx = 0;
+  const tabsEl = root.querySelector('#s06-tabs');
+  const panelEl = root.querySelector('#s06-panel');
+
+  function render() {
+    tabsEl.innerHTML = personas.map((p, i) => `
+      <button type="button" role="tab" class="k-tab" aria-selected="${i === idx}" data-i="${i}">${p.icon} ${p.role}</button>
+    `).join('');
+
+    const p = personas[idx];
+    panelEl.innerHTML = `
+      <strong style="font-size:18.5px; line-height:1.35;">${p.icon} ${p.headline}</strong>
+      <div class="k-grid-2">
+        <div style="padding:14px 16px; border-radius:12px; background:var(--k-surface); border:1px solid var(--k-border);">
+          <div style="font-size:12px; font-weight:800; color:var(--k-accent); margin-bottom:6px;">🔄 지금 일어나는 역할 전환</div>
+          <div style="font-size:13.4px; color:var(--k-muted); line-height:1.65;">${p.shift}</div>
+        </div>
+        <div style="padding:14px 16px; border-radius:12px; background:var(--k-surface); border:1px solid var(--k-border);">
+          <div style="font-size:12px; font-weight:800; color:var(--k-amber); margin-bottom:6px;">📉 모르면 벌어지는 레버리지 격차</div>
+          <div style="font-size:13.4px; color:var(--k-muted); line-height:1.65;">${p.gap}</div>
+        </div>
+      </div>
+      <div style="padding:14px 16px; border-radius:12px; background:var(--k-green-soft); border:1px solid rgba(48,209,88,0.34);">
+        <div style="font-size:12px; font-weight:800; color:var(--k-green); margin-bottom:5px;">🚀 오늘 바로 시작할 1가지 액션</div>
+        <div style="font-size:13.6px; color:var(--k-fg); line-height:1.65;">${p.action}</div>
+      </div>
+    `;
+  }
+
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    idx = Number(b.dataset.i);
+    render();
+  });
+  render();
+</script>

@@ -1,0 +1,108 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">09 · EMPIRICAL PROOF &amp; THE PARADOX</span>
+    <span class="k-slide-num">09 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">2026년 실증 데이터: 왜 ‘모델 교체’보다 ‘하네스 설계’가 먼저인가?</h1>
+  <p class="k-sub" data-anim="up">“더 비싼 최신 모델로 바꾸면 해결될까?” — 2026년 벤치마크는 같은 모델이라도 <strong>하네스 설계만으로 최대 6배 성능 차이</strong>가 나며, 반대로 과잉 하네스는 <strong>Harness Tax(토큰 5배 낭비)</strong>를 부른다는 역설을 증명했습니다.</p>
+
+  <div class="k-svg-box" data-anim="scale">
+    <svg viewBox="0 0 864 150" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>LangChain TerminalBench 2.0 고정 모델 하네스 개선 실증 비교 (52.8% → 66.5%)</title>
+      <text x="24" y="18" font-size="11.5" font-weight="800" fill="currentColor" opacity="0.86">LangChain TerminalBench 2.0 실증 — 동일 모델(gpt-5.2-codex) 고정 · 하네스만 개선 (+13.7%p)</text>
+
+      <text x="24" y="42" font-size="11.5" font-weight="800" fill="currentColor">Baseline Harness (기본 루프 · 미들웨어 없음)</text>
+      <text x="840" y="42" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">동일 모델 기본 구성</text>
+      <rect x="24" y="50" width="720" height="22" rx="7" fill="currentColor" fill-opacity="0.09"/>
+      <rect x="24" y="50" width="380" height="22" rx="7" fill="#64748b" fill-opacity="0.86"/>
+      <text x="760" y="66" font-size="13.5" font-weight="800" fill="#94a3b8">52.8%</text>
+
+      <text x="24" y="96" font-size="11.5" font-weight="800" fill="currentColor">Tuned Harness (검증 훅 · Context 압축 · Trace Analyzer Skill)</text>
+      <text x="840" y="96" text-anchor="end" font-size="10.5" font-weight="700" fill="#30d158">모델 교체 없이 +13.7%p 급상승</text>
+      <rect x="24" y="104" width="720" height="22" rx="7" fill="currentColor" fill-opacity="0.09"/>
+      <rect x="24" y="104" width="479" height="22" rx="7" fill="#30d158" fill-opacity="0.90"/>
+      <text x="760" y="120" font-size="13.5" font-weight="800" fill="#30d158">66.5%</text>
+    </svg>
+  </div>
+
+  <div class="k-tablist" role="tablist" aria-label="하네스 실증과 역설 비교" id="s09-tabs" data-anim="up">
+    <button type="button" role="tab" class="k-tab" aria-selected="true" data-view="gains">📈 하네스가 만드는 성능 격차 (최대 6× · Context Rot 방어)</button>
+    <button type="button" role="tab" class="k-tab" aria-selected="false" data-view="paradox">⚠️ 역설: Harness Decay &amp; Harness Tax (Build to Delete)</button>
+  </div>
+
+  <div class="k-grid-3" id="s09-cards" role="tabpanel" data-anim="up"></div>
+
+  <div class="k-callout" data-anim="up">
+    <strong>핵심 결론</strong>: 모델은 <strong>엔진(Engine)</strong>이고 하네스는 <strong>차체·브레이크·계기판(Chassis)</strong>입니다. 엔진만 키우지 말고 검증 루프를 얹되, 신형 엔진이 나오면 구형 보조바퀴는 과감히 떼어내세요(<strong>Build to Delete</strong>).
+  </div>
+</section>
+
+<script>
+  const views = {
+    gains: [
+      {
+        accent: 'var(--k-accent)',
+        num: '최대 6×',
+        title: '같은 모델, 다른 하네스 → 최대 6배 격차',
+        body: 'Stanford·Tsinghua 벤치마크 비교에서 동일 LLM이라도 <strong>도구 스키마 설계·실패 복구·상태 관리</strong> 하네스 구성에 따라 실제 태스크 성공률이 최대 6배까지 벌어졌습니다.',
+      },
+      {
+        accent: 'var(--k-green)',
+        num: '+13.7%p',
+        title: 'LangChain TerminalBench 2.0 (+13.7%p)',
+        body: '모델(<span class="k-code-inline">gpt-5.2-codex</span>)은 1바이트도 바꾸지 않고, 실패 실행 로그를 분석하는 <strong>Trace Analyzer Skill</strong> + <strong>사전 완료 검증 미들웨어</strong>만으로 52.8% → 66.5%를 달성했습니다.',
+      },
+      {
+        accent: 'var(--k-purple)',
+        num: '4대 방어',
+        title: 'Context Rot(컨텍스트 부패) 4대 방어 전략',
+        body: '① <strong>Compaction</strong>(오래된 도구 출력 요약) ② <strong>Sub-agent Isolation</strong>(조사·코딩 맥락 분리) ③ <strong>Lazy Loading</strong>(SKILL 지연 로드) ④ <strong>Structured State</strong>(파일 기반 체크포인트).',
+      },
+    ],
+    paradox: [
+      {
+        accent: 'var(--k-amber)',
+        num: 'Harness Decay',
+        title: '어제의 명품 하네스가 내일의 족쇄가 된다',
+        body: 'Anthropic이 경고한 <strong>Harness Decay</strong>: 구형 모델의 추론 약점을 메우려고 얹었던 경직된 워크플로우·강제 포맷팅이 신형 프론티어 모델에서는 오히려 지능을 제약합니다.',
+      },
+      {
+        accent: '#ff6961',
+        num: '최대 5× 비용',
+        title: 'Harness Tax (과잉 래퍼의 토큰 세금)',
+        body: '불필요한 다중 에이전트 핸드오프와 장황한 시스템 프롬프트는 동일 정답을 내면서도 <strong>토큰 비용과 지연을 최대 5배</strong>까지 부풀립니다.',
+      },
+      {
+        accent: 'var(--k-green)',
+        num: 'Build to Delete',
+        title: '해법: 새 모델 출시마다 하네스 다이어트',
+        body: '모든 하네스 구성 요소는 “삭제하기 쉽게(Modular)” 설계하고, 새 프론티어 모델이 나올 때마다 <strong>Evals(평가셋)</strong>로 각 가드레일이 여전히 이득인지 재검증해 덜어냅니다.',
+      },
+    ],
+  };
+
+  let cur = 'gains';
+  const tabs = root.querySelector('#s09-tabs');
+  const cardsEl = root.querySelector('#s09-cards');
+
+  function render() {
+    tabs.querySelectorAll('[data-view]').forEach(b => {
+      b.setAttribute('aria-selected', String(b.dataset.view === cur));
+    });
+    cardsEl.innerHTML = views[cur].map(c => `
+      <div class="k-card" style="border-top:3px solid ${c.accent};">
+        <span style="font-family:var(--k-mono); font-size:13px; font-weight:800; color:${c.accent};">${c.num}</span>
+        <strong style="font-size:14.5px; line-height:1.35;">${c.title}</strong>
+        <div style="font-size:12.8px; color:var(--k-muted); line-height:1.64;">${c.body}</div>
+      </div>
+    `).join('');
+  }
+
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-view]');
+    if (!b) return;
+    cur = b.dataset.view;
+    render();
+  });
+  render();
+</script>

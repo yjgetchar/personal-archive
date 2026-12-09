@@ -1,0 +1,94 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">11 · ACTIONABLE 4-WEEK BLUEPRINT</span>
+    <span class="k-slide-num">11 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">내일부터 바로 시작하는 4주 AI-Native 전환 로드맵</h1>
+  <p class="k-sub" data-anim="up">첫날부터 거대한 멀티 에이전트 그래프를 구축하지 마세요. <strong>가장 작고 검증 가능한 기준선(Baseline)</strong>부터 주차별로 한 계층씩 올리는 것이 실패하지 않는 정석입니다.</p>
+
+  <div class="k-grid-4" role="tablist" aria-label="4주 AI-Native 전환 로드맵" id="s11-weeks" data-anim="up"></div>
+  <div class="k-card" id="s11-detail" role="tabpanel" data-anim="up" style="gap:12px;"></div>
+
+  <div class="k-callout" data-anim="up">
+    <strong>실패 방지 원칙</strong>: 모든 주차에서 “AI가 얼마나 그럴듯하게 말했는가”가 아니라 <strong>“사람의 재작업 시간이 얼마나 줄었고, 자동 검증 통과율이 얼마인가”</strong>로 측정하세요.
+  </div>
+</section>
+
+<script>
+  const weeks = [
+    {
+      week: 'WEEK 1', stage: 'SKILL · 절차 자산화', title: '반복 업무 1개를 SKILL.md로 표준화',
+      goal: '개인 머릿속에만 있던 업무 노하우를 팀이 공유하는 마크다운 플레이북 1개로 꺼내기',
+      tasks: [
+        '팀에서 매주 3회 이상 반복되는 업무(PR 리뷰 · 주간보고 · 장애 회고 · 기획서 초안) 1개 선정.',
+        '<strong>입력 → 판단 기준 → 출력 양식 → 절대 금지 규칙</strong>을 1페이지 <span class="k-code-inline">SKILL.md</span>로 작성.',
+        '팀원 3명이 같은 스킬로 실행해 보고, 어긋나는 결과 3건을 규칙에 바로 반영.',
+      ],
+      kpi: '동일 업무 작성 시간 50% 단축 + 팀원 간 결과물 포맷 일관성 확보',
+    },
+    {
+      week: 'WEEK 2', stage: 'CONTEXT + MCP', title: '읽기 전용(Read-Only) MCP 1개 연결',
+      goal: '복사-붙여넣기 병목을 없애고 최신 사내 정보에 안전하게 접근하기',
+      tasks: [
+        '가장 자주 복사해서 붙여넣던 사내 소스 1개(GitHub, Wiki, 이슈 트래커, 조회 전용 DB) 선정.',
+        '쓰기 권한 없이 <strong>Read-only MCP</strong>로만 연결해 보안 리스크 원천 차단.',
+        '불필요한 도구를 꺼서 초기 컨텍스트 오염(Context Rot) 최소화.',
+      ],
+      kpi: '정보 탐색·취합 수작업 제거 + 사내 최신 사실 기반 환각률 급감',
+    },
+    {
+      week: 'WEEK 3', stage: 'HARNESS + LOOP', title: 'Corrections as Code 검증 루프 가동',
+      goal: '구두 지적 대신 결정론적 테스트·린트·승인 훅으로 에이전트 자가 교정 루프 완성',
+      tasks: [
+        '에이전트가 자주 틀리는 실수 TOP 3를 <strong>린트 · 타입체크 · 자동 테스트 · 체크리스트 스크립트</strong>로 코드화.',
+        '“테스트 통과 + 증빙(로그/스크린샷)” 전에는 완료 처리 불가(Stop Hook) 적용.',
+        '외부 발송·배포·DB 변경 같은 고위험 액션에는 Human-in-the-loop 승인 게이트 강제.',
+      ],
+      kpi: '리뷰어 수동 코멘트 40%+ 감소 + 동일 유형 실수 재발률 0% 수렴',
+    },
+    {
+      week: 'WEEK 4', stage: 'EVALS + GRAPH', title: '평가셋(Evals) 구축 & 선택적 그래프 확장',
+      goal: '감이 아닌 숫자로 품질을 추적하고, 진짜 병목이 증명된 구간만 멀티 에이전트로 분리',
+      tasks: [
+        '실제 업무 케이스 15~20개로 <strong>미니 평가셋(Golden Evals)</strong> 구축.',
+        '새 모델이 출시되면 Evals를 돌려 불필요해진 구형 하네스 래퍼를 과감히 삭제(<strong>Build to Delete</strong>).',
+        '단일 루프에서 컨텍스트가 포화되는 작업만 <strong>조사 ↔ 구현 ↔ 검증</strong> 서브에이전트 그래프로 분업.',
+      ],
+      kpi: '모델 업그레이드 시 즉시 ROI 측정 가능 + 팀 단위 AI-Native 운영 체계 정착',
+    },
+  ];
+
+  let idx = 0;
+  const weeksEl = root.querySelector('#s11-weeks');
+  const detailEl = root.querySelector('#s11-detail');
+
+  function render() {
+    weeksEl.innerHTML = weeks.map((w, i) => `
+      <button type="button" role="tab" class="k-card-btn" aria-selected="${i === idx}" data-i="${i}">
+        <span class="k-pill">${w.week} · ${w.stage}</span>
+        <strong style="font-size:13.6px; line-height:1.38; margin-top:2px;">${w.title}</strong>
+      </button>
+    `).join('');
+
+    const w = weeks[idx];
+    detailEl.innerHTML = `
+      <div class="k-head-row">
+        <strong style="font-size:18px;">${w.week} — ${w.title}</strong>
+        <span class="k-pill k-pill-green">${w.stage}</span>
+      </div>
+      <div style="font-size:14px; font-weight:700; color:var(--k-accent);">🎯 주차 목표: ${w.goal}</div>
+      <ul class="k-list">${w.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
+      <div style="padding:10px 14px; border-radius:10px; background:var(--k-green-soft); color:var(--k-green); font-size:13px; font-weight:700;">
+        ✦ 기대 성과 (KPI): ${w.kpi}
+      </div>
+    `;
+  }
+
+  weeksEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    idx = Number(b.dataset.i);
+    render();
+  });
+  render();
+</script>
