@@ -1,0 +1,114 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">07 · CORE CONCEPTS (1/2) — THE BIG 3</span>
+    <span class="k-slide-num">07 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">핵심 개념 ①: HARNESS · SKILL · MCP 한눈에 구분하기</h1>
+  <p class="k-sub" data-anim="up">가장 자주 헷갈리는 3가지는 경쟁 관계가 아니라 <strong>자동차의 차체(HARNESS) · 레시피(SKILL) · USB-C 포트(MCP)</strong>처럼 서로 다른 층입니다.</p>
+
+  <!-- Super Spacious 3-Layer Diagram -->
+  <div class="k-svg-box" data-anim="scale" id="s07-svg-wrap"></div>
+
+  <!-- 3 Big Clean Interactive Cards -->
+  <div class="k-grid-3" data-anim="up" id="s07-cards"></div>
+</section>
+
+<script>
+  const items = [
+    {
+      key: 'harness', name: 'HARNESS', ko: '실행 런타임 · 몸체', color: '#bf5af2',
+      analogy: '🚗 비유: 자동차 차체 · 브레이크',
+      desc: 'LLM을 감싸 루프 실행 · 권한 승인 · 메모리 압축 · 샌드박스를 제어하는 소프트웨어 자체.',
+      ex: '예: Claude Code · Cursor · OpenCode · Antigravity',
+    },
+    {
+      key: 'skill', name: 'SKILL', ko: '업무 절차 · 플레이북', color: '#30d158',
+      analogy: '📖 비유: 셰프의 레시피 북',
+      desc: '필요한 순간에만 지연 로드되는 팀 표준 업무 지침서(SKILL.md)와 템플릿 묶음.',
+      ex: '예: PR 리뷰 스킬 · 장애 회고 스킬 · 사내 보고서 스킬',
+    },
+    {
+      key: 'mcp', name: 'MCP', ko: '표준 도구 연결 규약', color: '#2997ff',
+      analogy: '🔌 비유: 만능 USB-C 포트',
+      desc: '에이전트와 외부 DB · GitHub · Slack · 사내 API를 표준 규격(JSON-RPC)으로 연결.',
+      ex: '예: GitHub MCP · PostgreSQL 읽기전용 MCP · Jira MCP',
+    },
+  ];
+
+  let lit = '';
+  const svgWrap = root.querySelector('#s07-svg-wrap');
+  const cardsEl = root.querySelector('#s07-cards');
+
+  function buildSvg() {
+    const on = k => lit === k;
+    return `<svg viewBox="0 0 864 224" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>HARNESS, SKILL, MCP 3계층 관계 다이어그램</title>
+
+      <!-- Outer HARNESS -->
+      <rect x="20" y="16" width="484" height="192" rx="16" fill="#bf5af2" fill-opacity="${on('harness') ? 0.28 : 0.09}" stroke="#bf5af2" stroke-width="${on('harness') ? 3 : 1.8}"/>
+      <text x="38" y="42" font-size="13" font-weight="800" fill="#bf5af2">🚗 HARNESS (실행 런타임 · 몸체)</text>
+      <text x="38" y="61" font-size="10.2" fill="currentColor" opacity="0.8">루프 실행 · 권한 승인 · 컨텍스트 압축 · 샌드박스 가드레일</text>
+
+      <!-- LLM Core -->
+      <rect x="40" y="80" width="180" height="108" rx="12" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.3"/>
+      <text x="130" y="114" text-anchor="middle" font-size="14.5" font-weight="800" fill="currentColor">LLM Core</text>
+      <text x="130" y="136" text-anchor="middle" font-size="10.2" fill="currentColor" opacity="0.78">추론 · 계획 엔진</text>
+      <text x="130" y="166" text-anchor="middle" font-size="9.6" font-weight="700" fill="#bf5af2">Agent = Model + Harness</text>
+
+      <!-- Connector LLM -> SKILL -->
+      <path d="M222 134 L254 134" stroke="#30d158" stroke-width="2.6" class="k-flow-line"/>
+
+      <!-- SKILL -->
+      <rect x="256" y="80" width="228" height="108" rx="12" fill="#30d158" fill-opacity="${on('skill') ? 0.28 : 0.11}" stroke="#30d158" stroke-width="${on('skill') ? 3 : 1.6}"/>
+      <text x="274" y="106" font-size="13" font-weight="800" fill="#30d158">📖 SKILL (절차 · 레시피)</text>
+      <text x="274" y="128" font-size="10.2" fill="currentColor">• SKILL.md 단계별 SOP</text>
+      <text x="274" y="148" font-size="10.2" fill="currentColor">• 필요 시점에만 지연 로드</text>
+      <text x="274" y="170" font-size="9.6" font-weight="700" fill="#30d158">토큰 절약 + 팀 품질 표준화</text>
+
+      <!-- Connector HARNESS -> MCP -->
+      <path d="M506 112 L552 112" stroke="#2997ff" stroke-width="3" class="k-flow-line"/>
+      <polygon points="550,106 562,112 550,118" fill="#2997ff"/>
+
+      <!-- MCP -->
+      <rect x="564" y="46" width="132" height="132" rx="14" fill="#2997ff" fill-opacity="${on('mcp') ? 0.28 : 0.12}" stroke="#2997ff" stroke-width="${on('mcp') ? 3 : 1.8}"/>
+      <text x="630" y="82" text-anchor="middle" font-size="14.5" font-weight="800" fill="#2997ff">🔌 MCP</text>
+      <text x="630" y="106" text-anchor="middle" font-size="10.2" font-weight="700" fill="currentColor">표준 연결 규약</text>
+      <text x="630" y="128" text-anchor="middle" font-size="9.6" fill="currentColor" opacity="0.8">JSON-RPC</text>
+      <text x="630" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2997ff">USB-C 포트</text>
+
+      <!-- Connector MCP -> External Tools -->
+      <path d="M698 112 L724 112" stroke="#2997ff" stroke-width="2.6" class="k-flow-line"/>
+
+      <!-- External Systems -->
+      <rect x="728" y="28" width="118" height="44" rx="10" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.28"/>
+      <text x="787" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">🗄️ DB / SQL</text>
+      <rect x="728" y="90" width="118" height="44" rx="10" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.28"/>
+      <text x="787" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">🐙 GitHub / CI</text>
+      <rect x="728" y="152" width="118" height="44" rx="10" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.28"/>
+      <text x="787" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">💬 Slack / API</text>
+    </svg>`;
+  }
+
+  function render() {
+    svgWrap.innerHTML = buildSvg();
+    cardsEl.innerHTML = items.map(it => `
+      <button type="button" class="k-card-btn" aria-selected="${lit === it.key}" data-k="${it.key}" style="border-top:3px solid ${it.color}; padding:14px 16px;">
+        <div class="k-head-row">
+          <strong style="font-size:16px; color:${it.color};">${it.name}</strong>
+          <span class="k-pill">${it.ko}</span>
+        </div>
+        <div style="font-size:12.6px; font-weight:700; color:var(--k-accent);">${it.analogy}</div>
+        <div style="font-size:12.6px; color:var(--k-fg); line-height:1.55;">${it.desc}</div>
+        <div style="font-size:11.5px; color:var(--k-subtle); margin-top:auto;">${it.ex}</div>
+      </button>
+    `).join('');
+  }
+
+  cardsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    lit = lit === b.dataset.k ? '' : b.dataset.k;
+    render();
+  });
+  render();
+</script>

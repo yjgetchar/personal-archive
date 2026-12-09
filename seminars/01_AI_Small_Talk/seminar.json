@@ -2,7 +2,7 @@
   "id": "ai-small-talk-overview",
   "folder": "01_AI_Small_Talk",
   "title": "AI Small Talk — 2026 AI 패러다임 오버뷰",
-  "subtitle": "The Last Boring Slide에서 시작해 밀레니엄·에르되시 난제와 테렌스 타오, 로렌 탄의 미슐랭 주방, 5단계 진화 애니메이션, 핵심 용어 6선(HARNESS·SKILL·MCP·RAG·EVALS·WORKTREE), 실전 herdr 수직 하네스 구조, 그리고 사내 참고 자료 허브까지",
+  "subtitle": "The Last Boring Slide에서 시작해 밀레니엄·에르되시 난제와 테렌스 타오, 로렌 탄의 미슐랭 주방, 5단계 진화 애니메이션, 핵심 개념 6선, 자신만의 하네스 설계, herdr 수직 하네스 실전 공유, 엔지니어 구축 예시, 실무 꿀팁 6선, 사내 참고 자료까지",
   "category": "AI Overview Keynote",
   "speaker": "YJ",
   "date": "2026-12-09",
@@ -19,9 +19,9 @@
     "Prompt → Graph",
     "HARNESS · SKILL · MCP · RAG",
     "herdr 수직 하네스",
-    "사내 참고 허브"
+    "실무 꿀팁"
   ],
-  "description": "텍스트를 최소화하고 인터랙티브 다이어그램과 애니메이션 중심으로 재구성한 12슬라이드 Slide-Pack 오버뷰 세미나입니다. 개별 HTML 슬라이드 수정, 전체 .zip 다운로드, 오프라인 단일 HTML 발표를 모두 지원합니다.",
+  "description": "다이어그램과 애니메이션 중심으로 텍스트를 최소화하고, 화면 폭/배율 조절과 사내 이관용 Slide-Pack 구조를 갖춘 13슬라이드 인터랙티브 오버뷰 세미나입니다.",
   "notes_file": "notes.md",
   "references_file": "references.md",
   "slides": [
@@ -62,40 +62,46 @@
       "title": "움직임으로 이해하는 5단계: 요청 1건이 어떻게 진화하는가"
     },
     {
-      "id": "07-ai-core-terms",
-      "file": "slides/07-ai-core-terms.html",
-      "eyebrow": "07 · ESSENTIAL AI ARCHITECTURE GLOSSARY",
-      "title": "지금 당장 알아야 할 AI 핵심 개념 6선 (HARNESS·SKILL·MCP·RAG·EVALS·WORKTREE)"
+      "id": "07-core-terms-1",
+      "file": "slides/07-core-terms-1.html",
+      "eyebrow": "07 · CORE CONCEPTS (1/2) — THE BIG 3",
+      "title": "핵심 개념 ①: HARNESS · SKILL · MCP 한눈에 구분하기"
     },
     {
-      "id": "08-harness-benchmarks",
-      "file": "slides/08-harness-benchmarks.html",
-      "eyebrow": "08 · EMPIRICAL PROOF & THE PARADOX",
-      "title": "실증 데이터: 왜 ‘모델 교체’보다 ‘하네스 설계’가 먼저인가?"
+      "id": "08-core-terms-2",
+      "file": "slides/08-core-terms-2.html",
+      "eyebrow": "08 · CORE CONCEPTS (2/2) — MUST-KNOW 3 MORE",
+      "title": "핵심 개념 ②: 실무 필수 3요소 — RAG · EVALS · WORKTREE & 10초 선택표"
     },
     {
-      "id": "09-my-harness-architecture",
-      "file": "slides/09-my-harness-architecture.html",
-      "eyebrow": "09 · REAL-WORLD CASE STUDY · MY LIVE HARNESS",
+      "id": "09-build-your-own-harness",
+      "file": "slides/09-build-your-own-harness.html",
+      "eyebrow": "09 · WHY HARNESS DESIGN MATTERS MOST",
+      "title": "핵심 결론: ‘어떤 모델을 쓰느냐’보다 ‘자신만의 하네스 설계’가 승부를 가른다"
+    },
+    {
+      "id": "10-my-harness-architecture",
+      "file": "slides/10-my-harness-architecture.html",
+      "eyebrow": "10 · REAL-WORLD CASE STUDY · MY LIVE HARNESS",
       "title": "실전 공유: 현재 운영 중인 수직 계층 멀티에이전트 하네스 (herdr + Worktree)"
     },
     {
-      "id": "10-why-ai-now",
-      "file": "slides/10-why-ai-now.html",
-      "eyebrow": "10 · WHY WE MUST UNDERSTAND AI NOW",
-      "title": "이제 우리는 AI를 ‘툴 사용법’이 아니라 ‘구조’로 알아야 한다"
+      "id": "11-engineer-how-to-build",
+      "file": "slides/11-engineer-how-to-build.html",
+      "eyebrow": "11 · HANDS-ON BLUEPRINT FOR ENGINEERS",
+      "title": "실무 엔지니어 예시: “이슈 수정 → PR 검증 자동화” 4단계로 만들기"
     },
     {
-      "id": "11-four-week-roadmap",
-      "file": "slides/11-four-week-roadmap.html",
-      "eyebrow": "11 · ACTIONABLE 4-WEEK BLUEPRINT",
-      "title": "내일부터 바로 시작하는 4주 AI-Native 전환 로드맵"
+      "id": "12-practical-tips",
+      "file": "slides/12-practical-tips.html",
+      "eyebrow": "12 · QUICK & HIGH-ROI DAILY TIPS",
+      "title": "오늘 당장 써먹는 실무 AI 꿀팁 6선"
     },
     {
-      "id": "12-internal-resources",
-      "file": "slides/12-internal-resources.html",
-      "eyebrow": "12 · INTERNAL RESOURCES & SMALL TALK",
-      "title": "마무리 & 사내 참고 자료 허브 (직접 수정용 템플릿)"
+      "id": "13-internal-resources",
+      "file": "slides/13-internal-resources.html",
+      "eyebrow": "13 · INTERNAL RESOURCES HUB",
+      "title": "사내 참고 자료 및 시작하기"
     }
   ]
 }

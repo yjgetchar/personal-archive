@@ -76,15 +76,20 @@
     .shell-body { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }
     .stage-scroll {
       flex: 1; min-width: 0; overflow-y: auto; touch-action: pan-y;
-      padding: clamp(16px, 2.8vw, 36px) clamp(16px, 3.8vw, 56px);
+      padding: clamp(10px, 1.4vw, 20px) clamp(12px, 1.8vw, 24px);
       display: flex; align-items: flex-start; justify-content: center;
     }
     #slide-mount {
-      width: 100%; max-width: 1200px; margin: auto 0;
-      background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 24px;
-      padding: clamp(22px, 3.2vw, 42px); box-shadow: var(--k-shadow);
+      width: 100%; max-width: min(1560px, 96vw); margin: auto 0;
+      zoom: var(--stage-scale, 1);
+      background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 22px;
+      padding: clamp(20px, 2.5vw, 34px); box-shadow: var(--k-shadow);
       backdrop-filter: saturate(160%) blur(24px); -webkit-backdrop-filter: saturate(160%) blur(24px);
     }
+    body.fit-standard #slide-mount { max-width: 1200px; }
+    body.fit-wide #slide-mount { max-width: min(1560px, 96vw); }
+    body.fit-full .stage-scroll { padding: 8px 10px; }
+    body.fit-full #slide-mount { max-width: 100%; border-radius: 14px; padding: clamp(18px, 2.2vw, 30px); }
     #slide-mount.anim-next { animation: kSlideNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
     #slide-mount.anim-prev { animation: kSlidePrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes kSlideNext { from { opacity: 0; transform: translateX(22px) scale(0.992); } to { opacity: 1; transform: translateX(0) scale(1); } }
@@ -183,7 +188,7 @@
     .k-tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 8px 0 8px; border-bottom: 3px solid var(--k-accent); }
 
     .k-svg-box { padding: 14px; border-radius: 14px; background: var(--k-surface-2); border: 1px solid var(--k-border); overflow-x: auto; }
-    .k-svg-box svg { display: block; width: 100%; height: auto; max-height: 270px; }
+    .k-svg-box svg { display: block; width: 100%; height: auto; max-height: 315px; }
     .k-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .k-table th, .k-table td { padding: 10px 13px; border-bottom: 1px solid var(--k-border); text-align: left; line-height: 1.55; }
     .k-table th { background: var(--k-surface-2); font-weight: 700; color: var(--k-muted); font-size: 12px; }
@@ -260,6 +265,12 @@
       <button type="button" class="k-btn" id="btn-overview">⊞ 목차 (G)</button>
       <button type="button" class="k-btn" id="btn-notes">🗒️ 노트 (S)</button>
       <button type="button" class="k-btn" id="btn-refs">📚 출처 (R)</button>
+      <button type="button" class="k-btn" id="btn-fit" title="화면 폭 전환 (W)">↔ 와이드</button>
+      <span style="display:inline-flex; align-items:center; gap:2px;" role="group" aria-label="화면 배율 조절">
+        <button type="button" class="k-btn" id="btn-zoom-out" style="min-block-size:28px; padding:2px 8px;" aria-label="화면 축소">−</button>
+        <button type="button" class="k-btn" id="btn-zoom-reset" style="min-block-size:28px; padding:2px 7px; font-family:var(--k-mono); font-size:11px;" title="100% 초기화 (0)">100%</button>
+        <button type="button" class="k-btn" id="btn-zoom-in" style="min-block-size:28px; padding:2px 8px;" aria-label="화면 확대">+</button>
+      </span>
       <button type="button" class="k-btn" id="btn-theme">☀️ 밝은 무대</button>
       <button type="button" class="k-btn" id="btn-fs">⛶ 전체화면 (F)</button>
     </div>
@@ -306,7 +317,7 @@
       <span id="slide-counter" style="font-family:var(--k-mono); font-size:13px; font-weight:800; padding:0 8px;">01 / 12</span>
       <button type="button" class="k-btn k-btn-primary" id="btn-next">다음 →</button>
     </div>
-    <div style="font-size:11.5px; color:var(--k-subtle);">단축키 · ← / → / Space 이동 · G 목차 · S 발표자 노트 · R 출처 · T 밝은/어두운 무대 · F 전체화면</div>
+    <div style="font-size:11.5px; color:var(--k-subtle);">단축키 · ← / → / Space 이동 · W 화면폭 · − / + 배율 · G 목차 · S 노트 · R 출처 · T 테마 · F 전체화면</div>
   </footer>
 
   <!-- STANDALONE_INJECT_SLOT -->
@@ -510,6 +521,34 @@
         const light = document.body.classList.toggle('light-stage');
         e.currentTarget.textContent = light ? '🌙 시네마 다크' : '☀️ 밝은 무대';
       };
+
+      // Stage width & zoom controls (persisted in localStorage)
+      const PREF_KEY = 'seminar_stage_prefs_v1';
+      let fitMode = 'wide';
+      let stageScale = 1;
+      try {
+        const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+        if (saved && ['wide', 'full', 'standard'].includes(saved.fitMode)) fitMode = saved.fitMode;
+        if (saved && Number.isFinite(Number(saved.scale))) stageScale = Math.max(0.8, Math.min(1.4, Number(saved.scale)));
+      } catch {}
+      const fitLabels = { wide: '↔ 와이드', full: '⤢ 꽉 차게', standard: '◫ 표준폭' };
+      function applyStageSize() {
+        document.body.classList.remove('fit-standard', 'fit-wide', 'fit-full');
+        document.body.classList.add(`fit-${fitMode}`);
+        document.documentElement.style.setProperty('--stage-scale', String(stageScale));
+        document.getElementById('btn-fit').textContent = fitLabels[fitMode] || '↔ 와이드';
+        document.getElementById('btn-zoom-reset').textContent = `${Math.round(stageScale * 100)}%`;
+        try { localStorage.setItem(PREF_KEY, JSON.stringify({ fitMode, scale: stageScale })); } catch {}
+      }
+      document.getElementById('btn-fit').onclick = () => {
+        const ord = ['wide', 'full', 'standard'];
+        fitMode = ord[(ord.indexOf(fitMode) + 1) % ord.length];
+        applyStageSize();
+      };
+      document.getElementById('btn-zoom-out').onclick = () => { stageScale = Math.max(0.8, Math.round((stageScale - 0.1) * 10) / 10); applyStageSize(); };
+      document.getElementById('btn-zoom-in').onclick = () => { stageScale = Math.min(1.4, Math.round((stageScale + 0.1) * 10) / 10); applyStageSize(); };
+      document.getElementById('btn-zoom-reset').onclick = () => { stageScale = 1; applyStageSize(); };
+      applyStageSize();
       const fsBtn = document.getElementById('btn-fs');
       const getFsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
       const syncFsBtn = () => {
@@ -564,6 +603,10 @@
         else if (e.key.toLowerCase() === 'r') { e.preventDefault(); notesDrawer.hidden = true; refsDrawer.hidden = !refsDrawer.hidden; }
         else if (e.key.toLowerCase() === 't') { e.preventDefault(); document.getElementById('btn-theme').click(); }
         else if (e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('btn-fs').click(); }
+        else if (e.key.toLowerCase() === 'w') { e.preventDefault(); document.getElementById('btn-fit').click(); }
+        else if (e.key === '+' || e.key === '=') { e.preventDefault(); document.getElementById('btn-zoom-in').click(); }
+        else if (e.key === '-' || e.key === '_') { e.preventDefault(); document.getElementById('btn-zoom-out').click(); }
+        else if (e.key === '0') { e.preventDefault(); document.getElementById('btn-zoom-reset').click(); }
         else if (e.key === 'Escape') { ovLayer.hidden = true; }
       });
 

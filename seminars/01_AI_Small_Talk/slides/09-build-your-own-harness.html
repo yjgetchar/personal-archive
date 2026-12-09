@@ -1,0 +1,53 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">09 · WHY HARNESS DESIGN MATTERS MOST</span>
+    <span class="k-slide-num">09 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">핵심 결론: ‘어떤 모델을 쓰느냐’보다 ‘자신만의 하네스 설계’가 승부를 가른다</h1>
+  <p class="k-sub" data-anim="up">모델은 누구나 같은 것을 씁니다. 결국 실무 성과 차이는 <strong>내 업무와 코드베이스에 맞게 조립한 하네스(도구 · 검증 · 압축 · 격리)</strong>에서 나옵니다.</p>
+
+  <!-- Visual Formula & Empirical Proof -->
+  <div class="k-svg-box" data-anim="scale">
+    <svg viewBox="0 0 864 176" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>동일 모델에서 자신만의 하네스 설계가 만드는 성능 격차 시각화</title>
+
+      <!-- Top Formula Bar -->
+      <rect x="20" y="12" width="824" height="44" rx="11" fill="#2997ff" fill-opacity="0.12" stroke="#2997ff" stroke-opacity="0.4"/>
+      <text x="432" y="39" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">실무 성과  =  AI 모델(공통 엔진)  ×  자신만의 하네스 (SKILL · RAG/MCP · 검증 루프 · 격리)</text>
+
+      <!-- Empirical Comparison Bars (TerminalBench 2.0) -->
+      <text x="24" y="84" font-size="11.5" font-weight="800" fill="currentColor">같은 모델(gpt-5.2-codex) · 기본 상태로만 사용</text>
+      <rect x="24" y="92" width="690" height="22" rx="7" fill="currentColor" fill-opacity="0.09"/>
+      <rect x="24" y="92" width="364" height="22" rx="7" fill="#64748b" fill-opacity="0.86"/>
+      <text x="730" y="108" font-size="13.5" font-weight="800" fill="#94a3b8">52.8%</text>
+
+      <text x="24" y="138" font-size="11.5" font-weight="800" fill="#30d158">같은 모델 · 맞춤형 하네스(검증 훅 · 압축 · 분석 스킬)만 추가</text>
+      <rect x="24" y="146" width="690" height="22" rx="7" fill="currentColor" fill-opacity="0.09"/>
+      <rect x="24" y="146" width="459" height="22" rx="7" fill="#30d158" fill-opacity="0.92"/>
+      <text x="730" y="162" font-size="13.5" font-weight="800" fill="#30d158">66.5% (+13.7%p)</text>
+    </svg>
+  </div>
+
+  <!-- 3 Simple Rules for Designing Your Own Harness -->
+  <div class="k-grid-3" data-anim="up">
+    <div class="k-card" style="border-top:3px solid var(--k-accent); padding:15px 17px;">
+      <span style="font-family:var(--k-mono); font-size:11.5px; font-weight:800; color:var(--k-accent);">RULE 01 · 내 병목 맞춤</span>
+      <strong style="font-size:15px;">남의 거대한 프레임워크 복사 금지</strong>
+      <div style="font-size:12.6px; color:var(--k-muted); line-height:1.58;">내 업무에서 가장 자주 막히는 지점(컨텍스트 · 테스트 · 사내 도구)부터 1개씩 붙여 나만의 하네스를 키우세요.</div>
+    </div>
+    <div class="k-card" style="border-top:3px solid var(--k-green); padding:15px 17px;">
+      <span style="font-family:var(--k-mono); font-size:11.5px; font-weight:800; color:var(--k-green);">RULE 02 · 검증이 핵심</span>
+      <strong style="font-size:15px;">모델 교체보다 검증 루프 1개</strong>
+      <div style="font-size:12.6px; color:var(--k-muted); line-height:1.58;">동일 모델에서도 하네스 구성만으로 <strong>최대 6배</strong> 성능 차이가 벌어집니다. 자동 테스트·린트 1개가 체감을 바꿉니다.</div>
+    </div>
+    <div class="k-card" style="border-top:3px solid var(--k-amber); padding:15px 17px;">
+      <span style="font-family:var(--k-mono); font-size:11.5px; font-weight:800; color:var(--k-amber);">RULE 03 · Build to Delete</span>
+      <strong style="font-size:15px;">모델이 강해지면 군더더기 삭제</strong>
+      <div style="font-size:12.6px; color:var(--k-muted); line-height:1.58;">구형 모델 약점을 메우던 과잉 래퍼는 토큰만 최대 5배 낭비(Harness Tax)합니다. 가볍게 만들고 주기적으로 덜어내세요.</div>
+    </div>
+  </div>
+
+  <div class="k-callout" data-anim="up">
+    <strong>다음 슬라이드 예고</strong>: “그럼 실제로 어떻게 만들어 쓰고 있나요?” — 제가 현재 업무에서 직접 운영하며 조금씩 개선 중인 <strong>수직 계층 하네스 구조</strong>를 그대로 공유합니다.
+  </div>
+</section>

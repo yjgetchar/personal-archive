@@ -1,0 +1,71 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">12 · QUICK &amp; HIGH-ROI DAILY TIPS</span>
+    <span class="k-slide-num">12 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">오늘 당장 써먹는 실무 AI 꿀팁 6선</h1>
+  <p class="k-sub" data-anim="up">거창한 시스템을 구축하지 않아도, 지금 쓰는 습관 몇 가지만 바꾸면 체감 품질과 비용 효율이 바로 달라집니다.</p>
+
+  <!-- Visual Mini Workflow: ChatGPT Refine -> Plan(Opus) -> Build(Sonnet/사내모델) -->
+  <div class="k-svg-box" data-anim="scale" style="padding:10px 14px;">
+    <svg viewBox="0 0 864 96" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>웹 ChatGPT 구체화에서 Plan 모드 설계(Opus), 구현(Sonnet 및 사내모델)으로 이어지는 실전 꿀팁 흐름</title>
+      <rect x="18" y="14" width="246" height="68" rx="12" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="1.8"/>
+      <text x="141" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#0ea5e9">💬 1. 웹 ChatGPT로 구체화</text>
+      <text x="141" y="62" text-anchor="middle" font-size="10" fill="currentColor">대화하며 요구사항·예외 정리 → 프롬프트 생성</text>
+
+      <path d="M268 48 L304 48" stroke="#2997ff" stroke-width="2.8" class="k-flow-line"/>
+      <polygon points="302,42 314,48 302,54" fill="#2997ff"/>
+
+      <rect x="316" y="14" width="240" height="68" rx="12" fill="#bf5af2" fill-opacity="0.18" stroke="#bf5af2" stroke-width="1.8"/>
+      <text x="436" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#bf5af2">🧠 2. Plan 모드 = 최고 모델(Opus)</text>
+      <text x="436" y="62" text-anchor="middle" font-size="10" fill="currentColor">구조 · 파일 범위 · 검증 기준 확정</text>
+
+      <path d="M560 48 L596 48" stroke="#30d158" stroke-width="2.8" class="k-flow-line"/>
+      <polygon points="594,42 606,48 594,54" fill="#30d158"/>
+
+      <rect x="608" y="14" width="238" height="68" rx="12" fill="#30d158" fill-opacity="0.18" stroke="#30d158" stroke-width="1.8"/>
+      <text x="727" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#30d158">⚡ 3. 구현 = 빠른 모델(Sonnet·사내)</text>
+      <text x="727" y="62" text-anchor="middle" font-size="10" fill="currentColor">확정된 계획대로 빠른 코딩 + 테스트 통과</text>
+    </svg>
+  </div>
+
+  <!-- 6 Punchy Tip Cards -->
+  <div class="k-grid-3" data-anim="up">
+    <div class="k-card" style="border-top:3px solid #bf5af2; padding:14px 16px;">
+      <span class="k-pill" style="color:#bf5af2;">TIP 01 · 모델 분업</span>
+      <strong style="font-size:14.2px;">설계는 Plan(Opus), 구현은 Sonnet</strong>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">Plan 모드에서 최상위 모델로 설계·예외를 확정하고, 실제 코딩은 빠르고 가성비 좋은 Sonnet·사내 모델로 전환하세요.</div>
+    </div>
+
+    <div class="k-card" style="border-top:3px solid #0ea5e9; padding:14px 16px;">
+      <span class="k-pill" style="color:#0ea5e9;">TIP 02 · 프롬프트 제작</span>
+      <strong style="font-size:14.2px;">웹 ChatGPT로 설계 프롬프트 다듬기</strong>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">에이전트에 바로 시키기 전에 웹 ChatGPT와 3분 대화로 아이디어를 구체화한 뒤 “에이전트용 프롬프트로 정리해 줘” 해서 전달하세요.</div>
+    </div>
+
+    <div class="k-card" style="border-top:3px solid #2997ff; padding:14px 16px;">
+      <span class="k-pill">TIP 03 · 컨텍스트 청소</span>
+      <strong style="font-size:14.2px;">작업 1개 끝나면 바로 새 세션(/clear)</strong>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">주제가 바뀌었는데 대화를 이어가면 이전 노이즈가 쌓여 정확도가 급락(Context Rot)합니다. 작업 단위마다 과감히 초기화하세요.</div>
+    </div>
+
+    <div class="k-card" style="border-top:3px solid #30d158; padding:14px 16px;">
+      <span class="k-pill k-pill-green">TIP 04 · 규칙 고정</span>
+      <strong style="font-size:14.2px;">3번 반복 지적한 건 문서로 승격</strong>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">매번 채팅으로 같은 말을 고쳐주지 말고 <span class="k-code-inline">CLAUDE.md</span>나 <span class="k-code-inline">SKILL.md</span>에 2줄만 적어두면 다음부터 영구 반영됩니다.</div>
+    </div>
+
+    <div class="k-card" style="border-top:3px solid #ff9f0a; padding:14px 16px;">
+      <span class="k-pill" style="color:#ff9f0a;">TIP 05 · 명확한 입력</span>
+      <strong style="font-size:14.2px;">말 10줄보다 로그 · 스크린샷 1장</strong>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">“화면이 이상해요” 대신 실제 에러 스택·캡처 화면·기대 동작을 함께 넘기면 한 번에 정확히 원인을 짚습니다.</div>
+    </div>
+
+    <div class="k-card" style="border-top:3px solid #ff375f; padding:14px 16px;">
+      <span class="k-pill" style="color:#ff375f;">TIP 06 · 1줄 검증 루프</span>
+      <strong style="font-size:14.2px;">끝줄에 “테스트 통과까지 확인” 넣기</strong>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">프롬프트 마지막에 <em>“수정 후 테스트/빌드 통과 확인까지 완료해 줘”</em> 한 줄만 붙여도 자가 교정 루프가 즉시 작동합니다.</div>
+    </div>
+  </div>
+</section>

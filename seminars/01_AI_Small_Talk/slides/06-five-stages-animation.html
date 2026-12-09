@@ -1,7 +1,7 @@
 <section class="slide-root">
   <div class="k-head-row" data-anim="fade">
     <span class="k-eyebrow">06 · AI ENGINEERING EVOLUTION (2/2 · LIVE ANIMATION)</span>
-    <span class="k-slide-num">06 / 12</span>
+    <span class="k-slide-num">06 / 13</span>
   </div>
   <h1 class="k-title" data-anim="up">움직임으로 이해하는 5단계: 요청 1건이 어떻게 진화하는가</h1>
   <p class="k-sub" data-anim="up">각 단계를 누르거나 <strong>[▶ 1→5 자동 재생]</strong>을 켜서 데이터가 흐르는 방식의 차이를 눈으로 바로 확인하세요.</p>
@@ -150,33 +150,74 @@
     },
     {
       name: '5. Graph',
-      badge: '멀티 에이전트 병렬 · 격리 라우팅',
+      badge: 'Node · 조건부 Edge · 다중 Loop · State 체크포인트',
       color: '#30d158',
-      takeaway: '큰 일을 전문 에이전트와 독립 워크트리로 쪼개 병렬 처리한 뒤 최종 취합합니다.',
-      svg: `<svg viewBox="0 0 864 210" role="img" xmlns="http://www.w3.org/2000/svg">
-        <title>5단계 그래프 엔지니어링 멀티 에이전트 병렬 라우팅</title>
-        <rect x="24" y="68" width="154" height="72" rx="14" fill="#2997ff" fill-opacity="0.20" stroke="#2997ff" stroke-width="2.2"/>
-        <text x="101" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#2997ff">🎯 Architect</text>
-        <text x="101" y="119" text-anchor="middle" font-size="10" fill="currentColor">설계 · 작업 분해</text>
+      takeaway: '전문 에이전트(Node)를 조건부 분기(Edge)로 연결하고, 내부 검증 Loop + 반려 재라우팅 Loop + 상태(State) 저장까지 결합한 지능형 그래프입니다.',
+      svg: `<svg viewBox="0 0 864 252" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>5단계 그래프 엔지니어링: 노드, 조건부 엣지, 내부 루프, 리뷰 반려 루프, 상태 체크포인트</title>
 
-        <path d="M182 104 L286 42" stroke="#2997ff" stroke-width="2.6" class="k-flow-line"/>
-        <path d="M182 104 L286 104" stroke="#bf5af2" stroke-width="2.6" class="k-flow-line"/>
-        <path d="M182 104 L286 166" stroke="#0ea5e9" stroke-width="2.6" class="k-flow-line"/>
+        <!-- Outer Graph-Level Reject Loop (Reviewer -> Router) -->
+        <path d="M636 74 L636 22 L92 22 L92 84" fill="none" stroke="#ff453a" stroke-width="2.4" class="k-flow-line"/>
+        <polygon points="86,82 92,94 98,82" fill="#ff453a"/>
+        <rect x="284" y="10" width="194" height="22" rx="11" fill="#ff453a"/>
+        <text x="381" y="25" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">↺ Reject Edge: 기준 미달 시 재설계 루프</text>
 
-        <rect x="292" y="18" width="194" height="48" rx="11" fill="#2997ff" fill-opacity="0.14" stroke="#2997ff" stroke-width="1.6"/>
-        <text x="389" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">⚙️ Worker 1 (격리 워크트리)</text>
-        <rect x="292" y="80" width="194" height="48" rx="11" fill="#bf5af2" fill-opacity="0.14" stroke="#bf5af2" stroke-width="1.6"/>
-        <text x="389" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">⚙️ Worker 2 (격리 워크트리)</text>
-        <rect x="292" y="142" width="194" height="48" rx="11" fill="#0ea5e9" fill-opacity="0.14" stroke="#0ea5e9" stroke-width="1.6"/>
-        <text x="389" y="171" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">⚙️ Worker 3 (격리 워크트리)</text>
+        <!-- Node 1: Router / State Planner -->
+        <rect x="18" y="94" width="148" height="74" rx="13" fill="#2997ff" fill-opacity="0.22" stroke="#2997ff" stroke-width="2.2"/>
+        <text x="92" y="119" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2997ff">Node A · Router</text>
+        <text x="92" y="139" text-anchor="middle" font-size="9.8" fill="currentColor">상태 분석 · 분기 결정</text>
+        <text x="92" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#64d2ff">💾 State 초기화</text>
 
-        <path d="M490 42 L592 104" stroke="#30d158" stroke-width="2.6" class="k-flow-line"/>
-        <path d="M490 104 L592 104" stroke="#30d158" stroke-width="2.6" class="k-flow-line"/>
-        <path d="M490 166 L592 104" stroke="#30d158" stroke-width="2.6" class="k-flow-line"/>
+        <!-- Conditional Edges from Node A -->
+        <path d="M168 118 L234 78" stroke="#0ea5e9" stroke-width="2.4" class="k-flow-line"/>
+        <text x="196" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#0ea5e9">Edge 1</text>
+        <path d="M168 144 L234 170" stroke="#bf5af2" stroke-width="2.4" class="k-flow-line"/>
+        <text x="196" y="170" text-anchor="middle" font-size="9" font-weight="800" fill="#bf5af2">Edge 2</text>
 
-        <rect x="598" y="64" width="236" height="80" rx="16" fill="#30d158" fill-opacity="0.22" stroke="#30d158" stroke-width="2.4"/>
-        <text x="716" y="98" text-anchor="middle" font-size="13.5" font-weight="800" fill="#30d158">✅ Supervisor 검증 · 머지</text>
-        <text x="716" y="121" text-anchor="middle" font-size="10.2" fill="currentColor">컨텍스트 격리 + 병렬 속도 + 감사</text>
+        <!-- Upper Branch: Node B Researcher -->
+        <rect x="238" y="48" width="290" height="54" rx="12" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="1.8"/>
+        <text x="383" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0ea5e9">Node B · Researcher (격리 세션)</text>
+        <text x="383" y="90" text-anchor="middle" font-size="9.6" fill="currentColor">사내 RAG · MCP 근거 수집 → State 기록</text>
+
+        <!-- Lower Branch: Node C Coder <-> Node D Tester (Inner Verification Loop!) -->
+        <rect x="238" y="140" width="134" height="58" rx="12" fill="#bf5af2" fill-opacity="0.18" stroke="#bf5af2" stroke-width="1.8"/>
+        <text x="305" y="165" text-anchor="middle" font-size="11.2" font-weight="800" fill="#bf5af2">Node C · Coder</text>
+        <text x="305" y="183" text-anchor="middle" font-size="9.4" fill="currentColor">코드 구현 · 수정</text>
+
+        <path d="M374 166 L402 166" stroke="#bf5af2" stroke-width="2.4" class="k-flow-line"/>
+        <polygon points="400,161 410,166 400,171" fill="#bf5af2"/>
+
+        <rect x="412" y="140" width="124" height="58" rx="12" fill="#ff9f0a" fill-opacity="0.18" stroke="#ff9f0a" stroke-width="1.8"/>
+        <text x="474" y="165" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ff9f0a">Node D · Tester</text>
+        <text x="474" y="183" text-anchor="middle" font-size="9.4" fill="currentColor">자동 테스트 검증</text>
+
+        <!-- Inner Loop back: Tester Fail -> Coder -->
+        <path d="M474 200 L474 218 L305 218 L305 202" fill="none" stroke="#ff9f0a" stroke-width="2.2" class="k-flow-line"/>
+        <polygon points="300,204 305,194 310,204" fill="#ff9f0a"/>
+        <text x="390" y="214" text-anchor="middle" font-size="9" font-weight="800" fill="#ff9f0a">↺ 내부 Loop: Fail 시 Coder 재수정</text>
+
+        <!-- Fan-in Edges to Node E Reviewer -->
+        <path d="M530 75 L574 114" stroke="#30d158" stroke-width="2.4" class="k-flow-line"/>
+        <path d="M538 168 L574 140" stroke="#30d158" stroke-width="2.4" class="k-flow-line"/>
+
+        <!-- Node E: Reviewer & Checkpoint -->
+        <rect x="576" y="76" width="144" height="104" rx="13" fill="#30d158" fill-opacity="0.20" stroke="#30d158" stroke-width="2.2"/>
+        <text x="648" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#30d158">Node E · Reviewer</text>
+        <text x="648" y="126" text-anchor="middle" font-size="9.6" fill="currentColor">품질 · 보안 게이트</text>
+        <text x="648" y="145" text-anchor="middle" font-size="9.4" font-weight="700" fill="#64d2ff">💾 Checkpoint 저장</text>
+        <text x="648" y="165" text-anchor="middle" font-size="9" fill="#ff9f0a">반려↑ / 승인→</text>
+
+        <!-- Approve Edge to END -->
+        <path d="M722 128 L754 128" stroke="#30d158" stroke-width="3" class="k-flow-line"/>
+        <polygon points="754,122 766,128 754,134" fill="#30d158"/>
+
+        <!-- END Node -->
+        <rect x="768" y="96" width="80" height="64" rx="14" fill="#30d158" fill-opacity="0.30" stroke="#30d158" stroke-width="2.4"/>
+        <text x="808" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#30d158">END</text>
+        <text x="808" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">머지·배포</text>
+
+        <!-- Compact Legend Strip at Bottom -->
+        <text x="432" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.78">Graph 구성: Node(전문 에이전트) + Conditional Edge(조건 분기) + Nested Loop(내부·외부 회귀) + State Checkpoint</text>
       </svg>`,
     },
   ];

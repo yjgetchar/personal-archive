@@ -1,0 +1,66 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">08 · CORE CONCEPTS (2/2) — MUST-KNOW 3 MORE</span>
+    <span class="k-slide-num">08 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">핵심 개념 ②: 실무에서 바로 마주치는 3가지 — RAG · EVALS · WORKTREE</h1>
+  <p class="k-sub" data-anim="up">HARNESS · SKILL · MCP에 이어, 사내 실무에서 에이전트를 제대로 굴리기 위해 당장 알아야 할 3가지입니다.</p>
+
+  <!-- Clean 3-Card Visual Comparison -->
+  <div class="k-grid-3" data-anim="up">
+    <div class="k-card" style="border-top:3.5px solid #0ea5e9; padding:16px 18px;">
+      <div class="k-head-row">
+        <strong style="font-size:17px; color:#0ea5e9;">📚 RAG</strong>
+        <span class="k-pill">검색 증강 생성</span>
+      </div>
+      <div style="font-size:13px; font-weight:700; color:var(--k-fg);">비유: 오픈북 시험 참고서 검색기</div>
+      <div style="font-size:12.6px; color:var(--k-muted); line-height:1.58;">사내 위키 · PDF · 코드 문서에서 질문과 관련된 단락만 검색해 컨텍스트에 주입합니다.</div>
+      <div style="font-size:11.8px; font-weight:700; color:#0ea5e9; margin-top:auto;">→ 해결: 사내 지식 부재 · 환각 방지</div>
+    </div>
+
+    <div class="k-card" style="border-top:3.5px solid #ff9f0a; padding:16px 18px;">
+      <div class="k-head-row">
+        <strong style="font-size:17px; color:#ff9f0a;">📝 EVALS</strong>
+        <span class="k-pill">자동 평가셋</span>
+      </div>
+      <div style="font-size:13px; font-weight:700; color:var(--k-fg);">비유: 모델·하네스용 자동 채점 시험지</div>
+      <div style="font-size:12.6px; color:var(--k-muted); line-height:1.58;">실제 업무 케이스 15~20개를 고정해 두고, 모델이나 프롬프트를 바꿀 때마다 점수로 비교합니다.</div>
+      <div style="font-size:11.8px; font-weight:700; color:#ff9f0a; margin-top:auto;">→ 해결: “좋아진 것 같은 느낌” 탈출</div>
+    </div>
+
+    <div class="k-card" style="border-top:3.5px solid #ff375f; padding:16px 18px;">
+      <div class="k-head-row">
+        <strong style="font-size:17px; color:#ff375f;">🚪 WORKTREE</strong>
+        <span class="k-pill">세션 · 브랜치 격리</span>
+      </div>
+      <div style="font-size:13px; font-weight:700; color:var(--k-fg);">비유: 에이전트별 독립 작업실</div>
+      <div style="font-size:12.6px; color:var(--k-muted); line-height:1.58;"><span class="k-code-inline">git worktree</span>로 물리 디렉터리와 세션을 분리해 여러 에이전트가 충돌 없이 병렬 작업합니다.</div>
+      <div style="font-size:11.8px; font-weight:700; color:#ff375f; margin-top:auto;">→ 해결: 파일 덮어쓰기 · 컨텍스트 오염</div>
+    </div>
+  </div>
+
+  <!-- 10-Second 6-Term Quick Selector Grid -->
+  <div class="k-card" data-anim="up" style="padding:14px 18px; gap:10px;">
+    <strong style="font-size:13.5px; color:var(--k-accent);">🧭 10초 선택표 — 우리 팀에 이런 문제가 생기면 무엇부터 도입할까?</strong>
+    <div class="k-grid-3">
+      <div style="padding:9px 12px; border-radius:9px; background:var(--k-surface); border-left:3px solid #30d158; font-size:12.2px;">
+        <span style="color:var(--k-muted);">업무 양식·절차를 매번 까먹음</span><br><strong style="color:#30d158;">→ SKILL.md 작성</strong>
+      </div>
+      <div style="padding:9px 12px; border-radius:9px; background:var(--k-surface); border-left:3px solid #0ea5e9; font-size:12.2px;">
+        <span style="color:var(--k-muted);">사내 문서·정책을 몰라서 환각</span><br><strong style="color:#0ea5e9;">→ RAG 검색 연결</strong>
+      </div>
+      <div style="padding:9px 12px; border-radius:9px; background:var(--k-surface); border-left:3px solid #2997ff; font-size:12.2px;">
+        <span style="color:var(--k-muted);">DB·Jira·GitHub 실시간 조회 필요</span><br><strong style="color:#2997ff;">→ 읽기 전용 MCP 연결</strong>
+      </div>
+      <div style="padding:9px 12px; border-radius:9px; background:var(--k-surface); border-left:3px solid #bf5af2; font-size:12.2px;">
+        <span style="color:var(--k-muted);">위험 명령·무검증 완료가 불안</span><br><strong style="color:#bf5af2;">→ HARNESS 승인·검증 훅</strong>
+      </div>
+      <div style="padding:9px 12px; border-radius:9px; background:var(--k-surface); border-left:3px solid #ff9f0a; font-size:12.2px;">
+        <span style="color:var(--k-muted);">바꿨는데 성능이 올랐는지 모름</span><br><strong style="color:#ff9f0a;">→ 미니 EVALS 구축</strong>
+      </div>
+      <div style="padding:9px 12px; border-radius:9px; background:var(--k-surface); border-left:3px solid #ff375f; font-size:12.2px;">
+        <span style="color:var(--k-muted);">여러 에이전트가 동시에 충돌</span><br><strong style="color:#ff375f;">→ WORKTREE 병렬 격리</strong>
+      </div>
+    </div>
+  </div>
+</section>
