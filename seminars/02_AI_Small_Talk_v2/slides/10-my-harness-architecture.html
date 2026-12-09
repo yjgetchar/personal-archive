@@ -1,18 +1,18 @@
 <section class="slide-root">
   <div class="k-head-row" data-anim="fade">
     <span class="k-eyebrow">10 · REAL-WORLD CASE STUDY · MY LIVE HARNESS (v2)</span>
-    <span class="k-slide-num">10 / 13</span>
+    <span class="k-slide-num">10 / 14</span>
   </div>
-  <h1 class="k-title" data-anim="up">실전 공유: herdr 수직 하네스 라이브 통신 &amp; 운영 병목 · 보안 3선</h1>
-  <p class="k-sub" data-anim="up"><strong>herdr</strong>로 세션 간 통신을 묶어 수직 하달·보고하는 현재 구조와, 실제 운영에서 부딪히는 병목·보안 경계를 함께 공유합니다.</p>
+  <h1 class="k-title" data-anim="up">실전 공유: herdr 수직 하네스 구조 &amp; 운영 병목 · 보안 3선</h1>
+  <p class="k-sub" data-anim="up"><strong>herdr</strong>로 세션 간 통신을 묶어 수직 하달·보고하는 현재 구조와, 실제 운영에서 부딪히는 병목·보안 경계를 탭으로 나눠 공유합니다.</p>
 
   <div class="k-tablist" role="tablist" aria-label="실전 하네스 보기 전환" id="s10-view-tabs" data-anim="up">
-    <button type="button" role="tab" class="k-tab" aria-selected="true" data-v="arch">🏗️ 수직 아키텍처 &amp; herdr 라이브 통신</button>
+    <button type="button" role="tab" class="k-tab" aria-selected="true" data-v="arch">🏗️ 수직 아키텍처 &amp; herdr 통신</button>
     <button type="button" role="tab" class="k-tab" aria-selected="false" data-v="ops">🛡️ 운영 현실: 병목 개선 &amp; 사내 보안 3선</button>
   </div>
 
-  <!-- Tab 1: Interactive 2-Supervisor Animated Org Chart -->
-  <div id="s10-pane-arch" style="display:flex; flex-direction:column; gap:10px;">
+  <!-- Tab 1: Interactive 2-Supervisor Org Chart -->
+  <div id="s10-pane-arch" role="tabpanel" style="display:flex; flex-direction:column; gap:10px;">
     <div class="k-head-row">
       <div style="display:flex; gap:7px; flex-wrap:wrap;" id="s10-flow-btns">
         <button type="button" class="k-btn k-btn-primary" data-dir="down">⬇ 수직 작업 하달 (Top-Down)</button>
@@ -32,8 +32,8 @@
     <div class="k-card" id="s10-detail" data-build="3" style="padding:12px 15px;"></div>
   </div>
 
-  <!-- Tab 2: Real-World Bottlenecks & Security 3 Lines -->
-  <div id="s10-pane-ops" hidden style="display:flex; flex-direction:column; gap:13px;">
+  <!-- Tab 2: Real-World Bottlenecks & Security 3 Lines (Hidden by Default) -->
+  <div id="s10-pane-ops" role="tabpanel" hidden style="display:none; flex-direction:column; gap:13px;">
     <div class="k-svg-box" style="padding:11px 14px;">
       <svg viewBox="0 0 864 114" role="img" xmlns="http://www.w3.org/2000/svg">
         <title>사내 멀티에이전트 운영 보안 3선 다이어그램</title>
@@ -42,14 +42,10 @@
         <text x="148" y="62" text-anchor="middle" font-size="10" fill="currentColor">민감 사내 코드 · 대량 구현은</text>
         <text x="148" y="81" text-anchor="middle" font-size="10.2" font-weight="800" fill="#64d2ff">사내 모델 A · B 세션으로 격리</text>
 
-        <path d="M282 57 L304 57" stroke="#2997ff" stroke-width="2.4" class="k-flow-line"/>
-
         <rect x="306" y="14" width="256" height="86" rx="13" fill="#bf5af2" fill-opacity="0.16" stroke="#bf5af2" stroke-width="2"/>
         <text x="434" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#bf5af2">🔒 보안 2선 · 최소 권한</text>
         <text x="434" y="62" text-anchor="middle" font-size="10" fill="currentColor">사내 도구 연동은 기본 Read-Only MCP</text>
         <text x="434" y="81" text-anchor="middle" font-size="10.2" font-weight="800" fill="#d8b4fe">Worker는 격리 워크트리 밖 쓰기 금지</text>
-
-        <path d="M566 57 L588 57" stroke="#30d158" stroke-width="2.4" class="k-flow-line"/>
 
         <rect x="590" y="14" width="256" height="86" rx="13" fill="#30d158" fill-opacity="0.16" stroke="#30d158" stroke-width="2"/>
         <text x="718" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#30d158">👤 보안 3선 · 사람 승인</text>
@@ -154,23 +150,15 @@
     const busCol = isDown ? '#2997ff' : '#30d158';
     const arrowLabel = isDown ? '⬇ 작업 하달' : '⬆ 결과 보고';
     const hi = k => selTier === k;
-    const pBus = isDown ? 'M71 76 L71 224' : 'M71 224 L71 76';
-    const pLeft1 = isDown ? 'M328 96 L328 114' : 'M328 114 L328 96';
-    const pRight1 = isDown ? 'M674 96 L674 114' : 'M674 114 L674 96';
-    const pW1 = isDown ? 'M274 170 L234 198' : 'M234 198 L274 170';
-    const pW2 = isDown ? 'M372 170 L408 198' : 'M408 198 L372 170';
-    const pW3 = isDown ? 'M630 170 L590 198' : 'M590 198 L630 170';
-    const pW4 = isDown ? 'M728 170 L764 198' : 'M764 198 L728 170';
 
     return `<svg viewBox="0 0 864 282" role="img" xmlns="http://www.w3.org/2000/svg">
-      <title>herdr 기반 수직 계층 멀티에이전트 하네스 라이브 통신 다이어그램</title>
+      <title>herdr 기반 수직 계층 멀티에이전트 하네스 구조 다이어그램</title>
 
       <!-- Left herdr Communication Bus -->
       <rect x="14" y="14" width="114" height="254" rx="14" fill="${busCol}" fill-opacity="0.12" stroke="${busCol}" stroke-width="2"/>
       <text x="71" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="${busCol}">herdr</text>
       <text x="71" y="60" text-anchor="middle" font-size="9.2" font-weight="700" fill="currentColor" opacity="0.82">세션 간 통신</text>
       <line x1="71" y1="76" x2="71" y2="224" stroke="${busCol}" stroke-width="3.5" class="${flowCls}"/>
-      <circle r="5.5" fill="${busCol}"><animateMotion dur="1.8s" repeatCount="indefinite" path="${pBus}"/></circle>
       <text x="71" y="248" text-anchor="middle" font-size="9.5" font-weight="800" fill="${busCol}">${arrowLabel}</text>
 
       <path d="M128 62 L152 62" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
@@ -193,11 +181,9 @@
         <text x="536" y="76" font-size="10" font-weight="700" fill="#38bdf8">PI-agent + 사내 모델 A</text>
       </g>
 
-      <!-- Pipes to 2 Supervisors + Packets -->
+      <!-- Pipes to 2 Supervisors -->
       <path d="M328 96 L328 114" stroke="${busCol}" stroke-width="2.6" class="${flowCls}"/>
       <path d="M674 96 L674 114" stroke="${busCol}" stroke-width="2.6" class="${flowCls}"/>
-      <circle r="4.5" fill="${busCol}"><animateMotion dur="1.2s" repeatCount="indefinite" path="${pLeft1}"/></circle>
-      <circle r="4.5" fill="${busCol}"><animateMotion dur="1.2s" begin="0.4s" repeatCount="indefinite" path="${pRight1}"/></circle>
 
       <!-- Tier 3: 2 Supervisors -->
       <g data-tier="sup1" style="cursor:pointer;">
@@ -211,15 +197,11 @@
         <text x="528" y="157" font-size="10" font-weight="700" fill="#f0abfc">Claude Code + Claude 모델</text>
       </g>
 
-      <!-- Pipes to 4 Workers + Packets -->
+      <!-- Pipes to 4 Workers -->
       <path d="M274 170 L234 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
       <path d="M372 170 L408 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
       <path d="M630 170 L590 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
       <path d="M728 170 L764 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
-      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" repeatCount="indefinite" path="${pW1}"/></circle>
-      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" begin="0.3s" repeatCount="indefinite" path="${pW2}"/></circle>
-      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" begin="0.6s" repeatCount="indefinite" path="${pW3}"/></circle>
-      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" begin="0.9s" repeatCount="indefinite" path="${pW4}"/></circle>
 
       <!-- Tier 4: 4 Sub-Worktree Workers -->
       <g data-tier="worker" style="cursor:pointer;">
@@ -247,11 +229,14 @@
   }
 
   function render() {
+    const isArch = curTab === 'arch';
     viewTabs.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === curTab)));
-    paneArch.hidden = curTab !== 'arch';
-    paneOps.hidden = curTab !== 'ops';
+    paneArch.hidden = !isArch;
+    paneArch.style.display = isArch ? 'flex' : 'none';
+    paneOps.hidden = isArch;
+    paneOps.style.display = isArch ? 'none' : 'flex';
 
-    if (curTab === 'arch') {
+    if (isArch) {
       flowBtns.querySelectorAll('[data-dir]').forEach(b => {
         const on = b.dataset.dir === flowDir;
         b.className = on ? 'k-btn k-btn-primary' : 'k-btn';

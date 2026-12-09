@@ -1,60 +1,137 @@
 <section class="slide-root">
   <div class="k-head-row" data-anim="fade">
     <span class="k-eyebrow">08 · CORE CONCEPTS (2/2) — MUST-KNOW 3 MORE</span>
-    <span class="k-slide-num">08 / 13</span>
+    <span class="k-slide-num">08 / 14</span>
   </div>
-  <h1 class="k-title" data-anim="up">핵심 개념 ②: RAG · WORKTREE · EVALS 3축 지도 &amp; 10초 선택표</h1>
-  <p class="k-sub" data-anim="up">사내 실무에서 에이전트를 안정적으로 굴리려면 <strong>근거 읽기(RAG) → 격리 실행(WORKTREE) → 점수 검증(EVALS)</strong> 3축이 맞물려야 합니다.</p>
+  <h1 class="k-title" data-anim="up">핵심 개념 ②: RAG · WORKTREE · EVALS 그림으로 이해하기</h1>
+  <p class="k-sub" data-anim="up">실무 에이전트 운영에서 꼭 알아야 할 나머지 3가지 개념을 직관적인 그림으로 보고, 아래 10초 선택표로 우리 팀에 필요한 것부터 골라보세요.</p>
 
-  <!-- v2 Added: Visual 3-Axis SVG Diagram matching Slide 07 -->
-  <div class="k-svg-box" data-anim="scale" data-build="1" style="padding:11px 14px;">
-    <svg viewBox="0 0 864 116" role="img" xmlns="http://www.w3.org/2000/svg">
-      <title>RAG 근거 읽기에서 WORKTREE 격리 실행, EVALS 자동 채점으로 이어지는 3축 흐름</title>
-      <rect x="20" y="14" width="246" height="88" rx="13" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="2"/>
-      <text x="143" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0ea5e9">📚 1. RAG (오픈북 검색)</text>
-      <text x="143" y="64" text-anchor="middle" font-size="10.2" fill="currentColor">사내 위키 · PDF · 코드 근거 검색</text>
-      <text x="143" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0ea5e9">환각 차단 · 최신 지식 주입</text>
+  <!-- 3 Independent Visual Diagram Cards (Zero Glowing Packets, Zero Inter-Card Arrows) -->
+  <div class="k-grid-3" data-anim="scale" data-build="1">
+    <!-- 1. RAG Visual Diagram -->
+    <div class="k-card" style="border-top:3.5px solid #0ea5e9; padding:14px 15px; gap:10px;">
+      <div class="k-head-row">
+        <strong style="font-size:15px; color:#0ea5e9;">📚 RAG</strong>
+        <span class="k-pill" style="color:#0ea5e9;">오픈북 검색</span>
+      </div>
+      <div class="k-svg-box" style="padding:8px;">
+        <svg viewBox="0 0 268 124" role="img" xmlns="http://www.w3.org/2000/svg">
+          <title>RAG 오픈북 검색 개념 그림</title>
+          <!-- Stacked Company Docs -->
+          <rect x="8" y="14" width="84" height="24" rx="6" fill="#64748b" fill-opacity="0.16" stroke="#64748b" stroke-opacity="0.45"/>
+          <text x="50" y="30" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.78">사내 위키</text>
+          <rect x="8" y="48" width="84" height="26" rx="6" fill="#0ea5e9" fill-opacity="0.28" stroke="#0ea5e9" stroke-width="1.8"/>
+          <text x="50" y="65" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0ea5e9">핵심 근거 ★</text>
+          <rect x="8" y="84" width="84" height="24" rx="6" fill="#64748b" fill-opacity="0.16" stroke="#64748b" stroke-opacity="0.45"/>
+          <text x="50" y="100" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.78">PDF · 코드</text>
 
-      <path d="M270 58 L306 58" stroke="#0ea5e9" stroke-width="2.8" class="k-flow-line"/>
-      <polygon points="304,52 316,58 304,64" fill="#0ea5e9"/>
-      <circle r="4.8" fill="#38bdf8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M270 58 L312 58"/></circle>
+          <!-- Search Lens Badge -->
+          <circle cx="130" cy="61" r="19" fill="#0ea5e9" fill-opacity="0.18" stroke="#0ea5e9" stroke-width="1.6"/>
+          <text x="130" y="59" text-anchor="middle" font-size="11" font-weight="800" fill="#0ea5e9">🔎</text>
+          <text x="130" y="72" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0ea5e9">발췌</text>
 
-      <rect x="318" y="14" width="234" height="88" rx="13" fill="#ff375f" fill-opacity="0.16" stroke="#ff375f" stroke-width="2"/>
-      <text x="435" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ff375f">🚪 2. WORKTREE (독립 방)</text>
-      <text x="435" y="64" text-anchor="middle" font-size="10.2" fill="currentColor">git worktree · 서브에이전트 격리</text>
-      <text x="435" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ff375f">파일 충돌 · 컨텍스트 오염 방지</text>
+          <!-- Open-Book AI Answer -->
+          <rect x="164" y="24" width="96" height="74" rx="10" fill="#0ea5e9" fill-opacity="0.14" stroke="#0ea5e9" stroke-width="1.8"/>
+          <text x="212" y="48" text-anchor="middle" font-size="10.8" font-weight="800" fill="currentColor">AI 오픈북</text>
+          <text x="212" y="67" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.82">근거 보고 답변</text>
+          <text x="212" y="86" text-anchor="middle" font-size="9.2" font-weight="800" fill="#30d158">환각 차단 ✅</text>
+        </svg>
+      </div>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.5;">
+        외워서 추측하는 대신 <strong>사내 문서에서 관련 단락만 찾아 열어보고</strong> 답하는 구조입니다.
+      </div>
+    </div>
 
-      <path d="M556 58 L592 58" stroke="#ff9f0a" stroke-width="2.8" class="k-flow-line"/>
-      <polygon points="590,52 602,58 590,64" fill="#ff9f0a"/>
-      <circle r="4.8" fill="#ff9f0a"><animateMotion dur="1.4s" begin="0.5s" repeatCount="indefinite" path="M556 58 L598 58"/></circle>
+    <!-- 2. WORKTREE Visual Diagram -->
+    <div class="k-card" style="border-top:3.5px solid #ff375f; padding:14px 15px; gap:10px;">
+      <div class="k-head-row">
+        <strong style="font-size:15px; color:#ff375f;">🚪 WORKTREE</strong>
+        <span class="k-pill" style="color:#ff375f;">독립 작업방</span>
+      </div>
+      <div class="k-svg-box" style="padding:8px;">
+        <svg viewBox="0 0 268 124" role="img" xmlns="http://www.w3.org/2000/svg">
+          <title>Git Worktree 독립 작업방 격리 개념 그림</title>
+          <!-- Shared Git Repository Header -->
+          <rect x="34" y="8" width="200" height="28" rx="8" fill="#64748b" fill-opacity="0.20" stroke="#64748b" stroke-width="1.4"/>
+          <text x="134" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">📦 공유 Git 저장소 1개</text>
 
-      <rect x="604" y="14" width="240" height="88" rx="13" fill="#ff9f0a" fill-opacity="0.16" stroke="#ff9f0a" stroke-width="2"/>
-      <text x="724" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ff9f0a">📝 3. EVALS (자동 시험지)</text>
-      <text x="724" y="64" text-anchor="middle" font-size="10.2" fill="currentColor">고정 케이스 15~20개 점수 회귀 검증</text>
-      <text x="724" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ff9f0a">“느낌”이 아닌 숫자로 품질 판단</text>
-    </svg>
+          <!-- 3 Isolated Rooms -->
+          <rect x="8" y="48" width="78" height="68" rx="9" fill="#2997ff" fill-opacity="0.16" stroke="#2997ff" stroke-width="1.6"/>
+          <text x="47" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2997ff">방 A (나)</text>
+          <text x="47" y="86" text-anchor="middle" font-size="8.8" fill="currentColor">기능 개발</text>
+          <text x="47" y="104" text-anchor="middle" font-size="8.5" fill="#64d2ff">feat/ui</text>
+
+          <rect x="95" y="48" width="78" height="68" rx="9" fill="#ff375f" fill-opacity="0.16" stroke="#ff375f" stroke-width="1.6"/>
+          <text x="134" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ff375f">방 B (AI 1)</text>
+          <text x="134" y="86" text-anchor="middle" font-size="8.8" fill="currentColor">버그 수정</text>
+          <text x="134" y="104" text-anchor="middle" font-size="8.5" fill="#ff375f">fix/104</text>
+
+          <rect x="182" y="48" width="78" height="68" rx="9" fill="#30d158" fill-opacity="0.16" stroke="#30d158" stroke-width="1.6"/>
+          <text x="221" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="#30d158">방 C (AI 2)</text>
+          <text x="221" y="86" text-anchor="middle" font-size="8.8" fill="currentColor">테스트 작성</text>
+          <text x="221" y="104" text-anchor="middle" font-size="8.5" fill="#30d158">test/api</text>
+        </svg>
+      </div>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.5;">
+        한 저장소에서 <strong>폴더(방)를 따로 열어 병렬 실행</strong>하므로 서로 파일을 덮어쓰지 않습니다.
+      </div>
+    </div>
+
+    <!-- 3. EVALS Visual Diagram -->
+    <div class="k-card" style="border-top:3.5px solid #ff9f0a; padding:14px 15px; gap:10px;">
+      <div class="k-head-row">
+        <strong style="font-size:15px; color:#ff9f0a;">📝 EVALS</strong>
+        <span class="k-pill" style="color:#ff9f0a;">자동 시험지</span>
+      </div>
+      <div class="k-svg-box" style="padding:8px;">
+        <svg viewBox="0 0 268 124" role="img" xmlns="http://www.w3.org/2000/svg">
+          <title>EVALS 고정 문제집 자동 채점 점수 비교 그림</title>
+          <!-- Mini Fixed Test Sheet -->
+          <rect x="8" y="12" width="114" height="100" rx="9" fill="currentColor" fill-opacity="0.06" stroke="#ff9f0a" stroke-width="1.5"/>
+          <text x="65" y="30" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ff9f0a">고정 문제 20개</text>
+          <text x="20" y="52" font-size="9.4" fill="currentColor">Case #01  ✅</text>
+          <text x="20" y="72" font-size="9.4" fill="currentColor">Case #02  ✅</text>
+          <text x="20" y="92" font-size="9.4" fill="currentColor">Case #03  ❌</text>
+
+          <!-- Score Comparison Bars -->
+          <rect x="134" y="12" width="126" height="100" rx="9" fill="#ff9f0a" fill-opacity="0.10" stroke="#ff9f0a" stroke-opacity="0.45"/>
+          <text x="197" y="30" text-anchor="middle" font-size="9.6" font-weight="800" fill="currentColor">수정 전 vs 후</text>
+
+          <text x="146" y="52" font-size="8.8" fill="currentColor" opacity="0.78">변경 전 · 62점</text>
+          <rect x="146" y="58" width="102" height="10" rx="5" fill="currentColor" fill-opacity="0.12"/>
+          <rect x="146" y="58" width="63" height="10" rx="5" fill="#94a3b8"/>
+
+          <text x="146" y="84" font-size="8.8" font-weight="800" fill="#30d158">변경 후 · 88점</text>
+          <rect x="146" y="90" width="102" height="10" rx="5" fill="currentColor" fill-opacity="0.12"/>
+          <rect x="146" y="90" width="90" height="10" rx="5" fill="#30d158"/>
+        </svg>
+      </div>
+      <div style="font-size:12.2px; color:var(--k-muted); line-height:1.5;">
+        프롬프트·모델을 바꿨을 때 <strong>“느낌”이 아니라 고정 테스트 점수로 좋아졌는지</strong> 검증합니다.
+      </div>
+    </div>
   </div>
 
   <!-- 10-Second 6-Term Quick Selector Grid -->
-  <div class="k-card" data-anim="up" data-build="2" style="padding:14px 18px; gap:10px;">
-    <strong style="font-size:13.8px; color:var(--k-accent);">🧭 10초 선택표 — 우리 팀에 이런 문제가 생기면 6가지 중 무엇부터 도입할까?</strong>
+  <div class="k-card" data-anim="up" data-build="2" style="padding:13px 16px; gap:9px;">
+    <strong style="font-size:13.5px; color:var(--k-accent);">🧭 10초 선택표 — 우리 팀에 이런 문제가 생기면 6가지 중 무엇부터 도입할까?</strong>
     <div class="k-grid-3">
-      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #30d158; font-size:12.4px;">
+      <div style="padding:9px 12px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #30d158; font-size:12.2px;">
         <span style="color:var(--k-muted);">업무 양식·절차를 매번 까먹음</span><br><strong style="color:#30d158;">→ SKILL.md 작성</strong>
       </div>
-      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #0ea5e9; font-size:12.4px;">
+      <div style="padding:9px 12px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #0ea5e9; font-size:12.2px;">
         <span style="color:var(--k-muted);">사내 문서·정책을 몰라서 환각</span><br><strong style="color:#0ea5e9;">→ RAG 검색 연결</strong>
       </div>
-      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #2997ff; font-size:12.4px;">
+      <div style="padding:9px 12px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #2997ff; font-size:12.2px;">
         <span style="color:var(--k-muted);">DB·Jira·GitHub 실시간 조회 필요</span><br><strong style="color:#2997ff;">→ 읽기 전용 MCP 연결</strong>
       </div>
-      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #bf5af2; font-size:12.4px;">
+      <div style="padding:9px 12px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #bf5af2; font-size:12.2px;">
         <span style="color:var(--k-muted);">위험 명령·무검증 완료가 불안</span><br><strong style="color:#bf5af2;">→ HARNESS 승인·검증 훅</strong>
       </div>
-      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #ff9f0a; font-size:12.4px;">
+      <div style="padding:9px 12px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #ff9f0a; font-size:12.2px;">
         <span style="color:var(--k-muted);">바꿨는데 성능이 올랐는지 모름</span><br><strong style="color:#ff9f0a;">→ 미니 EVALS 구축</strong>
       </div>
-      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #ff375f; font-size:12.4px;">
+      <div style="padding:9px 12px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #ff375f; font-size:12.2px;">
         <span style="color:var(--k-muted);">여러 에이전트가 동시에 충돌</span><br><strong style="color:#ff375f;">→ WORKTREE 병렬 격리</strong>
       </div>
     </div>

@@ -2,7 +2,7 @@
   "id": "ai-small-talk-v2",
   "folder": "02_AI_Small_Talk_v2",
   "title": "AI Small Talk v2 — 2026 AI 패러다임 오버뷰 (Pro Edition)",
-  "subtitle": "v1 전체 구성을 유지하면서 발광 패킷 모션 · 라이브 로그 티커 · herdr 운영 병목/보안 3선 · 복붙용 황금 프롬프트 3종 · 듀얼 모니터 발표자 콘솔(P) · 레이저(L)/판서(D)/블랙아웃(B) · 단계 빌드(V)까지 탑재한 확장 버전",
+  "subtitle": "v1 원본을 보존하면서 14장 구성(Q&A·Thanks 엔딩), 그림 중심 개념 설명, 실시간 실행 로그, herdr 운영 병목·보안 3선 탭, 복붙용 황금 프롬프트 3종 탭, 실전 발표자 대본과 무대 도구(P·L·D·B·H·V)를 갖춘 확장판",
   "category": "AI Overview Keynote · v2 Pro",
   "speaker": "YJ",
   "date": "2026-12-09",
@@ -12,7 +12,7 @@
   "tags": [
     "v2 Pro Edition",
     "AI Small Talk",
-    "발광 패킷 모션",
+    "14 Slides · Q&A",
     "듀얼 모니터 콘솔",
     "레이저 · 판서 · 블랙아웃",
     "단계 빌드 Reveal",
@@ -21,7 +21,7 @@
     "Prompt → Graph",
     "HARNESS · SKILL · MCP · RAG"
   ],
-  "description": "기존 v1(01_AI_Small_Talk)을 그대로 보존한 채, 현장 발표용 프로 도구(레이저·판서·블랙아웃·듀얼 모니터 콘솔·HUD 자동 숨김·단계 빌드)와 발광 패킷 애니메이션·운영 병목/보안 3선·복붙 프롬프트 템플릿을 강화한 v2 패키지입니다.",
+  "description": "기존 v1(01_AI_Small_Talk)을 그대로 보존한 채, 현장 발표용 프로 도구(레이저·판서·블랙아웃·듀얼 모니터 콘솔·HUD 자동 숨김·단계 빌드), 강화된 발표자 대본, 그림 중심 RAG/WORKTREE/EVALS 설명, 운영 병목/보안 3선·복붙 프롬프트 탭, Q&A·Thanks 엔딩을 담은 v2 패키지입니다.",
   "notes_file": "notes.md",
   "references_file": "references.md",
   "slides": [
@@ -35,7 +35,7 @@
       "id": "02-shockwaves-2026",
       "file": "slides/02-shockwaves-2026.html",
       "eyebrow": "02 · 2026 AI SHOCKWAVES",
-      "title": "2026년, 수학의 최후 보루가 열리다 — 그리고 테렌스 타오의 낙담"
+      "title": "2026년, 수학의 최후 보루가 열리다 — 유명 수학자 테렌스 타오의 낙담"
     },
     {
       "id": "03-millennium-dartmouth",
@@ -58,8 +58,8 @@
     {
       "id": "06-five-stages-animation",
       "file": "slides/06-five-stages-animation.html",
-      "eyebrow": "06 · AI ENGINEERING EVOLUTION (2/2 · LIVE PACKET SIMULATOR)",
-      "title": "움직임으로 이해하는 5단계: 발광 패킷과 라이브 실행 로그로 보기"
+      "eyebrow": "06 · AI ENGINEERING EVOLUTION (2/2 · LIVE ANIMATION)",
+      "title": "움직임으로 이해하는 5단계: 요청 1건이 어떻게 진화하는가"
     },
     {
       "id": "07-core-terms-1",
@@ -71,7 +71,7 @@
       "id": "08-core-terms-2",
       "file": "slides/08-core-terms-2.html",
       "eyebrow": "08 · CORE CONCEPTS (2/2) — MUST-KNOW 3 MORE",
-      "title": "핵심 개념 ②: RAG · EVALS · WORKTREE 3축 지도 & 10초 선택표"
+      "title": "핵심 개념 ②: RAG · WORKTREE · EVALS 그림으로 이해하기"
     },
     {
       "id": "09-build-your-own-harness",
@@ -83,7 +83,7 @@
       "id": "10-my-harness-architecture",
       "file": "slides/10-my-harness-architecture.html",
       "eyebrow": "10 · REAL-WORLD CASE STUDY · MY LIVE HARNESS (v2)",
-      "title": "실전 공유: herdr 수직 하네스 라이브 통신 & 운영 병목 · 보안 3선"
+      "title": "실전 공유: herdr 수직 하네스 구조 & 운영 병목 · 보안 3선"
     },
     {
       "id": "11-engineer-how-to-build",
@@ -102,6 +102,12 @@
       "file": "slides/13-internal-resources.html",
       "eyebrow": "13 · INTERNAL RESOURCES HUB",
       "title": "사내 참고 자료 및 시작하기"
+    },
+    {
+      "id": "14-qna-thanks",
+      "file": "slides/14-qna-thanks.html",
+      "eyebrow": "14 · Q&A & THANK YOU",
+      "title": "Q&A & Thank You"
     }
   ]
 }

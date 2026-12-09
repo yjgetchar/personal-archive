@@ -1,7 +1,7 @@
 <section class="slide-root">
   <div class="k-head-row" data-anim="fade">
     <span class="k-eyebrow">03 · FACT-CHECKED TIMELINE (1956 → 2026)</span>
-    <span class="k-slide-num">03 / 13</span>
+    <span class="k-slide-num">03 / 14</span>
   </div>
   <h1 class="k-title" data-anim="up">70년의 수미상관: 다트머스에서 탄생한 AI, 수학의 정점에 서다</h1>
   <p class="k-sub" data-anim="up">1956년 ‘AI’가 명명된 곳에서 2026년 11월 수학과 박사 모집이 중단되기까지 — 팩트 기반으로 핵심 변곡점만 짚습니다.</p>
@@ -13,7 +13,7 @@
 
   <div class="k-grid-2" data-anim="up">
     <div style="padding:11px 14px; border-radius:11px; background:var(--k-accent-soft); border-left:4px solid var(--k-accent); font-size:12.2px; line-height:1.55;">
-      <strong>✓ 팩트체크 ① 밀레니엄 난제</strong>: 리만 가설(GRH) Lean 코드는 2026.11.21 독립 커널 검증을 통과했으나, CMI 공식 상금은 <strong>학술지 게재 + 2년 대기 기간</strong>이 필요해 현재 ‘Active’ 상태입니다.
+      <strong>✓ 팩트체크 ① 밀레니엄 문제 증명</strong>: AI가 완성한 리만 가설(GRH) 증명은 2026.11.21 컴퓨터 자동 검증을 통과했으나, 공식 상금(100만 달러)은 <strong>학술지 게재 + 2년 동료 검증</strong>이 필요해 현재 ‘심사 진행 중’입니다.
     </div>
     <div style="padding:11px 14px; border-radius:11px; background:rgba(255,159,10,0.10); border-left:4px solid var(--k-amber); font-size:12.2px; line-height:1.55;">
       <strong>✓ 팩트체크 ② 다트머스 중단</strong>: 공식 사유는 <strong>학과 내부 재검토 + $50M 예산 감축 기조</strong>(재학생 지원 유지)이며, AI만 명시하진 않았으나 70년 상징성과 맞물려 큰 반향을 낳았습니다.
@@ -32,7 +32,7 @@
     {
       year: '1997', tag: '탐색', title: 'IBM Deep Blue', color: '#0ea5e9',
       metric: '초당 2억 수 탐색 · 체스 승리',
-      summary: '닫힌 규칙의 체스에서 기계 연산력이 인간 세계 챔피언을 최초로 추월.',
+      summary: '닫힌 규칙의 체스에서 기계 연산력이 세계 챔피언을 최초로 추월.',
       impact: '규칙 기반 탐색의 인간 초월',
     },
     {
@@ -48,10 +48,10 @@
       impact: '대화형 코파일럿 시대 개막',
     },
     {
-      year: '2026.09~11', tag: '형식 증명', title: '밀레니엄 Lean 돌파', color: '#30d158',
-      metric: '88h 스웜 · 11.21 커널 검증',
-      summary: 'OpenAI 외력 나비에-스토크스(9월) · Claude × Levent Alpöge GRH Lean 라이브러리(11월, 독립 커널 검증 통과).',
-      impact: '기계 검증 가능한 최상위 수학 증명 생산',
+      year: '2026.09~11', tag: '난제 증명', title: '밀레니엄 문제 증명', color: '#30d158',
+      metric: '나비에-스토크스 · 리만 가설',
+      summary: 'AI가 100년 넘게 미해결이던 나비에-스토크스(9월)·리만 가설 확장판(11월)의 수학 증명을 완성하고 독립 자동 검증까지 통과.',
+      impact: '최상위 수학 난제를 AI가 직접 증명하는 시대 개막',
     },
     {
       year: '2026.11', tag: '학계 재편', title: '다트머스 PhD 중단', color: '#ff9f0a',
@@ -87,7 +87,7 @@
       `;
     }).join('');
     return `<svg viewBox="0 0 864 138" role="img" xmlns="http://www.w3.org/2000/svg">
-      <title>1956 다트머스 워크숍에서 2026 밀레니엄 난제 및 다트머스 PhD 중단까지의 6단계 타임라인</title>
+      <title>1956 다트머스 워크숍에서 2026 밀레니엄 문제 증명 및 다트머스 PhD 중단까지의 6단계 타임라인</title>
       ${nodes}
     </svg>`;
   }

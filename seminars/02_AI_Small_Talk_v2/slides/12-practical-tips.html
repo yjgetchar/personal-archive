@@ -1,10 +1,10 @@
 <section class="slide-root">
   <div class="k-head-row" data-anim="fade">
     <span class="k-eyebrow">12 · QUICK &amp; HIGH-ROI DAILY TIPS + GOLDEN PROMPTS</span>
-    <span class="k-slide-num">12 / 13</span>
+    <span class="k-slide-num">12 / 14</span>
   </div>
   <h1 class="k-title" data-anim="up">오늘 당장 써먹는 실무 AI 꿀팁 6선 &amp; 복붙용 황금 프롬프트</h1>
-  <p class="k-sub" data-anim="up">거창한 시스템 없이 습관 몇 가지만 바꿔도 품질과 비용 효율이 바로 달라집니다. 두 번째 탭에서 실제 복붙 템플릿을 바로 가져가세요.</p>
+  <p class="k-sub" data-anim="up">거창한 시스템 없이 습관 몇 가지만 바꿔도 품질과 비용 효율이 바로 달라집니다. 아래 탭을 눌러 복붙용 황금 프롬프트 3종을 바로 확인하세요.</p>
 
   <div class="k-tablist" role="tablist" aria-label="실무 꿀팁 보기 모드" id="s12-tabs" data-anim="up">
     <button type="button" role="tab" class="k-tab" aria-selected="true" data-t="tips">💡 실무 AI 꿀팁 6선</button>
@@ -12,7 +12,7 @@
   </div>
 
   <!-- Tab 1: 6 Practical Tips -->
-  <div id="s12-pane-tips" style="display:flex; flex-direction:column; gap:13px;">
+  <div id="s12-pane-tips" role="tabpanel" style="display:flex; flex-direction:column; gap:13px;">
     <div class="k-svg-box" data-build="1" style="padding:10px 14px;">
       <svg viewBox="0 0 864 96" role="img" xmlns="http://www.w3.org/2000/svg">
         <title>웹 ChatGPT 구체화에서 Plan 모드 설계(Opus), 구현(Sonnet 및 사내모델)으로 이어지는 실전 꿀팁 흐름</title>
@@ -70,8 +70,10 @@
     </div>
   </div>
 
-  <!-- Tab 2: 3 Copy-Pasteable Golden Prompts -->
-  <div id="s12-pane-prompts" hidden class="k-grid-3" style="gap:13px;"></div>
+  <!-- Tab 2: 3 Copy-Pasteable Golden Prompts (Hidden by Default) -->
+  <div id="s12-pane-prompts" role="tabpanel" hidden style="display:none;">
+    <div class="k-grid-3" id="s12-prompts-grid" style="gap:13px;"></div>
+  </div>
 </section>
 
 <script>
@@ -108,10 +110,11 @@
   const tabsEl = root.querySelector('#s12-tabs');
   const paneTips = root.querySelector('#s12-pane-tips');
   const panePrompts = root.querySelector('#s12-pane-prompts');
+  const promptsGrid = root.querySelector('#s12-prompts-grid');
   let cur = 'tips';
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  panePrompts.innerHTML = goldenPrompts.map((p, i) => `
+  promptsGrid.innerHTML = goldenPrompts.map((p, i) => `
     <div class="k-card" style="border-top:3.5px solid ${p.color}; justify-content:space-between;">
       <div style="display:flex; flex-direction:column; gap:8px;">
         <div class="k-head-row">
@@ -124,7 +127,7 @@
     </div>
   `).join('');
 
-  panePrompts.addEventListener('click', e => {
+  promptsGrid.addEventListener('click', e => {
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;
     const item = goldenPrompts[Number(btn.dataset.copy)];
@@ -132,9 +135,12 @@
   });
 
   function render() {
+    const isTips = cur === 'tips';
     tabsEl.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === cur)));
-    paneTips.hidden = cur !== 'tips';
-    panePrompts.hidden = cur !== 'prompts';
+    paneTips.hidden = !isTips;
+    paneTips.style.display = isTips ? 'flex' : 'none';
+    panePrompts.hidden = isTips;
+    panePrompts.style.display = isTips ? 'none' : 'block';
   }
   tabsEl.addEventListener('click', e => {
     const b = e.target.closest('[data-t]');

@@ -1,7 +1,7 @@
 <section class="slide-root">
   <div class="k-head-row" data-anim="fade">
     <span class="k-eyebrow">01 · OPENING ICE BREAKER</span>
-    <span class="k-slide-num">01 / 13</span>
+    <span class="k-slide-num">01 / 14</span>
   </div>
   <h1 class="k-title" data-anim="up">AI Small Talk — 마지막 지루한 슬라이드에서 시작하다</h1>
   <p class="k-sub" data-anim="up">정적인 PPT의 종말, 그리고 실행하는 AI 시대의 현재 좌표.</p>
@@ -49,7 +49,7 @@
         </div>
         <div style="padding:10px 12px; border-radius:10px; background:var(--k-surface); border:1px solid var(--k-border);">
           <div style="font-size:10.5px; color:var(--k-subtle); font-weight:700;">진행 구성</div>
-          <strong style="font-size:14.5px; color:var(--k-green);" data-count-to="13" data-suffix=" Slides">13 Slides</strong>
+          <strong style="font-size:14.5px; color:var(--k-green);" data-count-to="14" data-suffix=" Slides">14 Slides</strong>
         </div>
       </div>
     </div>
@@ -194,7 +194,9 @@
   btn.addEventListener('click', () => {
     active = !active;
     boring.hidden = active;
+    boring.style.display = active ? 'none' : 'flex';
     breakout.hidden = !active;
+    breakout.style.display = active ? 'flex' : 'none';
     barLabel.textContent = active ? '✨ AGENTIC UI · 3D Canvas' : '📄 AI_Overview_Final_v2.pptx';
     btn.textContent = active ? '↩ 지루한 PPT로' : '✨ AI 모드 전환 (Break the Slide)';
     btn.className = active ? 'k-btn' : 'k-btn k-btn-primary';
