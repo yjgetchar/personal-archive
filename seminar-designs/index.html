@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>세미나 스튜디오 디자인 10선 쇼케이스 — YJ Archive</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/yj-archive.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 34px 24px 64px;
+      background: radial-gradient(at 15% 10%, rgba(56,189,248,0.16), transparent 45%),
+                  radial-gradient(at 85% 15%, rgba(168,85,247,0.16), transparent 45%), #070a12;
+      color: #f8fafc; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(17,24,39,0.92), rgba(30,27,75,0.88));
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 30px 32px; margin-bottom: 24px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #38bdf8; }
+    .back-link {
+      color: #e2e8f0; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .back-link:hover { border-color: #38bdf8; color: #38bdf8; }
+    h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 14.5px; color: #cbd5e1; line-height: 1.65; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+    .fbtn {
+      background: rgba(31,41,55,0.9); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .fbtn.active, .fbtn:hover { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+    .g-card {
+      background: #111827; border: 1px solid rgba(255,255,255,0.10); border-radius: 18px; overflow: hidden;
+      text-decoration: none; color: inherit; display: flex; flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .g-card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 18px 40px rgba(56,189,248,0.18); }
+    .g-preview { height: 126px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .g-preview-top { display: flex; justify-content: space-between; align-items: center; }
+    .g-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,0.58); color: #ffffff; backdrop-filter: blur(8px);
+    }
+    .g-cat { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; }
+    .g-mini-wire {
+      background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; backdrop-filter: blur(8px);
+    }
+    .g-mini-bar { height: 6px; width: 42%; border-radius: 99px; }
+    .g-mini-lines { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; }
+    .g-mini-lines span { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.24); }
+    .g-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .g-body h3 { margin: 0; font-size: 18px; color: #f8fafc; }
+    .g-tag { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.55; }
+    .g-ref { font-size: 12px; color: #a5b4fc; }
+    .g-best { font-size: 12px; color: #6ee7b7; }
+    .g-cta { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; font-weight: 700; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">🎨 YJ ARCHIVE · SEMINAR STUDIO 10 BESPOKE DESIGN SHOWCASE</span>
+        <a class="back-link" href="../#/seminars">← 현재 세미나 폴더로 돌아가기</a>
+      </div>
+      <h1>세미나 폴더 &amp; 발표 무대 디자인 10선 쇼케이스</h1>
+      <p>
+        색상만 바꾼 테마가 아니라 <strong>10가지 완전히 다른 공간·타이포·질감·레이아웃 컨셉</strong>으로 실제 <strong>AI Small Talk 9슬라이드</strong>(<code>The Last Boring Slide</code>, 2026 3대 충격, <code>Prompt→Graph</code> 5단계 진화, <code>MCP·SKILL·HARNESS</code> 비교)를 체험해 볼 수 있습니다.<br>
+        원하는 디자인 번호(예: <strong>#01</strong>, <strong>#04</strong>, <strong>#09</strong>)를 골라 알려주시면 실제 세미나 스튜디오 기본 디자인으로 바로 적용해 드립니다!
+      </p>
+      <div class="filters" role="group" aria-label="디자인 분위기 필터">
+        <button type="button" class="fbtn active" onclick="filterCards('ALL', this)">전체 10종 (10)</button>
+        <button type="button" class="fbtn" onclick="filterCards('Stage & Cinema', this)">🎬 키노트 시네마</button>
+        <button type="button" class="fbtn" onclick="filterCards('Kinetic & Agentic', this)">⚡ 키네틱 브레이크아웃</button>
+        <button type="button" class="fbtn" onclick="filterCards('Engineering & Dark', this)">⚙️ 엔지니어링 · 청사진 · 터미널</button>
+        <button type="button" class="fbtn" onclick="filterCards('Editorial & Light', this)">📰 매거진 · 웜 살롱 (라이트)</button>
+        <button type="button" class="fbtn" onclick="filterCards('Spatial & Glass', this)">🪟 visionOS · 2분할 보드</button>
+        <button type="button" class="fbtn" onclick="filterCards('Bold & Creative', this)">🔥 네오 브루탈리즘</button>
+      </div>
+    </section>
+
+    <main class="grid" id="design-grid">
+      
+        <a class="g-card" href="design_01.html" data-cat="Stage & Cinema">
+          <div class="g-preview" style="background:linear-gradient(135deg,#000000 0%,#0f1c38 55%,#0071e3 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #01</span>
+              <span class="g-cat">Stage & Cinema</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#2997ff;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Apple Keynote Cinema</h3>
+            <p class="g-tag">WWDC 키노트 스타일 순수 블랙 무대 · 초대형 그라디언트 타이포 · Liquid Glass HUD</p>
+            <div class="g-ref">🔗 영감: Apple Special Event / Keynote Dark Stage</div>
+            <div class="g-best">✨ 추천 상황: 어두운 세미나실 · 프로젝터 대형 발표 · 몰입형 키노트</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_02.html" data-cat="Kinetic & Agentic">
+          <div class="g-preview" style="background:linear-gradient(135deg,#050816 0%,#1a1040 50%,#00f5d4 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #02</span>
+              <span class="g-cat">Kinetic & Agentic</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#00f5d4;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Last Boring Slide Breakout</h3>
+            <p class="g-tag">지루한 PPT 틀을 깨고 튀어나오는 메타-키네틱 무대 · 3D 퍼스펙티브 그리드 · 라이브 커서</p>
+            <div class="g-ref">🔗 영감: thelastboringslide.com / Agentic UI</div>
+            <div class="g-best">✨ 추천 상황: AI 시대의 충격과 반전을 극적으로 연출하는 스몰토크</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_03.html" data-cat="Editorial & Light">
+          <div class="g-preview" style="background:linear-gradient(135deg,#f6f2ea 0%,#e9e1d3 65%,#c1121f 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #03</span>
+              <span class="g-cat">Editorial & Light</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#c1121f;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Swiss Editorial Magazine</h3>
+            <p class="g-tag">따뜻한 아이보리 지면 · 대담한 세리프 × 모노스페이스 그리드 번호 · 비대칭 매거진 레이아웃</p>
+            <div class="g-ref">🔗 영감: Kinfolk / Monocle / Swiss Grid Typography</div>
+            <div class="g-best">✨ 추천 상황: 밝은 회의실 · 지적인 인사이트 공유 · 문서형 아카이브 겸용</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_04.html" data-cat="Engineering & Dark">
+          <div class="g-preview" style="background:linear-gradient(135deg,#09090b 0%,#18181b 60%,#818cf8 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #04</span>
+              <span class="g-cat">Engineering & Dark</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#818cf8;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Linear / Vercel Obsidian</h3>
+            <p class="g-tag">초고밀도 옵시디언 다크 · 1px 헤어라인 도트 그리드 · 키보드 단축키 중심 엔지니어링 덱</p>
+            <div class="g-ref">🔗 영감: Linear / Vercel / Raycast Developer Keynote</div>
+            <div class="g-best">✨ 추천 상황: 개발자 사내 기술 세미나 · 아키텍처 다이어그램 중심 발표</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_05.html" data-cat="Spatial & Glass">
+          <div class="g-preview" style="background:linear-gradient(135deg,#1d2b64 0%,#4f46e5 50%,#ec4899 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #05</span>
+              <span class="g-cat">Spatial & Glass</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#60a5fa;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>visionOS Spatial Glass</h3>
+            <p class="g-tag">오로라 공간 배경 위에 떠 있는 반투명 유리 창 · 좌측 플로팅 오너먼트 독 · 다층 깊이감</p>
+            <div class="g-ref">🔗 영감: Apple visionOS / Spatial Computing UI</div>
+            <div class="g-best">✨ 추천 상황: 감각적이고 미래지향적인 쇼케이스 · 태블릿/모바일 겸용</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_06.html" data-cat="Engineering & Dark">
+          <div class="g-preview" style="background:linear-gradient(135deg,#0a2463 0%,#1e3a8a 60%,#38bdf8 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #06</span>
+              <span class="g-cat">Engineering & Dark</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#7dd3fc;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Architectural CAD Blueprint</h3>
+            <p class="g-tag">딥 코발트 청사진 격자 · 치수선/도면 스탬프 · 시스템 설계도 감성의 기술 세미나</p>
+            <div class="g-ref">🔗 영감: Architectural Blueprint / MIT Technical Manual</div>
+            <div class="g-best">✨ 추천 상황: Prompt→Graph 진화 · MCP/SKILL/HARNESS 구조 설명 특화</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_07.html" data-cat="Bold & Creative">
+          <div class="g-preview" style="background:linear-gradient(135deg,#fffdf5 0%,#d9f99d 55%,#ff5e1a 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #07</span>
+              <span class="g-cat">Bold & Creative</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#ff5e1a;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Neo-Brutalist Config Poster</h3>
+            <p class="g-tag">솔리드 3px 블랙 보더 · 애시드 라임/오렌지 컬러 블록 · 하드 섀도우 & 스티커 배지</p>
+            <div class="g-ref">🔗 영감: Figma Config / Gumroad / Teenage Engineering</div>
+            <div class="g-best">✨ 추천 상황: 캐주얼하고 에너지 넘치는 스몰토크 · MZ/스타트업 밋업</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_08.html" data-cat="Engineering & Dark">
+          <div class="g-preview" style="background:linear-gradient(135deg,#040b07 0%,#0b2016 60%,#22c55e 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #08</span>
+              <span class="g-cat">Engineering & Dark</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#22c55e;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Cyber Terminal Deck (TUI)</h3>
+            <p class="g-tag">에메랄드/앰버 CLI 콘솔 · ASCII 프레임 · 프롬프트 네비게이션이 살아있는 해커 발표 덱</p>
+            <div class="g-ref">🔗 영감: Ghostty / Warp / Terminal Slides TUI</div>
+            <div class="g-best">✨ 추천 상황: 엔지니어링 팀 딥다이브 · 라이브 코딩/CLI 시연 연계 발표</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_09.html" data-cat="Editorial & Light">
+          <div class="g-preview" style="background:linear-gradient(135deg,#faf7f2 0%,#f0e7da 60%,#c85a32 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #09</span>
+              <span class="g-cat">Editorial & Light</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#c85a32;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Warm Salon Paper (Claude)</h3>
+            <p class="g-tag">크림 린넨 톤 · 테라코타 포인트 · 우측 실시간 토킹포인트 사이드노트가 붙은 살롱 스타일</p>
+            <div class="g-ref">🔗 영감: Anthropic Claude / Craft / Warm Thinking Salon</div>
+            <div class="g-best">✨ 추천 상황: 편안한 커피챗 · AI Small Talk 대화형 세미나 · Q&A 중심</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+
+        <a class="g-card" href="design_10.html" data-cat="Spatial & Glass">
+          <div class="g-preview" style="background:linear-gradient(135deg,#0f172a 0%,#0e7490 55%,#14b8a6 100%);">
+            <div class="g-preview-top">
+              <span class="g-num">DESIGN #10</span>
+              <span class="g-cat">Spatial & Glass</span>
+            </div>
+            <div class="g-mini-wire">
+              <div class="g-mini-bar" style="background:#14b8a6;"></div>
+              <div class="g-mini-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="g-body">
+            <h3>Split-Board Interactive Studio</h3>
+            <p class="g-tag">좌측 대형 인터랙티브 비주얼 보드 + 우측 스토리 카드 덱이 동기화되는 2분할 워크숍 무대</p>
+            <div class="g-ref">🔗 영감: Pitch / Miro / Interactive Workshop Canvas</div>
+            <div class="g-best">✨ 추천 상황: 다이어그램을 띄워둔 채 청중과 질의응답·실습을 오가는 발표</div>
+            <div class="g-cta">실제 9슬라이드 인터랙티브 체험하기 →</div>
+          </div>
+        </a>
+    </main>
+  </div>
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.g-card').forEach(card => {
+        card.style.display = (cat === 'ALL' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
