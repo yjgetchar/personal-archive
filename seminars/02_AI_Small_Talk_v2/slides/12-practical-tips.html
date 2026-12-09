@@ -1,0 +1,146 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">12 · QUICK &amp; HIGH-ROI DAILY TIPS + GOLDEN PROMPTS</span>
+    <span class="k-slide-num">12 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">오늘 당장 써먹는 실무 AI 꿀팁 6선 &amp; 복붙용 황금 프롬프트</h1>
+  <p class="k-sub" data-anim="up">거창한 시스템 없이 습관 몇 가지만 바꿔도 품질과 비용 효율이 바로 달라집니다. 두 번째 탭에서 실제 복붙 템플릿을 바로 가져가세요.</p>
+
+  <div class="k-tablist" role="tablist" aria-label="실무 꿀팁 보기 모드" id="s12-tabs" data-anim="up">
+    <button type="button" role="tab" class="k-tab" aria-selected="true" data-t="tips">💡 실무 AI 꿀팁 6선</button>
+    <button type="button" role="tab" class="k-tab" aria-selected="false" data-t="prompts">📋 복붙해서 바로 쓰는 황금 프롬프트 3종</button>
+  </div>
+
+  <!-- Tab 1: 6 Practical Tips -->
+  <div id="s12-pane-tips" style="display:flex; flex-direction:column; gap:13px;">
+    <div class="k-svg-box" data-build="1" style="padding:10px 14px;">
+      <svg viewBox="0 0 864 96" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>웹 ChatGPT 구체화에서 Plan 모드 설계(Opus), 구현(Sonnet 및 사내모델)으로 이어지는 실전 꿀팁 흐름</title>
+        <rect x="18" y="14" width="246" height="68" rx="12" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="1.8"/>
+        <text x="141" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#0ea5e9">💬 1. 웹 ChatGPT로 구체화</text>
+        <text x="141" y="62" text-anchor="middle" font-size="10" fill="currentColor">대화하며 요구사항·예외 정리 → 프롬프트 생성</text>
+
+        <path d="M268 48 L304 48" stroke="#2997ff" stroke-width="2.8" class="k-flow-line"/>
+        <polygon points="302,42 314,48 302,54" fill="#2997ff"/>
+
+        <rect x="316" y="14" width="240" height="68" rx="12" fill="#bf5af2" fill-opacity="0.18" stroke="#bf5af2" stroke-width="1.8"/>
+        <text x="436" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#bf5af2">🧠 2. Plan 모드 = 최고 모델(Opus)</text>
+        <text x="436" y="62" text-anchor="middle" font-size="10" fill="currentColor">구조 · 파일 범위 · 검증 기준 확정</text>
+
+        <path d="M560 48 L596 48" stroke="#30d158" stroke-width="2.8" class="k-flow-line"/>
+        <polygon points="594,42 606,48 594,54" fill="#30d158"/>
+
+        <rect x="608" y="14" width="238" height="68" rx="12" fill="#30d158" fill-opacity="0.18" stroke="#30d158" stroke-width="1.8"/>
+        <text x="727" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#30d158">⚡ 3. 구현 = 빠른 모델(Sonnet·사내)</text>
+        <text x="727" y="62" text-anchor="middle" font-size="10" fill="currentColor">확정된 계획대로 빠른 코딩 + 테스트 통과</text>
+      </svg>
+    </div>
+
+    <div class="k-grid-3" data-build="2">
+      <div class="k-card" style="border-top:3px solid #bf5af2; padding:13px 15px;">
+        <span class="k-pill" style="color:#bf5af2;">TIP 01 · 모델 분업</span>
+        <strong style="font-size:14px;">설계는 Plan(Opus), 구현은 Sonnet</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.54;">Plan 모드에서 최상위 모델로 설계·예외를 확정하고, 실제 코딩은 빠르고 가성비 좋은 Sonnet·사내 모델로 전환하세요.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #0ea5e9; padding:13px 15px;">
+        <span class="k-pill" style="color:#0ea5e9;">TIP 02 · 프롬프트 제작</span>
+        <strong style="font-size:14px;">웹 ChatGPT로 설계 프롬프트 다듬기</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.54;">에이전트에 바로 시키기 전에 웹 ChatGPT와 3분 대화로 아이디어를 구체화한 뒤 “에이전트용 프롬프트로 정리해 줘” 해서 전달하세요.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #2997ff; padding:13px 15px;">
+        <span class="k-pill">TIP 03 · 컨텍스트 청소</span>
+        <strong style="font-size:14px;">작업 1개 끝나면 바로 새 세션(/clear)</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.54;">주제가 바뀌었는데 대화를 이어가면 이전 노이즈가 쌓여 정확도가 급락(Context Rot)합니다. 작업 단위마다 과감히 초기화하세요.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #30d158; padding:13px 15px;">
+        <span class="k-pill k-pill-green">TIP 04 · 규칙 고정</span>
+        <strong style="font-size:14px;">3번 반복 지적한 건 문서로 승격</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.54;">매번 채팅으로 같은 말을 고쳐주지 말고 <span class="k-code-inline">CLAUDE.md</span>나 <span class="k-code-inline">SKILL.md</span>에 2줄만 적어두면 다음부터 영구 반영됩니다.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #ff9f0a; padding:13px 15px;">
+        <span class="k-pill" style="color:#ff9f0a;">TIP 05 · 명확한 입력</span>
+        <strong style="font-size:14px;">말 10줄보다 로그 · 스크린샷 1장</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.54;">“화면이 이상해요” 대신 실제 에러 스택·캡처 화면·기대 동작을 함께 넘기면 한 번에 정확히 원인을 짚습니다.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #ff375f; padding:13px 15px;">
+        <span class="k-pill" style="color:#ff375f;">TIP 06 · 1줄 검증 루프</span>
+        <strong style="font-size:14px;">끝줄에 “테스트 통과까지 확인” 넣기</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.54;">프롬프트 마지막에 <em>“수정 후 테스트/빌드 통과 확인까지 완료해 줘”</em> 한 줄만 붙여도 자가 교정 루프가 즉시 작동합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: 3 Copy-Pasteable Golden Prompts -->
+  <div id="s12-pane-prompts" hidden class="k-grid-3" style="gap:13px;"></div>
+</section>
+
+<script>
+  const goldenPrompts = [
+    {
+      badge: 'GOLDEN 01 · 웹 ChatGPT용',
+      color: '#0ea5e9',
+      title: '설계 프롬프트 구체화 메타 프롬프트',
+      text: `내가 만들려는 기능은 [여기에 한 줄 설명]이야.
+바로 코드를 짜지 말고, 모호한 요구사항과 놓치기 쉬운 예외 케이스 5가지만 먼저 질문해 줘.
+내가 답하고 나면 코딩 에이전트(Plan 모드)에 그대로 붙여넣을 수 있도록
+목표 · 범위 · 제약 조건 · 완료 기준이 담긴 마크다운 프롬프트로 정리해 줘.`,
+    },
+    {
+      badge: 'GOLDEN 02 · Plan(Opus) → 구현 핸드오프',
+      color: '#bf5af2',
+      title: '설계 확정 후 빠른 모델로 넘기기',
+      text: `지금은 Plan 모드로 설계만 진행해 줘. (코드 수정 금지)
+1) 수정할 파일 목록과 변경 이유
+2) 예상 리스크 및 롤백 방안
+3) 검증할 테스트 명령어
+위 3가지만 plan.md로 정리해 주고, 내가 승인하면 구현 모델(Sonnet/사내모델)로 바로 실행할 수 있게 체크리스트로 적어 줘.`,
+    },
+    {
+      badge: 'GOLDEN 03 · 1줄 검증 루프 마무리',
+      color: '#30d158',
+      title: '모든 구현 요청 끝줄에 붙이는 문장',
+      text: `구현을 마친 뒤 반드시 lint, typecheck, 관련 unit test를 직접 실행해서 통과 로그를 확인해 줘.
+실패하면 에러 로그를 분석해 최대 3회까지 스스로 수정하고,
+완료 보고에는 변경 파일 요약과 실제 테스트 통과 결과를 함께 첨부해 줘.`,
+    },
+  ];
+
+  const tabsEl = root.querySelector('#s12-tabs');
+  const paneTips = root.querySelector('#s12-pane-tips');
+  const panePrompts = root.querySelector('#s12-pane-prompts');
+  let cur = 'tips';
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  panePrompts.innerHTML = goldenPrompts.map((p, i) => `
+    <div class="k-card" style="border-top:3.5px solid ${p.color}; justify-content:space-between;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="k-head-row">
+          <span class="k-pill" style="color:${p.color};">${p.badge}</span>
+          <button type="button" class="k-btn k-btn-soft" data-copy="${i}" style="min-block-size:26px; padding:2px 10px; font-size:11.2px;">📋 복사</button>
+        </div>
+        <strong style="font-size:14.5px;">${p.title}</strong>
+        <pre class="k-code-block" style="white-space:pre-wrap; font-size:11.5px;">${esc(p.text)}</pre>
+      </div>
+    </div>
+  `).join('');
+
+  panePrompts.addEventListener('click', e => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const item = goldenPrompts[Number(btn.dataset.copy)];
+    if (item && typeof window.__copySlideText === 'function') window.__copySlideText(item.text, btn);
+  });
+
+  function render() {
+    tabsEl.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === cur)));
+    paneTips.hidden = cur !== 'tips';
+    panePrompts.hidden = cur !== 'prompts';
+  }
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-t]');
+    if (!b) return;
+    cur = b.dataset.t;
+    render();
+  });
+  render();
+</script>

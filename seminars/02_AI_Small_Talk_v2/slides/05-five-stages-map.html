@@ -1,0 +1,133 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">05 · AI ENGINEERING EVOLUTION (1/2)</span>
+    <span class="k-slide-num">05 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">AI 엔지니어링 5단계 진화: 프롬프트 → 컨텍스트 → 하네스 → 루프 → 그래프</h1>
+  <p class="k-sub" data-anim="up">이전 단계가 사라지는 것이 아니라 <strong>양파 껍질처럼 바깥 계층이 감싸 확장</strong>됩니다. 각 단계를 클릭해 핵심 차이를 확인하세요.</p>
+
+  <div class="k-svg-box" data-anim="scale" id="s05-svg-wrap"></div>
+  <div style="display:flex; gap:7px; flex-wrap:wrap;" role="tablist" aria-label="AI 엔지니어링 5단계" id="s05-tabs" data-anim="up"></div>
+
+  <div class="k-grid-3" id="s05-cards" role="tabpanel" data-anim="up"></div>
+</section>
+
+<script>
+  const stages = [
+    {
+      step: 1, name: '프롬프트 엔지니어링', en: 'Prompt', color: '#2997ff',
+      q: '“어떻게 말해야 원하는 답을 줄까?”',
+      key: '역할 · Few-shot · 출력 포맷(JSON/표)',
+      trap: '규칙 500줄을 한 프롬프트에 몰아넣어 중간 지시가 묻힘',
+    },
+    {
+      step: 2, name: '컨텍스트 엔지니어링', en: 'Context', color: '#0ea5e9',
+      q: '“작업 기억에 꼭 필요한 정보만 어떻게 채울까?”',
+      key: 'RAG 검색 · 메모리 압축 · SKILL 지연 로딩',
+      trap: '문서·도구를 처음부터 다 넣어 Context Rot(컨텍스트 오염) 유발',
+    },
+    {
+      step: 3, name: '하네스 엔지니어링', en: 'Harness', color: '#5856d6',
+      q: '“도구·파일·DB를 안전하게 실행하도록 어떻게 묶을까?”',
+      key: 'MCP/Tool 연결 · 샌드박스 · 권한 승인 훅',
+      trap: '권한 경계 부재 또는 구형 모델용 과잉 래퍼(Harness Tax)',
+    },
+    {
+      step: 4, name: '루프 엔지니어링', en: 'Loop', color: '#bf5af2',
+      q: '“통과할 때까지 스스로 실행→검증→수정하게 할까?”',
+      key: '테스트/린트 검증기 · 종료 조건(Stop Hook) · 예산 제한',
+      trap: '명확한 종료 조건 없이 같은 오류를 무한 반복하며 토큰 소모',
+    },
+    {
+      step: 5, name: '그래프 엔지니어링', en: 'Graph', color: '#30d158',
+      q: '“여러 전문 에이전트를 분기·병렬·격리로 어떻게 조율할까?”',
+      key: '서브에이전트 컨텍스트 격리 · DAG 라우팅 · 체크포인트',
+      trap: '단일 루프로 충분한 일에 첫날부터 거대한 그래프 과잉 설계',
+    },
+  ];
+
+  let idx = 0;
+  const svgWrap = root.querySelector('#s05-svg-wrap');
+  const tabsEl = root.querySelector('#s05-tabs');
+  const cardsEl = root.querySelector('#s05-cards');
+
+  function buildSvg(active) {
+    const rings = [
+      { i: 4, x: 18, y: 42, w: 332, h: 204, label: '5. Graph (멀티 에이전트 라우팅)' },
+      { i: 3, x: 34, y: 74, w: 300, h: 158, label: '4. Loop (자율 실행 · 검증 반복)' },
+      { i: 2, x: 50, y: 106, w: 268, h: 114, label: '3. Harness (도구 · 샌드박스 · 가드레일)' },
+      { i: 1, x: 66, y: 138, w: 236, h: 70, label: '2. Context (작업 기억 · 검색 · 압축)' },
+      { i: 0, x: 82, y: 168, w: 204, h: 30, label: '1. Prompt (단일 지시문)' },
+    ].map(r => {
+      const on = r.i === active;
+      const col = stages[r.i].color;
+      return `<g data-i="${r.i}" style="cursor:pointer;">
+        <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="12" fill="${col}" fill-opacity="${on ? 0.28 : 0.08}" stroke="${col}" stroke-width="${on ? 2.6 : 1.1}"/>
+        <text x="${r.x + 12}" y="${r.y + 19}" font-size="${r.i === 0 ? 10.4 : 10.7}" font-weight="${on ? 800 : 700}" fill="${on ? col : 'currentColor'}">${r.label}</text>
+      </g>`;
+    }).join('');
+
+    const rows = stages.map((st, i) => {
+      const y = 42 + i * 42;
+      const on = i === active;
+      const conn = i < stages.length - 1
+        ? `<line x1="408" y1="${y + 34}" x2="408" y2="${y + 42}" stroke="${st.color}" stroke-width="2" opacity="0.65"/>`
+        : '';
+      return `<g data-i="${i}" style="cursor:pointer;">
+        <rect x="384" y="${y}" width="462" height="34" rx="9" fill="${st.color}" fill-opacity="${on ? 0.24 : 0.07}" stroke="${st.color}" stroke-width="${on ? 2.3 : 1}"/>
+        <circle cx="408" cy="${y + 17}" r="11" fill="${st.color}"/>
+        <text x="408" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${i + 1}</text>
+        <text x="428" y="${y + 21}" font-size="11.8" font-weight="800" fill="currentColor">${st.name}</text>
+        <text x="612" y="${y + 21}" font-size="10.2" font-weight="600" fill="currentColor" opacity="0.78">${st.en}</text>
+        <text x="836" y="${y + 21}" text-anchor="end" font-size="10.2" font-weight="800" fill="${st.color}">${on ? '◀ 선택됨' : '보기'}</text>
+      </g>${conn}`;
+    }).join('');
+
+    return `<svg viewBox="0 0 864 260" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>AI 엔지니어링 5단계 진화 다이어그램</title>
+      <text x="18" y="24" font-size="12" font-weight="800" fill="currentColor">계층 확장 (Concentric Onion)</text>
+      <text x="384" y="24" font-size="12" font-weight="800" fill="currentColor">실무 진화 순서 (다음 슬라이드에서 애니메이션으로 동작 비교 →)</text>
+      ${rings}
+      ${rows}
+    </svg>`;
+  }
+
+  function render() {
+    svgWrap.innerHTML = buildSvg(idx);
+    tabsEl.innerHTML = stages.map((st, i) => `
+      <button type="button" role="tab" class="k-btn ${i === idx ? 'k-btn-primary' : ''}" aria-selected="${i === idx}" data-i="${i}">
+        ${st.step}. ${st.name}
+      </button>
+    `).join('');
+
+    const st = stages[idx];
+    cardsEl.innerHTML = `
+      <div class="k-card" style="border-top:3px solid ${st.color}; padding:13px 15px;">
+        <span style="font-size:11px; font-weight:800; color:${st.color};">🎯 핵심 질문</span>
+        <strong style="font-size:14.2px; line-height:1.45;">${st.q}</strong>
+      </div>
+      <div class="k-card" style="border-top:3px solid var(--k-green); padding:13px 15px;">
+        <span style="font-size:11px; font-weight:800; color:var(--k-green);">🛠️ 핵심 무기</span>
+        <strong style="font-size:13.8px; line-height:1.45;">${st.key}</strong>
+      </div>
+      <div class="k-card" style="border-top:3px solid var(--k-amber); padding:13px 15px;">
+        <span style="font-size:11px; font-weight:800; color:var(--k-amber);">⚠️ 흔한 실패 함정</span>
+        <div style="font-size:13px; color:var(--k-fg); line-height:1.48;">${st.trap}</div>
+      </div>
+    `;
+  }
+
+  svgWrap.addEventListener('click', e => {
+    const g = e.target.closest('[data-i]');
+    if (!g) return;
+    idx = Number(g.dataset.i);
+    render();
+  });
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    idx = Number(b.dataset.i);
+    render();
+  });
+  render();
+</script>

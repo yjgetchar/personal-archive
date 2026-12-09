@@ -1,0 +1,296 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">10 · REAL-WORLD CASE STUDY · MY LIVE HARNESS (v2)</span>
+    <span class="k-slide-num">10 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">실전 공유: herdr 수직 하네스 라이브 통신 &amp; 운영 병목 · 보안 3선</h1>
+  <p class="k-sub" data-anim="up"><strong>herdr</strong>로 세션 간 통신을 묶어 수직 하달·보고하는 현재 구조와, 실제 운영에서 부딪히는 병목·보안 경계를 함께 공유합니다.</p>
+
+  <div class="k-tablist" role="tablist" aria-label="실전 하네스 보기 전환" id="s10-view-tabs" data-anim="up">
+    <button type="button" role="tab" class="k-tab" aria-selected="true" data-v="arch">🏗️ 수직 아키텍처 &amp; herdr 라이브 통신</button>
+    <button type="button" role="tab" class="k-tab" aria-selected="false" data-v="ops">🛡️ 운영 현실: 병목 개선 &amp; 사내 보안 3선</button>
+  </div>
+
+  <!-- Tab 1: Interactive 2-Supervisor Animated Org Chart -->
+  <div id="s10-pane-arch" style="display:flex; flex-direction:column; gap:10px;">
+    <div class="k-head-row">
+      <div style="display:flex; gap:7px; flex-wrap:wrap;" id="s10-flow-btns">
+        <button type="button" class="k-btn k-btn-primary" data-dir="down">⬇ 수직 작업 하달 (Top-Down)</button>
+        <button type="button" class="k-btn" data-dir="up">⬆ 결과 보고 · 취합 (Bottom-Up)</button>
+      </div>
+      <span class="k-pill k-pill-green">통신 버스: herdr · 점진 개선 진행 중 (WIP)</span>
+    </div>
+
+    <div class="k-svg-box" data-build="1" id="s10-svg-wrap" style="padding:10px;"></div>
+
+    <!-- Live herdr Message Log Ticker -->
+    <div class="k-ticker" data-build="2">
+      <span class="k-ticker-dot"></span>
+      <span id="s10-ticker-text">herdr 메시지 버스 연결 중...</span>
+    </div>
+
+    <div class="k-card" id="s10-detail" data-build="3" style="padding:12px 15px;"></div>
+  </div>
+
+  <!-- Tab 2: Real-World Bottlenecks & Security 3 Lines -->
+  <div id="s10-pane-ops" hidden style="display:flex; flex-direction:column; gap:13px;">
+    <div class="k-svg-box" style="padding:11px 14px;">
+      <svg viewBox="0 0 864 114" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>사내 멀티에이전트 운영 보안 3선 다이어그램</title>
+        <rect x="18" y="14" width="260" height="86" rx="13" fill="#2997ff" fill-opacity="0.16" stroke="#2997ff" stroke-width="2"/>
+        <text x="148" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2997ff">🛡️ 보안 1선 · 모델 경계</text>
+        <text x="148" y="62" text-anchor="middle" font-size="10" fill="currentColor">민감 사내 코드 · 대량 구현은</text>
+        <text x="148" y="81" text-anchor="middle" font-size="10.2" font-weight="800" fill="#64d2ff">사내 모델 A · B 세션으로 격리</text>
+
+        <path d="M282 57 L304 57" stroke="#2997ff" stroke-width="2.4" class="k-flow-line"/>
+
+        <rect x="306" y="14" width="256" height="86" rx="13" fill="#bf5af2" fill-opacity="0.16" stroke="#bf5af2" stroke-width="2"/>
+        <text x="434" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#bf5af2">🔒 보안 2선 · 최소 권한</text>
+        <text x="434" y="62" text-anchor="middle" font-size="10" fill="currentColor">사내 도구 연동은 기본 Read-Only MCP</text>
+        <text x="434" y="81" text-anchor="middle" font-size="10.2" font-weight="800" fill="#d8b4fe">Worker는 격리 워크트리 밖 쓰기 금지</text>
+
+        <path d="M566 57 L588 57" stroke="#30d158" stroke-width="2.4" class="k-flow-line"/>
+
+        <rect x="590" y="14" width="256" height="86" rx="13" fill="#30d158" fill-opacity="0.16" stroke="#30d158" stroke-width="2"/>
+        <text x="718" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#30d158">👤 보안 3선 · 사람 승인</text>
+        <text x="718" y="62" text-anchor="middle" font-size="10" fill="currentColor">테스트 통과 증빙 확인 후 최종 머지</text>
+        <text x="718" y="81" text-anchor="middle" font-size="10.2" font-weight="800" fill="#30d158">외부 배포 · 운영 DB 변경은 수동 승인</text>
+      </svg>
+    </div>
+
+    <div class="k-grid-3">
+      <div class="k-card" style="border-top:3px solid #ff9f0a; padding:14px 16px;">
+        <span class="k-pill" style="color:#ff9f0a;">개선 과제 01 · 워크트리 정리</span>
+        <strong style="font-size:14.2px;">하위 워크트리 병합 충돌 관리</strong>
+        <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">워커들이 동시에 같은 공통 파일을 건드리면 병합 비용이 커집니다 → Architect 단계에서 <strong>파일 소유 범위(Scope)</strong>를 명확히 잘라 하달하는 방향으로 개선 중.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #2997ff; padding:14px 16px;">
+        <span class="k-pill">개선 과제 02 · 모델 편차</span>
+        <strong style="font-size:14.2px;">사내 모델 B vs Claude 역할 분담</strong>
+        <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">난이도가 높은 추론을 사내 모델 B에 바로 던지면 재시도가 늘어납니다 → <strong>중간관리자 #1(사내 B) / #2(Claude)</strong> 이원화로 난이도별 라우팅 최적화 중.</div>
+      </div>
+      <div class="k-card" style="border-top:3px solid #30d158; padding:14px 16px;">
+        <span class="k-pill k-pill-green">개선 과제 03 · 통신 경량화</span>
+        <strong style="font-size:14.2px;">herdr 세션 간 컨텍스트 압축</strong>
+        <div style="font-size:12.2px; color:var(--k-muted); line-height:1.55;">상위에서 하위까지 긴 대화 로그를 통째로 넘기면 토큰이 급증합니다 → <strong>“목표 · 대상 파일 · 완료 테스트” 3단 요약 포맷</strong>으로 전달하도록 프로토콜 다듬는 중.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tiers = {
+    architect: {
+      title: '👑 Tier 1 · 최상위 Architect (총괄 설계)',
+      stack: 'Claude Code + Claude 모델',
+      worktree: '단일 레포 · 메인 설계 워크트리 (Sub-Archi와 동일 세션 공유)',
+      role: '전체 목표 해석 · 핵심 아키텍처 결정 · 작업 분해 후 herdr로 중간관리자들에게 하달하고 최종 통합 판단.',
+    },
+    subarchi: {
+      title: '📐 Tier 2 · Sub-Archi (보조 설계 · 교차 검토)',
+      stack: 'PI-agent + 사내 모델 A',
+      worktree: 'Architect와 동일 레포 · 같은 워크트리 세션 공유',
+      role: '같은 레포/워크트리 위에서 사내 맥락 반영 · 세부 설계 보조 · 설계 교차 검토 수행.',
+    },
+    sup1: {
+      title: '🧭 Tier 3-A · 중간관리자 #1 (Supervisor A — 사내 모델형)',
+      stack: 'OpenCode + 사내 모델 B',
+      worktree: '하위 Worker #1-A, #1-B 워크트리 세션 관리 허브',
+      role: '비용 효율이 중요한 대량 구현·리팩터링 트랙을 담당해 하위 워커들에게 작업을 배분하고 결과를 1차 검증.',
+    },
+    sup2: {
+      title: '🧭 Tier 3-B · 중간관리자 #2 (Supervisor B — 고난도 추론형)',
+      stack: 'Claude Code + Claude 모델',
+      worktree: '하위 Worker #2-A, #2-B 워크트리 세션 관리 허브',
+      role: '복잡한 디버깅·핵심 로직 조율이 필요한 트랙을 담당하며, 하위 워커 결과물을 검증해 Architect에 보고.',
+    },
+    worker: {
+      title: '⚙️ Tier 4 · Workers (병렬 실행 워커들)',
+      stack: 'OpenCode + 사내 모델 B',
+      worktree: '각 Supervisor 하위의 독립 하위 워크트리(git worktree) 세션들',
+      role: '격리된 워크트리에서 파일 충돌 없이 병렬 코딩 · 테스트 실행 후 herdr로 담당 Supervisor에게 결과 보고.',
+    },
+  };
+
+  const downLogs = [
+    '[herdr ⬇] Architect(Claude) ⇄ Sub-Archi(PI-agent+사내A): 공유 워크트리에서 설계 스펙 확정',
+    '[herdr ⬇] Architect → Sup #1(OpenCode+사내B) & Sup #2(Claude): 트랙별 작업 하달',
+    '[herdr ⬇] Sup #1/#2 → 하위 워크트리 Worker 4개 세션에 병렬 구현 지시',
+  ];
+  const upLogs = [
+    '[herdr ⬆] Worker #1-A..#2-B(OpenCode+사내B): 독립 워크트리 테스트 PASS 로그 보고 ✅',
+    '[herdr ⬆] Sup #1 & Sup #2: 하위 결과물 1차 검증·통합 요약 후 상위로 보고',
+    '[herdr ⬆] Architect(Claude): 전체 Diff·검증 아티팩트 최종 확인 후 반영 완료 ✅',
+  ];
+
+  let curTab = 'arch';
+  let flowDir = 'down';
+  let selTier = 'architect';
+  let tickerIdx = 0;
+  let tickerHandle = null;
+
+  const viewTabs = root.querySelector('#s10-view-tabs');
+  const paneArch = root.querySelector('#s10-pane-arch');
+  const paneOps = root.querySelector('#s10-pane-ops');
+  const flowBtns = root.querySelector('#s10-flow-btns');
+  const svgWrap = root.querySelector('#s10-svg-wrap');
+  const detailEl = root.querySelector('#s10-detail');
+  const tickerText = root.querySelector('#s10-ticker-text');
+
+  function startTicker() {
+    if (tickerHandle) clearInterval(tickerHandle);
+    const list = flowDir === 'down' ? downLogs : upLogs;
+    tickerIdx = 0;
+    if (tickerText) tickerText.textContent = list[0];
+    tickerHandle = setInterval(() => {
+      tickerIdx = (tickerIdx + 1) % list.length;
+      if (tickerText) tickerText.textContent = list[tickerIdx];
+    }, 2400);
+  }
+
+  function buildOrgSvg() {
+    const isDown = flowDir === 'down';
+    const flowCls = isDown ? 'k-flow-line' : 'k-flow-rev';
+    const busCol = isDown ? '#2997ff' : '#30d158';
+    const arrowLabel = isDown ? '⬇ 작업 하달' : '⬆ 결과 보고';
+    const hi = k => selTier === k;
+    const pBus = isDown ? 'M71 76 L71 224' : 'M71 224 L71 76';
+    const pLeft1 = isDown ? 'M328 96 L328 114' : 'M328 114 L328 96';
+    const pRight1 = isDown ? 'M674 96 L674 114' : 'M674 114 L674 96';
+    const pW1 = isDown ? 'M274 170 L234 198' : 'M234 198 L274 170';
+    const pW2 = isDown ? 'M372 170 L408 198' : 'M408 198 L372 170';
+    const pW3 = isDown ? 'M630 170 L590 198' : 'M590 198 L630 170';
+    const pW4 = isDown ? 'M728 170 L764 198' : 'M764 198 L728 170';
+
+    return `<svg viewBox="0 0 864 282" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>herdr 기반 수직 계층 멀티에이전트 하네스 라이브 통신 다이어그램</title>
+
+      <!-- Left herdr Communication Bus -->
+      <rect x="14" y="14" width="114" height="254" rx="14" fill="${busCol}" fill-opacity="0.12" stroke="${busCol}" stroke-width="2"/>
+      <text x="71" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="${busCol}">herdr</text>
+      <text x="71" y="60" text-anchor="middle" font-size="9.2" font-weight="700" fill="currentColor" opacity="0.82">세션 간 통신</text>
+      <line x1="71" y1="76" x2="71" y2="224" stroke="${busCol}" stroke-width="3.5" class="${flowCls}"/>
+      <circle r="5.5" fill="${busCol}"><animateMotion dur="1.8s" repeatCount="indefinite" path="${pBus}"/></circle>
+      <text x="71" y="248" text-anchor="middle" font-size="9.5" font-weight="800" fill="${busCol}">${arrowLabel}</text>
+
+      <path d="M128 62 L152 62" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+      <path d="M128 144 L152 144" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+      <path d="M128 234 L152 234" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+
+      <!-- Tier 1 & 2 Shared Worktree Enclosure -->
+      <rect x="154" y="12" width="694" height="84" rx="14" fill="#2997ff" fill-opacity="0.06" stroke="#2997ff" stroke-opacity="0.58" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="170" y="29" font-size="9.8" font-weight="800" fill="#2997ff">📂 단일 레포 · 동일 워크트리 세션 공유 (설계자 계층)</text>
+
+      <g data-tier="architect" style="cursor:pointer;">
+        <rect x="170" y="37" width="318" height="50" rx="10" fill="#2997ff" fill-opacity="${hi('architect') ? 0.28 : 0.14}" stroke="#2997ff" stroke-width="${hi('architect') ? 2.6 : 1.5}"/>
+        <text x="186" y="58" font-size="12" font-weight="800" fill="currentColor">👑 최상위 Architect</text>
+        <text x="186" y="76" font-size="10" font-weight="700" fill="#64d2ff">Claude Code + Claude 모델</text>
+      </g>
+      <path d="M492 62 L516 62" stroke="#2997ff" stroke-width="2.2" class="${flowCls}"/>
+      <g data-tier="subarchi" style="cursor:pointer;">
+        <rect x="520" y="37" width="312" height="50" rx="10" fill="#0ea5e9" fill-opacity="${hi('subarchi') ? 0.28 : 0.14}" stroke="#0ea5e9" stroke-width="${hi('subarchi') ? 2.6 : 1.5}"/>
+        <text x="536" y="58" font-size="12" font-weight="800" fill="currentColor">📐 Sub-Archi (보조 설계)</text>
+        <text x="536" y="76" font-size="10" font-weight="700" fill="#38bdf8">PI-agent + 사내 모델 A</text>
+      </g>
+
+      <!-- Pipes to 2 Supervisors + Packets -->
+      <path d="M328 96 L328 114" stroke="${busCol}" stroke-width="2.6" class="${flowCls}"/>
+      <path d="M674 96 L674 114" stroke="${busCol}" stroke-width="2.6" class="${flowCls}"/>
+      <circle r="4.5" fill="${busCol}"><animateMotion dur="1.2s" repeatCount="indefinite" path="${pLeft1}"/></circle>
+      <circle r="4.5" fill="${busCol}"><animateMotion dur="1.2s" begin="0.4s" repeatCount="indefinite" path="${pRight1}"/></circle>
+
+      <!-- Tier 3: 2 Supervisors -->
+      <g data-tier="sup1" style="cursor:pointer;">
+        <rect x="154" y="116" width="338" height="54" rx="11" fill="#bf5af2" fill-opacity="${hi('sup1') ? 0.28 : 0.14}" stroke="#bf5af2" stroke-width="${hi('sup1') ? 2.6 : 1.6}"/>
+        <text x="172" y="138" font-size="11.8" font-weight="800" fill="currentColor">🧭 중간관리자 #1 (Supervisor A)</text>
+        <text x="172" y="157" font-size="10" font-weight="700" fill="#d8b4fe">OpenCode + 사내 모델 B</text>
+      </g>
+      <g data-tier="sup2" style="cursor:pointer;">
+        <rect x="510" y="116" width="338" height="54" rx="11" fill="#af52de" fill-opacity="${hi('sup2') ? 0.28 : 0.14}" stroke="#af52de" stroke-width="${hi('sup2') ? 2.6 : 1.6}"/>
+        <text x="528" y="138" font-size="11.8" font-weight="800" fill="currentColor">🧭 중간관리자 #2 (Supervisor B)</text>
+        <text x="528" y="157" font-size="10" font-weight="700" fill="#f0abfc">Claude Code + Claude 모델</text>
+      </g>
+
+      <!-- Pipes to 4 Workers + Packets -->
+      <path d="M274 170 L234 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+      <path d="M372 170 L408 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+      <path d="M630 170 L590 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+      <path d="M728 170 L764 198" stroke="${busCol}" stroke-width="2.2" class="${flowCls}"/>
+      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" repeatCount="indefinite" path="${pW1}"/></circle>
+      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" begin="0.3s" repeatCount="indefinite" path="${pW2}"/></circle>
+      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" begin="0.6s" repeatCount="indefinite" path="${pW3}"/></circle>
+      <circle r="4.2" fill="${busCol}"><animateMotion dur="1.3s" begin="0.9s" repeatCount="indefinite" path="${pW4}"/></circle>
+
+      <!-- Tier 4: 4 Sub-Worktree Workers -->
+      <g data-tier="worker" style="cursor:pointer;">
+        <rect x="154" y="200" width="164" height="64" rx="10" fill="#30d158" fill-opacity="${hi('worker') ? 0.28 : 0.13}" stroke="#30d158" stroke-width="${hi('worker') ? 2.4 : 1.5}"/>
+        <text x="236" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">⚙️ Worker #1-A</text>
+        <text x="236" y="239" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.78">하위 워크트리</text>
+        <text x="236" y="254" text-anchor="middle" font-size="9.2" font-weight="700" fill="#30d158">OpenCode+사내B</text>
+
+        <rect x="328" y="200" width="164" height="64" rx="10" fill="#30d158" fill-opacity="${hi('worker') ? 0.28 : 0.13}" stroke="#30d158" stroke-width="${hi('worker') ? 2.4 : 1.5}"/>
+        <text x="410" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">⚙️ Worker #1-B</text>
+        <text x="410" y="239" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.78">하위 워크트리</text>
+        <text x="410" y="254" text-anchor="middle" font-size="9.2" font-weight="700" fill="#30d158">OpenCode+사내B</text>
+
+        <rect x="510" y="200" width="164" height="64" rx="10" fill="#30d158" fill-opacity="${hi('worker') ? 0.28 : 0.13}" stroke="#30d158" stroke-width="${hi('worker') ? 2.4 : 1.5}"/>
+        <text x="592" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">⚙️ Worker #2-A</text>
+        <text x="592" y="239" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.78">하위 워크트리</text>
+        <text x="592" y="254" text-anchor="middle" font-size="9.2" font-weight="700" fill="#30d158">OpenCode+사내B</text>
+
+        <rect x="684" y="200" width="164" height="64" rx="10" fill="#30d158" fill-opacity="${hi('worker') ? 0.28 : 0.13}" stroke="#30d158" stroke-width="${hi('worker') ? 2.4 : 1.5}"/>
+        <text x="766" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">⚙️ Worker #2-B</text>
+        <text x="766" y="239" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.78">하위 워크트리</text>
+        <text x="766" y="254" text-anchor="middle" font-size="9.2" font-weight="700" fill="#30d158">OpenCode+사내B</text>
+      </g>
+    </svg>`;
+  }
+
+  function render() {
+    viewTabs.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === curTab)));
+    paneArch.hidden = curTab !== 'arch';
+    paneOps.hidden = curTab !== 'ops';
+
+    if (curTab === 'arch') {
+      flowBtns.querySelectorAll('[data-dir]').forEach(b => {
+        const on = b.dataset.dir === flowDir;
+        b.className = on ? 'k-btn k-btn-primary' : 'k-btn';
+      });
+      svgWrap.innerHTML = buildOrgSvg();
+      const t = tiers[selTier];
+      detailEl.innerHTML = `
+        <div class="k-head-row">
+          <strong style="font-size:15px;">${t.title}</strong>
+          <span class="k-pill">${t.stack}</span>
+        </div>
+        <div style="font-size:12.4px; color:var(--k-accent); font-weight:700;">📂 워크트리: ${t.worktree}</div>
+        <div style="font-size:13px; color:var(--k-muted); line-height:1.55;">${t.role} <span style="color:var(--k-subtle);">(각 박스를 클릭해 역할을 확인하세요)</span></div>
+      `;
+      startTicker();
+    } else if (tickerHandle) {
+      clearInterval(tickerHandle);
+      tickerHandle = null;
+    }
+  }
+
+  viewTabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    curTab = b.dataset.v;
+    render();
+  });
+  flowBtns.addEventListener('click', e => {
+    const b = e.target.closest('[data-dir]');
+    if (!b) return;
+    flowDir = b.dataset.dir;
+    render();
+  });
+  svgWrap.addEventListener('click', e => {
+    const g = e.target.closest('[data-tier]');
+    if (!g) return;
+    selTier = g.dataset.tier;
+    render();
+  });
+  window.__slideCleanup = () => { if (tickerHandle) { clearInterval(tickerHandle); tickerHandle = null; } };
+  render();
+</script>

@@ -1,0 +1,208 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">01 · OPENING ICE BREAKER</span>
+    <span class="k-slide-num">01 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">AI Small Talk — 마지막 지루한 슬라이드에서 시작하다</h1>
+  <p class="k-sub" data-anim="up">정적인 PPT의 종말, 그리고 실행하는 AI 시대의 현재 좌표.</p>
+
+  <div class="k-grid-2" style="align-items:stretch;">
+    <div class="k-card" data-anim="up" style="justify-content:space-between; gap:14px;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font-family:var(--k-mono); font-size:11px; font-weight:800; color:var(--k-accent); letter-spacing:0.06em;">LIVE OPENING DEMO</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="k-btn k-btn-primary" href="https://thelastboringslide.com/" target="_blank" rel="noopener noreferrer">🎬 The Last Boring Slide ↗</a>
+          <a class="k-btn k-btn-soft" href="https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah" target="_blank" rel="noopener noreferrer">⚡ Claude Artifact ↗</a>
+        </div>
+        <div class="k-svg-box" style="padding:10px;">
+          <svg viewBox="0 0 420 120" role="img" xmlns="http://www.w3.org/2000/svg">
+            <title>오늘 세미나 3부 구성 흐름도</title>
+            <rect x="8" y="18" width="122" height="84" rx="12" fill="#2997ff" fill-opacity="0.14" stroke="#2997ff" stroke-width="1.6"/>
+            <text x="69" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#2997ff">PART 1 · 충격</text>
+            <text x="69" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">2026 AI 현주소</text>
+            <text x="69" y="84" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.75">난제 · 타오 · 로렌 탄</text>
+
+            <path d="M134 60 L146 60" stroke="#2997ff" stroke-width="2" class="k-flow-line"/>
+
+            <rect x="149" y="18" width="122" height="84" rx="12" fill="#bf5af2" fill-opacity="0.14" stroke="#bf5af2" stroke-width="1.6"/>
+            <text x="210" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#bf5af2">PART 2 · 원리</text>
+            <text x="210" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">5단계 · 핵심 용어</text>
+            <text x="210" y="84" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.75">MCP · SKILL · RAG</text>
+
+            <path d="M275 60 L287 60" stroke="#bf5af2" stroke-width="2" class="k-flow-line"/>
+
+            <rect x="290" y="18" width="122" height="84" rx="12" fill="#30d158" fill-opacity="0.14" stroke="#30d158" stroke-width="1.6"/>
+            <text x="351" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#30d158">PART 3 · 실전</text>
+            <text x="351" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">실제 하네스 구조</text>
+            <text x="351" y="84" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.75">herdr · 실무 꿀팁</text>
+          </svg>
+        </div>
+      </div>
+      <div class="k-grid-3">
+        <div style="padding:10px 12px; border-radius:10px; background:var(--k-surface); border:1px solid var(--k-border);">
+          <div style="font-size:10.5px; color:var(--k-subtle); font-weight:700;">핵심 키워드</div>
+          <strong style="font-size:14.5px; color:var(--k-accent);">단일 프롬프트</strong>
+        </div>
+        <div style="padding:10px 12px; border-radius:10px; background:var(--k-surface); border:1px solid var(--k-border);">
+          <div style="font-size:10.5px; color:var(--k-subtle); font-weight:700;">패러다임 전환</div>
+          <strong style="font-size:14.5px; color:var(--k-fg);">PPT → 실행 UI</strong>
+        </div>
+        <div style="padding:10px 12px; border-radius:10px; background:var(--k-surface); border:1px solid var(--k-border);">
+          <div style="font-size:10.5px; color:var(--k-subtle); font-weight:700;">진행 구성</div>
+          <strong style="font-size:14.5px; color:var(--k-green);" data-count-to="13" data-suffix=" Slides">13 Slides</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="k-card" data-anim="scale" id="s01-sim-box" style="padding:0; overflow:hidden; position:relative; min-height:310px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--k-border); background:rgba(0,0,0,0.22); z-index:2; position:relative;">
+        <span id="s01-bar-label" style="font-family:var(--k-mono); font-size:11.5px; font-weight:700; color:var(--k-muted);">📄 AI_Overview_Final_v2.pptx</span>
+        <button type="button" class="k-btn k-btn-primary" id="s01-toggle-btn" style="min-block-size:28px; padding:4px 11px; font-size:11.5px;">✨ AI 모드 전환 (Break the Slide)</button>
+      </div>
+
+      <div id="s01-boring-view" style="padding:26px 24px; background:#f8fafc; color:#1e293b; flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+        <div style="height:8px; width:44%; border-radius:4px; background:#94a3b8;"></div>
+        <div style="font-size:22px; font-weight:700; color:#0f172a;">Quarterly AI Overview</div>
+        <ul style="margin:0; padding-left:20px; color:#475569; font-size:14px; line-height:1.8;">
+          <li>AI is advancing rapidly</li>
+          <li>Static bullet slides are boring</li>
+          <li>Click the button above to break out</li>
+        </ul>
+      </div>
+
+      <div id="s01-breakout-view" hidden style="position:relative; flex:1; min-height:262px; background:#030712; color:#f8fafc; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:20px 22px;">
+        <canvas id="s01-canvas" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;"></canvas>
+        <div style="position:relative; z-index:2; font-family:var(--k-mono); font-size:11.5px; color:#64d2ff; font-weight:700;">&gt; "This slide is boring. Rewriting stage in live code..."</div>
+        <div style="position:relative; z-index:2; margin:auto 0;">
+          <div style="font-size:clamp(22px,2.4vw,30px); font-weight:900; letter-spacing:-0.03em; background:linear-gradient(90deg,#ffffff,#64d2ff,#bf5af2,#30d158); -webkit-background-clip:text; background-clip:text; color:transparent;">
+            AGENTIC UI BREAKOUT
+          </div>
+          <div style="font-size:13px; color:rgba(241,245,249,0.88); margin-top:6px;">
+            단일 프롬프트 → 3D Perspective Grid + Live Canvas
+          </div>
+        </div>
+        <div style="position:relative; z-index:2; display:flex; justify-content:space-between; font-family:var(--k-mono); font-size:10.5px; color:#30d158; border-top:1px solid rgba(255,255,255,0.14); padding-top:8px;">
+          <span>● LIVE CANVAS · 60FPS</span>
+          <span>@fluxxrider inspiration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = root.querySelector('#s01-toggle-btn');
+  const boring = root.querySelector('#s01-boring-view');
+  const breakout = root.querySelector('#s01-breakout-view');
+  const barLabel = root.querySelector('#s01-bar-label');
+  const simBox = root.querySelector('#s01-sim-box');
+  const canvas = root.querySelector('#s01-canvas');
+
+  let active = false;
+  let rafId = null;
+
+  function stopCanvas() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function startCanvas() {
+    stopCanvas();
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stars = Array.from({ length: 40 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 37) % 62) / 100,
+      r: 0.9 + (i % 3) * 0.7,
+      speed: 0.0005 + (i % 5) * 0.00025,
+    }));
+    let phase = 0;
+    function draw() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(230, Math.floor(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.28, 12, w * 0.5, h * 0.55, w * 0.75);
+      grad.addColorStop(0, 'rgba(41,151,255,0.28)');
+      grad.addColorStop(0.5, 'rgba(191,90,242,0.12)');
+      grad.addColorStop(1, 'rgba(3,7,18,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      stars.forEach(st => {
+        st.y = (st.y + (reduced ? 0 : st.speed)) % 0.62;
+        ctx.beginPath();
+        ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(148, 210, 255, 0.78)';
+        ctx.fill();
+      });
+
+      const horizonY = h * 0.56;
+      ctx.strokeStyle = 'rgba(41, 151, 255, 0.28)';
+      ctx.lineWidth = 1;
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 + i * 24, horizonY);
+        ctx.lineTo(w * 0.5 + i * 115, h + 10);
+        ctx.stroke();
+      }
+      for (let row = 0; row < 7; row++) {
+        const t = (row + (phase % 1)) / 7;
+        const y = horizonY + Math.pow(t, 1.8) * (h - horizonY);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(18, h * 0.86);
+      ctx.bezierCurveTo(w * 0.42, h * 0.85, w * 0.68, h * 0.68, w - 24, h * 0.16);
+      ctx.strokeStyle = '#30d158';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      const pulse = 5 + Math.sin(phase * 3.5) * 2.2;
+      ctx.beginPath();
+      ctx.arc(w - 24, h * 0.16, pulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(48, 209, 88, 0.32)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(w - 24, h * 0.16, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#30d158';
+      ctx.fill();
+
+      if (!reduced && active) {
+        phase += 0.018;
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+    draw();
+  }
+
+  btn.addEventListener('click', () => {
+    active = !active;
+    boring.hidden = active;
+    breakout.hidden = !active;
+    barLabel.textContent = active ? '✨ AGENTIC UI · 3D Canvas' : '📄 AI_Overview_Final_v2.pptx';
+    btn.textContent = active ? '↩ 지루한 PPT로' : '✨ AI 모드 전환 (Break the Slide)';
+    btn.className = active ? 'k-btn' : 'k-btn k-btn-primary';
+    simBox.style.borderColor = active ? 'rgba(41, 151, 255, 0.72)' : '';
+    simBox.style.boxShadow = active ? '0 0 36px rgba(41, 151, 255, 0.28)' : '';
+    if (active) startCanvas();
+    else stopCanvas();
+  });
+
+  window.__slideCleanup = stopCanvas;
+</script>

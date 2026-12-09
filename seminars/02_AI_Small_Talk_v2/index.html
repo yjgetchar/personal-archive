@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Small Talk v2 — 2026 AI 패러다임 오버뷰 (Pro Edition)</title>
+  <style>
+    :root {
+      --k-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --k-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --k-bg:
+        radial-gradient(ellipse 75% 44% at 50% 0%, rgba(41, 151, 255, 0.24), transparent 62%),
+        radial-gradient(circle at 86% 88%, rgba(88, 86, 214, 0.16), transparent 48%),
+        #000000;
+      --k-surface: rgba(18, 20, 26, 0.92);
+      --k-surface-2: rgba(28, 31, 40, 0.88);
+      --k-fg: #f5f5f7;
+      --k-muted: #a1a1a6;
+      --k-subtle: #6e6e73;
+      --k-border: rgba(255, 255, 255, 0.12);
+      --k-accent: #2997ff;
+      --k-accent-soft: rgba(41, 151, 255, 0.16);
+      --k-green: #30d158;
+      --k-green-soft: rgba(48, 209, 88, 0.16);
+      --k-amber: #ff9f0a;
+      --k-purple: #bf5af2;
+      --k-bar-bg: rgba(10, 10, 14, 0.84);
+      --k-shadow: 0 36px 96px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --k-code-bg: rgba(0, 0, 0, 0.56);
+    }
+    body.light-stage {
+      --k-bg:
+        radial-gradient(ellipse 75% 44% at 50% 0%, rgba(0, 113, 227, 0.12), transparent 60%),
+        linear-gradient(180deg, #f5f7fc 0%, #edf1f8 100%);
+      --k-surface: #ffffff;
+      --k-surface-2: #f4f6fa;
+      --k-fg: #1d1d1f;
+      --k-muted: #515154;
+      --k-subtle: #86868b;
+      --k-border: rgba(0, 0, 0, 0.10);
+      --k-accent: #0071e3;
+      --k-accent-soft: rgba(0, 113, 227, 0.10);
+      --k-green: #248a3d;
+      --k-green-soft: rgba(52, 199, 89, 0.14);
+      --k-amber: #c2410c;
+      --k-purple: #7c3aed;
+      --k-bar-bg: rgba(255, 255, 255, 0.84);
+      --k-shadow: 0 24px 64px rgba(0, 0, 0, 0.10);
+      --k-code-bg: #141720;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: var(--k-font);
+      background: var(--k-bg);
+      color: var(--k-fg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      letter-spacing: -0.012em;
+    }
+
+    /* Top Bar & Auto-Hide HUD */
+    .shell-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 16px; background: var(--k-bar-bg); border-bottom: 1px solid var(--k-border);
+      backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+      z-index: 25; flex-shrink: 0; transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .shell-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; min-width: 0; }
+    .v2-badge {
+      font-family: var(--k-mono); font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: linear-gradient(90deg, #2997ff, #bf5af2); color: #ffffff; letter-spacing: 0.04em;
+    }
+    .shell-controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .k-progress { height: 3px; width: 100%; background: var(--k-border); flex-shrink: 0; z-index: 24; }
+    .k-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158); transition: width 0.28s ease; }
+
+    body.hud-hidden .shell-bar,
+    body.hud-hidden .shell-hud {
+      opacity: 0.04;
+    }
+    body.hud-hidden .shell-bar:hover,
+    body.hud-hidden .shell-hud:hover {
+      opacity: 1;
+    }
+
+    /* Main Viewport */
+    .shell-body { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }
+    .stage-scroll {
+      flex: 1; min-width: 0; overflow-y: auto; touch-action: pan-y;
+      padding: clamp(10px, 1.4vw, 20px) clamp(12px, 1.8vw, 24px);
+      display: flex; align-items: flex-start; justify-content: center;
+      position: relative;
+    }
+    #slide-mount {
+      width: 100%; max-width: min(1560px, 96vw); margin: auto 0;
+      zoom: var(--stage-scale, 1);
+      background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 22px;
+      padding: clamp(20px, 2.5vw, 34px); box-shadow: var(--k-shadow);
+      backdrop-filter: saturate(160%) blur(24px); -webkit-backdrop-filter: saturate(160%) blur(24px);
+    }
+    body.fit-standard #slide-mount { max-width: 1200px; }
+    body.fit-wide #slide-mount { max-width: min(1560px, 96vw); }
+    body.fit-full .stage-scroll { padding: 8px 10px; }
+    body.fit-full #slide-mount { max-width: 100%; border-radius: 14px; padding: clamp(18px, 2.2vw, 30px); }
+
+    #slide-mount.anim-next { animation: kSlideNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-mount.anim-prev { animation: kSlidePrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes kSlideNext { from { opacity: 0; transform: translateX(22px) scale(0.992); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes kSlidePrev { from { opacity: 0; transform: translateX(-22px) scale(0.992); } to { opacity: 1; transform: translateX(0) scale(1); } }
+
+    /* Keynote Motion Kit */
+    [data-anim] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--anim-delay, 0ms);
+    }
+    [data-anim="scale"] { transform: scale(0.96) translateY(8px); }
+    [data-anim="fade"] { transform: none; }
+    .k-motion-ready [data-anim] { opacity: 1; transform: none; }
+
+    /* Keynote Step-by-Step Build Reveal (Active only when body.build-mode is ON) */
+    body.build-mode #slide-mount [data-build].build-locked {
+      opacity: 0.08 !important;
+      filter: blur(2.5px);
+      transform: translateY(10px) scale(0.99) !important;
+      pointer-events: none;
+      transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease !important;
+    }
+    body.build-mode #slide-mount [data-build].build-active {
+      opacity: 1 !important;
+      filter: none;
+      transform: none !important;
+      transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease !important;
+    }
+
+    .k-meter-track { height: 11px; border-radius: 999px; background: rgba(130, 140, 160, 0.18); overflow: hidden; }
+    .k-meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158); transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .k-flow-line { stroke-dasharray: 8 6; animation: kDashFlow 1.1s linear infinite; }
+    .k-flow-rev { stroke-dasharray: 8 6; animation: kDashRev 1.1s linear infinite; }
+    .k-pulse-ring { animation: kPulseRing 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes kDashFlow { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+    @keyframes kDashRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 28; } }
+    @keyframes kPulseRing { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.06); } }
+
+    /* Live Stage Tools: Laser Pointer, Drawing Canvas, Blackout Curtain */
+    body.laser-mode .stage-scroll { cursor: none; }
+    #laser-dot {
+      position: fixed; width: 18px; height: 18px; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #ff375f 42%, rgba(255, 55, 95, 0) 75%);
+      box-shadow: 0 0 18px 6px rgba(255, 55, 95, 0.72);
+      pointer-events: none; z-index: 60; transform: translate(-50%, -50%);
+      display: none;
+    }
+    body.laser-mode #laser-dot.visible { display: block; }
+
+    #draw-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 22; pointer-events: none; touch-action: none;
+    }
+    body.draw-mode #draw-canvas { pointer-events: auto; cursor: crosshair; }
+    #draw-pill {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 23;
+      padding: 5px 14px; border-radius: 999px; background: rgba(10, 14, 24, 0.92); color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45); font-size: 11.8px; font-weight: 700;
+      display: none; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    body.draw-mode #draw-pill { display: inline-flex; }
+
+    #blackout-curtain {
+      position: fixed; inset: 0; z-index: 90; background: #000000; color: rgba(255, 255, 255, 0.34);
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 24px;
+      font-family: var(--k-mono); font-size: 12px; cursor: pointer;
+    }
+    #blackout-curtain[hidden] { display: none; }
+
+    /* Live Ticker Strip for v2 Interactive Slides */
+    .k-ticker {
+      display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px;
+      background: var(--k-code-bg); border: 1px solid var(--k-border);
+      font-family: var(--k-mono); font-size: 11.8px; color: #38bdf8; overflow-x: auto; white-space: nowrap;
+    }
+    .k-ticker-dot { width: 8px; height: 8px; border-radius: 50%; background: #30d158; flex-shrink: 0; box-shadow: 0 0 8px #30d158; }
+
+    /* Shared Keynote Slide Typography & Utility Components */
+    .slide-root { display: flex; flex-direction: column; gap: 16px; }
+    .k-head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .k-eyebrow { font-family: var(--k-mono); font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em; color: var(--k-accent); text-transform: uppercase; }
+    .k-slide-num { font-family: var(--k-mono); font-size: 11.5px; font-weight: 700; color: var(--k-subtle); }
+    .k-title {
+      margin: 0; font-size: clamp(23px, 3vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -0.028em;
+      background: linear-gradient(180deg, #ffffff 24%, #9ec8ff 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    body.light-stage .k-title { background: none; color: #1d1d1f; }
+    .k-sub { margin: 0; font-size: clamp(13.8px, 1.25vw, 16.5px); line-height: 1.6; color: var(--k-muted); }
+    .k-callout {
+      padding: 13px 16px; border-radius: 12px; border-left: 4px solid var(--k-accent);
+      background: var(--k-accent-soft); font-size: 13.2px; line-height: 1.62; color: var(--k-fg);
+    }
+    .k-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: clamp(13.2px, 1.15vw, 15px); line-height: 1.66; color: var(--k-muted); }
+    .k-list strong { color: var(--k-fg); }
+    .k-code-inline { font-family: var(--k-mono); font-size: 0.88em; padding: 1px 6px; border-radius: 5px; background: var(--k-accent-soft); color: var(--k-accent); }
+    .k-code-block {
+      margin: 0; padding: 13px 15px; border-radius: 11px; background: var(--k-code-bg);
+      border: 1px solid var(--k-border); font-family: var(--k-mono); font-size: 11.8px; line-height: 1.62;
+      color: #e2e8f0; overflow-x: auto; white-space: pre;
+    }
+
+    .k-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-block-size: 30px; padding: 5px 11px; border-radius: 8px;
+      border: 1px solid var(--k-border); background: var(--k-surface-2); color: var(--k-fg);
+      font-family: var(--k-font); font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .k-btn:hover { transform: translateY(-1px); border-color: var(--k-accent); }
+    .k-btn:focus-visible, .k-tab:focus-visible, .k-card-btn:focus-visible { outline: 2.5px solid var(--k-accent); outline-offset: 2px; }
+    .k-btn:disabled { opacity: 0.38; cursor: default; transform: none; }
+    .k-btn-primary { background: var(--k-accent); color: #ffffff; border-color: transparent; }
+    .k-btn-soft { background: var(--k-accent-soft); color: var(--k-accent); border-color: rgba(41, 151, 255, 0.30); }
+    .k-btn.is-active { background: var(--k-accent); color: #ffffff; border-color: transparent; }
+    .k-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent);
+    }
+    .k-pill-green { background: var(--k-green-soft); color: var(--k-green); }
+
+    .k-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .k-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .k-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .k-grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 860px) {
+      .k-grid-2, .k-grid-3 { grid-template-columns: 1fr; }
+      .k-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .k-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .k-card {
+      padding: 15px 17px; border-radius: 14px; background: var(--k-surface-2);
+      border: 1px solid var(--k-border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .k-card-btn {
+      text-align: left; padding: 13px 14px; border-radius: 13px; background: var(--k-surface-2);
+      border: 1.5px solid var(--k-border); color: var(--k-fg); font: inherit; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+    }
+    .k-card-btn:hover { transform: translateY(-1px); border-color: var(--k-accent); }
+    .k-card-btn[aria-selected="true"] { border-color: var(--k-accent); background: var(--k-accent-soft); box-shadow: inset 0 -3px 0 var(--k-accent); }
+
+    .k-tablist { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--k-border); padding-bottom: 2px; }
+    .k-tab {
+      position: relative; flex: none; border: none; background: transparent; color: var(--k-muted);
+      padding: 9px 14px 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 8px 8px 0 0;
+    }
+    .k-tab:hover { background: var(--k-surface-2); color: var(--k-fg); }
+    .k-tab[aria-selected="true"] { color: var(--k-accent); }
+    .k-tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 8px 0 8px; border-bottom: 3px solid var(--k-accent); }
+
+    .k-svg-box { padding: 13px; border-radius: 14px; background: var(--k-surface-2); border: 1px solid var(--k-border); overflow-x: auto; }
+    .k-svg-box svg { display: block; width: 100%; height: auto; max-height: 325px; }
+    .k-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .k-table th, .k-table td { padding: 10px 13px; border-bottom: 1px solid var(--k-border); text-align: left; line-height: 1.55; }
+    .k-table th { background: var(--k-surface-2); font-weight: 700; color: var(--k-muted); font-size: 12px; }
+    .k-kpi-num { font-size: clamp(22px, 2.4vw, 31px); font-weight: 800; letter-spacing: -0.03em; color: var(--k-accent); line-height: 1.15; }
+    .k-qa { padding: 12px 15px; border-radius: 12px; background: var(--k-surface-2); border: 1px solid var(--k-border); }
+    .k-qa summary { cursor: pointer; font-weight: 700; font-size: 13.6px; }
+    .k-qa p { margin: 8px 0 0; font-size: 12.8px; color: var(--k-muted); line-height: 1.62; }
+
+    /* Drawers, Overview & Shortcuts Modal */
+    .side-drawer {
+      width: 340px; flex-shrink: 0; border-left: 1px solid var(--k-border); background: var(--k-surface);
+      padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; z-index: 26;
+    }
+    .side-drawer[hidden] { display: none; }
+    @media (max-width: 960px) {
+      .side-drawer { position: absolute; inset: 0 0 0 auto; width: min(340px, 90vw); box-shadow: -14px 0 40px rgba(0,0,0,0.45); }
+    }
+    .overview-layer {
+      position: absolute; inset: 0; z-index: 28; padding: 28px; overflow-y: auto;
+      background: rgba(6, 9, 18, 0.92); backdrop-filter: blur(14px);
+    }
+    .overview-layer[hidden] { display: none; }
+    .overview-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .ov-tile {
+      text-align: left; padding: 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.07); color: #f5f5f7; font: inherit; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .ov-tile.active { border-color: #2997ff; background: rgba(41,151,255,0.22); }
+    .shortcuts-box {
+      max-width: 720px; margin: 24px auto; padding: 22px 26px; border-radius: 18px;
+      background: rgba(18, 22, 32, 0.96); border: 1px solid rgba(255,255,255,0.16); color: #f5f5f7;
+    }
+    .kbd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    @media (max-width: 640px) { .kbd-grid { grid-template-columns: 1fr; } }
+    .kbd-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 9px; background: rgba(255,255,255,0.06); font-size: 13px; }
+    .kbd-key { font-family: var(--k-mono); font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(41,151,255,0.24); color: #64d2ff; }
+
+    /* Bottom HUD */
+    .shell-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 16px; background: var(--k-bar-bg); border-top: 1px solid var(--k-border);
+      backdrop-filter: saturate(180%) blur(24px); flex-shrink: 0; z-index: 25; transition: opacity 0.28s ease;
+    }
+    body.is-immersive-fs .shell-bar { padding: 6px 14px; }
+    body.is-immersive-fs .shell-hud { padding: 6px 14px; }
+
+    #copy-toast {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%) translateY(10px);
+      padding: 8px 16px; border-radius: 999px; background: rgba(18, 24, 38, 0.94); color: #30d158;
+      border: 1px solid rgba(48, 209, 88, 0.45); font-size: 12.5px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 80;
+    }
+    #copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print / Landscape PDF */
+    #print-all-slides { display: none; }
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { overflow: visible !important; height: auto !important; background: #ffffff !important; color: #1d1d1f !important; }
+      .shell-bar, .k-progress, .shell-body, .shell-hud, #laser-dot, #blackout-curtain, #copy-toast { display: none !important; }
+      #print-all-slides { display: block !important; }
+      .print-slide-page {
+        page-break-after: always; break-after: page;
+        padding: 14px 18px; border: 1px solid #d1d5db; border-radius: 12px; margin-bottom: 12px;
+        background: #ffffff; color: #1d1d1f;
+      }
+      .print-slide-page .k-title { background: none !important; color: #111827 !important; }
+      .print-slide-page [data-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .print-slide-meta { font-family: monospace; font-size: 10px; color: #0071e3; font-weight: 700; margin-bottom: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #slide-mount, #slide-mount.anim-next, #slide-mount.anim-prev,
+      .k-flow-line, .k-flow-rev, .k-pulse-ring { animation: none !important; }
+      [data-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .k-progress-fill, .k-btn, .k-card-btn, .k-meter-fill { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell-bar">
+    <div class="shell-brand">
+      <span class="v2-badge">v2 PRO</span>
+      <span id="deck-title-bar">AI Small Talk v2</span>
+    </div>
+    <div class="shell-controls">
+      <span id="timer-display" style="font-family:var(--k-mono); font-size:11.5px; font-weight:700; padding:4px 8px; border-radius:7px; background:var(--k-surface-2); border:1px solid var(--k-border);">00:00</span>
+      <button type="button" class="k-btn" id="btn-timer" aria-label="타이머 일시정지">⏸</button>
+      <button type="button" class="k-btn" id="btn-speaker" title="듀얼 모니터 발표자 콘솔 (P)">🖥️ 발표자 창</button>
+      <button type="button" class="k-btn" id="btn-laser" title="네온 레이저 포인터 (L)">🔴 레이저</button>
+      <button type="button" class="k-btn" id="btn-draw" title="화면 판서 펜 (D · C 지우기)">✏️ 판서</button>
+      <button type="button" class="k-btn" id="btn-build" title="Keynote 단계별 빌드 Reveal (V)">🎬 빌드 OFF</button>
+      <button type="button" class="k-btn" id="btn-fit" title="화면 폭 전환 (W)">↔ 와이드</button>
+      <span style="display:inline-flex; align-items:center; gap:2px;" role="group" aria-label="화면 배율 조절">
+        <button type="button" class="k-btn" id="btn-zoom-out" style="min-block-size:28px; padding:2px 7px;" aria-label="화면 축소">−</button>
+        <button type="button" class="k-btn" id="btn-zoom-reset" style="min-block-size:28px; padding:2px 6px; font-family:var(--k-mono); font-size:11px;" title="100% 초기화 (0)">100%</button>
+        <button type="button" class="k-btn" id="btn-zoom-in" style="min-block-size:28px; padding:2px 7px;" aria-label="화면 확대">+</button>
+      </span>
+      <button type="button" class="k-btn" id="btn-overview" title="목차 (G)">⊞ 목차</button>
+      <button type="button" class="k-btn" id="btn-notes" title="발표자 노트 (S)">🗒️ 노트</button>
+      <button type="button" class="k-btn" id="btn-refs" title="출처 (R)">📚 출처</button>
+      <button type="button" class="k-btn" id="btn-theme" title="무대 테마 (T)">☀️</button>
+      <button type="button" class="k-btn" id="btn-fs" title="전체화면 (F)">⛶ 전체화면</button>
+      <button type="button" class="k-btn" id="btn-help" title="단축키 안내 (?)">?</button>
+    </div>
+  </header>
+  <div class="k-progress"><div class="k-progress-fill" id="progress-fill"></div></div>
+
+  <div class="shell-body">
+    <main class="stage-scroll" id="stage-scroll">
+      <div id="slide-mount" aria-live="polite">불러오는 중...</div>
+      <canvas id="draw-canvas" aria-hidden="true"></canvas>
+      <div id="draw-pill">
+        <span>✏️ 판서 모드 ON</span>
+        <button type="button" class="k-btn" id="btn-draw-clear" style="min-block-size:22px; padding:1px 8px; font-size:11px;">🧹 지우기 (C)</button>
+        <button type="button" class="k-btn" id="btn-draw-off" style="min-block-size:22px; padding:1px 8px; font-size:11px;">종료 (D)</button>
+      </div>
+    </main>
+
+    <aside class="side-drawer" id="notes-drawer" hidden aria-label="발표자 노트">
+      <div class="k-head-row">
+        <strong style="font-size:13.5px; color:var(--k-accent);">🗒️ 발표자 노트 (notes.md)</strong>
+        <button type="button" class="k-btn" style="min-block-size:26px; padding:2px 8px; font-size:11px;" id="btn-notes-close">닫기</button>
+      </div>
+      <div id="notes-body" style="font-size:13.2px; line-height:1.72; white-space:pre-line; color:var(--k-fg);"></div>
+      <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--k-border);">
+        <div style="font-size:11px; font-weight:700; color:var(--k-subtle); margin-bottom:4px;">다음 슬라이드</div>
+        <div id="next-preview" style="font-size:12.5px; font-weight:700; color:var(--k-muted);"></div>
+      </div>
+    </aside>
+
+    <aside class="side-drawer" id="refs-drawer" hidden aria-label="참고 출처">
+      <div class="k-head-row">
+        <strong style="font-size:13.5px; color:var(--k-accent);">📚 참고 자료 (references.md)</strong>
+        <button type="button" class="k-btn" style="min-block-size:26px; padding:2px 8px; font-size:11px;" id="btn-refs-close">닫기</button>
+      </div>
+      <div id="refs-body" style="font-size:12.6px; line-height:1.7; color:var(--k-muted); overflow-wrap:anywhere;"></div>
+    </aside>
+
+    <div class="overview-layer" id="overview-layer" hidden>
+      <div style="max-width:1160px; margin:0 auto 16px; display:flex; justify-content:space-between; align-items:center; color:#fff;">
+        <strong style="font-size:16px;">⊞ 전체 슬라이드 목차 (클릭해 바로 이동)</strong>
+        <button type="button" class="k-btn" id="btn-overview-close">✕ 닫기</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+
+    <div class="overview-layer" id="help-layer" hidden>
+      <div class="shortcuts-box">
+        <div class="k-head-row">
+          <strong style="font-size:17px;">⌨️ AI Small Talk v2 Pro 무대 단축키</strong>
+          <button type="button" class="k-btn" id="btn-help-close">✕ 닫기</button>
+        </div>
+        <div class="kbd-grid">
+          <div class="kbd-row"><span>다음 / 이전 슬라이드 (또는 빌드)</span><span class="kbd-key">→ / ← / Space</span></div>
+          <div class="kbd-row"><span>듀얼 모니터 발표자 콘솔 열기</span><span class="kbd-key">P</span></div>
+          <div class="kbd-row"><span>네온 레이저 포인터 ON/OFF</span><span class="kbd-key">L</span></div>
+          <div class="kbd-row"><span>화면 판서 펜 / 판서 지우기</span><span class="kbd-key">D / C</span></div>
+          <div class="kbd-row"><span>Q&amp;A 화면 블랙아웃 (암전)</span><span class="kbd-key">B</span></div>
+          <div class="kbd-row"><span>Keynote 단계별 빌드 모드</span><span class="kbd-key">V</span></div>
+          <div class="kbd-row"><span>전체화면 전환</span><span class="kbd-key">F</span></div>
+          <div class="kbd-row"><span>상·하단 HUD 숨김 고정</span><span class="kbd-key">H</span></div>
+          <div class="kbd-row"><span>화면 폭 (와이드 · 꽉 차게 · 표준)</span><span class="kbd-key">W</span></div>
+          <div class="kbd-row"><span>화면 배율 축소 / 확대 / 초기화</span><span class="kbd-key">− / + / 0</span></div>
+          <div class="kbd-row"><span>슬라이드 목차 / 노트 / 출처</span><span class="kbd-key">G / S / R</span></div>
+          <div class="kbd-row"><span>다크 ↔ 밝은 무대 테마 전환</span><span class="kbd-key">T</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="shell-hud">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="k-btn" id="btn-prev">← 이전</button>
+      <span id="slide-counter" style="font-family:var(--k-mono); font-size:13px; font-weight:800; padding:0 8px;">01 / 13</span>
+      <button type="button" class="k-btn k-btn-primary" id="btn-next">다음 →</button>
+      <span id="build-indicator" style="font-family:var(--k-mono); font-size:11px; color:var(--k-accent); font-weight:700;" hidden></span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; font-size:11.2px; color:var(--k-subtle);">
+      <span>Pro 단축키 · P 발표자창 · L 레이저 · D 판서 · B 암전 · V 빌드 · H HUD숨김 · ? 전체보기</span>
+      <button type="button" class="k-btn" id="btn-blackout" style="min-block-size:24px; padding:2px 8px; font-size:11px;" title="화면 블랙아웃 (B)">⬛ 암전</button>
+    </div>
+  </footer>
+
+  <div id="laser-dot" aria-hidden="true"></div>
+  <div id="blackout-curtain" hidden>⬛ 화면 암전 중 — B 키 또는 화면을 클릭해 복귀</div>
+  <div id="copy-toast" role="status" aria-live="polite"></div>
+
+  <!-- STANDALONE_INJECT_SLOT -->
+
+  <script>
+    (async function bootSlidePackV2() {
+      const standalone = window.__STANDALONE_SEMINAR__ || null;
+      let manifest = null, notesMd = '', refsMd = '';
+      const slideCache = new Map();
+
+      function showCopyToast(msg) {
+        const el = document.getElementById('copy-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showCopyToast._t);
+        showCopyToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+      window.__copySlideText = async function (text, btn) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          if (btn) {
+            const prev = btn.textContent;
+            btn.textContent = '✅ 복사됨!';
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          }
+          showCopyToast('📋 클립보드에 복사했습니다.');
+        } catch {
+          showCopyToast('복사를 완료하지 못했습니다.');
+        }
+      };
+
+      function parseNotesBySlide(md) {
+        const out = {};
+        if (!md) return out;
+        const parts = md.split(/(?:^|\n)##\s+(?:Slide\s*)?(\d+)[^\n]*\n/);
+        for (let i = 1; i < parts.length - 1; i += 2) out[Number(parts[i])] = parts[i + 1].trim();
+        return out;
+      }
+
+      function renderMarkdownLite(md) {
+        const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return esc(md)
+          .replace(/^### (.+)$/gm, '<h4 style="margin:12px 0 4px; color:var(--k-fg);">$1</h4>')
+          .replace(/^## (.+)$/gm, '<h3 style="margin:14px 0 6px; color:var(--k-accent);">$1</h3>')
+          .replace(/^# (.+)$/gm, '<h2 style="margin:0 0 8px; color:var(--k-fg); font-size:16px;">$1</h2>')
+          .replace(/\*\*([^*\n]+)\*\*/g, '<strong style="color:var(--k-fg);">$1</strong>')
+          .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--k-accent);">$1 ↗</a>')
+          .replace(/\n/g, '<br>');
+      }
+
+      if (standalone) {
+        manifest = standalone.manifest;
+        notesMd = standalone.notes_md || '';
+        refsMd = standalone.references_md || '';
+        Object.entries(standalone.slides_html || {}).forEach(([k, v]) => slideCache.set(k, v));
+      } else {
+        manifest = await fetch('seminar.json', { cache: 'no-store' }).then(r => r.json());
+        try { notesMd = await fetch('notes.md', { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')); } catch {}
+        try { refsMd = await fetch('references.md', { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')); } catch {}
+      }
+
+      const slides = manifest.slides || [];
+      const notesMap = parseNotesBySlide(notesMd);
+      document.title = manifest.title || 'Seminar v2';
+      document.getElementById('refs-body').innerHTML = renderMarkdownLite(refsMd || '등록된 참고 자료가 없습니다.');
+
+      let curIdx = 0;
+      const hashNum = parseInt((location.hash || '').replace('#', ''), 10);
+      if (Number.isFinite(hashNum) && hashNum >= 1 && hashNum <= slides.length) curIdx = hashNum - 1;
+
+      // Timer & BroadcastChannel Dual-Monitor Speaker Sync
+      let timerSec = 0, timerOn = true;
+      const syncChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('yj-seminar-v2-sync') : null;
+      function formatClock(sec) {
+        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }
+      function pushSpeakerSync() {
+        if (!syncChannel || !slides[curIdx]) return;
+        const sl = slides[curIdx];
+        const next = slides[curIdx + 1];
+        syncChannel.postMessage({
+          type: 'state',
+          index: curIdx,
+          total: slides.length,
+          title: sl.title,
+          eyebrow: sl.eyebrow || '',
+          notes: notesMap[curIdx + 1] || sl.notes || '작성된 발표자 노트가 없습니다.',
+          nextTitle: next ? `${curIdx + 2}. ${next.title}` : '마지막 슬라이드입니다.',
+          timer: formatClock(timerSec),
+        });
+      }
+      if (syncChannel) {
+        syncChannel.onmessage = ev => {
+          const msg = ev.data || {};
+          if (msg.type === 'nav') {
+            if (msg.dir === 'next') stepForward();
+            else if (msg.dir === 'prev') stepBackward();
+            else if (Number.isInteger(msg.index)) renderSlide(msg.index);
+          } else if (msg.type === 'hello') {
+            pushSpeakerSync();
+          }
+        };
+      }
+      setInterval(() => {
+        if (!timerOn) return;
+        timerSec += 1;
+        document.getElementById('timer-display').textContent = formatClock(timerSec);
+        pushSpeakerSync();
+      }, 1000);
+
+      function openDualSpeakerWindow() {
+        const w = window.open('', 'yj_seminar_speaker_console', 'width=980,height=720');
+        if (!w) { showCopyToast('팝업 차단을 해제해 주세요.'); return; }
+        const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        w.document.open();
+        w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>발표자 콘솔 · ${esc(manifest.title)}</title>
+        <style>
+          body{margin:0;background:#0a0d14;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;display:flex;flex-direction:column;height:100vh;}
+          header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#121722;border-bottom:1px solid rgba(255,255,255,0.12);}
+          .clock{font-family:ui-monospace,monospace;font-size:34px;font-weight:800;color:#30d158;}
+          .counter{font-family:ui-monospace,monospace;font-size:20px;font-weight:800;color:#2997ff;}
+          main{flex:1;display:grid;grid-template-columns:1.45fr 1fr;gap:18px;padding:20px 24px;min-height:0;overflow:hidden;}
+          .pane{background:#141a26;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+          h2{margin:0;font-size:20px;line-height:1.35;}
+          #sp-notes{font-size:17px;line-height:1.8;white-space:pre-line;color:#e5e7eb;}
+          footer{display:flex;gap:10px;padding:12px 22px;background:#121722;border-top:1px solid rgba(255,255,255,0.12);}
+          button{padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:15px;font-weight:700;cursor:pointer;}
+          button.primary{background:#2997ff;border-color:transparent;}
+        </style></head><body>
+          <header><div><div style="font-size:11px;color:#64d2ff;font-weight:800;">DUAL MONITOR SPEAKER CONSOLE</div><div id="sp-eyebrow" style="font-size:13px;color:#a1a1a6;"></div></div>
+          <div style="display:flex;align-items:center;gap:20px;"><span class="counter" id="sp-counter">01 / ${slides.length}</span><span class="clock" id="sp-clock">00:00</span></div></header>
+          <main>
+            <section class="pane"><div style="font-size:12px;color:#64d2ff;font-weight:800;">🗒️ 발표자 대본 (notes.md)</div><div id="sp-notes">동기화 대기 중...</div></section>
+            <section class="pane"><div style="font-size:12px;color:#30d158;font-weight:800;">현재 슬라이드</div><h2 id="sp-title"></h2>
+            <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);"><div style="font-size:12px;color:#ff9f0a;font-weight:800;margin-bottom:6px;">⏭️ 다음 슬라이드</div><strong id="sp-next" style="font-size:16px;color:#cbd5e1;"></strong></div></section>
+          </main>
+          <footer><button id="sp-prev">← 이전</button><button class="primary" id="sp-next-btn">다음 →</button><span style="margin-left:auto;font-size:12px;color:#9ca3af;align-self:center;">← / → / Space 원격 조작 지원</span></footer>
+          <script>
+            const ch = new BroadcastChannel('yj-seminar-v2-sync');
+            ch.onmessage = e => {
+              const d = e.data || {};
+              if (d.type !== 'state') return;
+              document.getElementById('sp-counter').textContent = String(d.index + 1).padStart(2, '0') + ' / ' + String(d.total).padStart(2, '0');
+              document.getElementById('sp-clock').textContent = d.timer;
+              document.getElementById('sp-eyebrow').textContent = d.eyebrow;
+              document.getElementById('sp-title').textContent = d.title;
+              document.getElementById('sp-notes').textContent = d.notes;
+              document.getElementById('sp-next').textContent = d.nextTitle;
+            };
+            document.getElementById('sp-prev').onclick = () => ch.postMessage({ type: 'nav', dir: 'prev' });
+            document.getElementById('sp-next-btn').onclick = () => ch.postMessage({ type: 'nav', dir: 'next' });
+            window.addEventListener('keydown', e => {
+              if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); ch.postMessage({ type: 'nav', dir: 'next' }); }
+              else if (e.key === 'ArrowLeft') { e.preventDefault(); ch.postMessage({ type: 'nav', dir: 'prev' }); }
+            });
+            ch.postMessage({ type: 'hello' });
+          <\/script></body></html>`);
+        w.document.close();
+        setTimeout(pushSpeakerSync, 120);
+      }
+
+      // Drawing Canvas Layer
+      const drawCanvas = document.getElementById('draw-canvas');
+      const drawCtx = drawCanvas.getContext('2d');
+      let drawing = false;
+      function resizeDrawCanvas() {
+        const rect = drawCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        drawCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        drawCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function clearDrawing() {
+        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      }
+      window.addEventListener('resize', resizeDrawCanvas);
+      resizeDrawCanvas();
+      drawCanvas.addEventListener('pointerdown', e => {
+        if (!document.body.classList.contains('draw-mode')) return;
+        drawing = true;
+        const r = drawCanvas.getBoundingClientRect();
+        drawCtx.beginPath();
+        drawCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+        drawCanvas.setPointerCapture(e.pointerId);
+      });
+      drawCanvas.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        const r = drawCanvas.getBoundingClientRect();
+        drawCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+        drawCtx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
+        drawCtx.lineWidth = 4;
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+        drawCtx.stroke();
+      });
+      drawCanvas.addEventListener('pointerup', () => { drawing = false; });
+      drawCanvas.addEventListener('pointercancel', () => { drawing = false; });
+
+      // Laser Pointer Tracking
+      const laserDot = document.getElementById('laser-dot');
+      document.addEventListener('pointermove', e => {
+        if (!document.body.classList.contains('laser-mode')) return;
+        laserDot.style.left = `${e.clientX}px`;
+        laserDot.style.top = `${e.clientY}px`;
+        laserDot.classList.add('visible');
+      });
+
+      // Step-by-Step Build Reveal Mode
+      let buildMode = false;
+      let buildStep = 0;
+      let buildItems = [];
+      function syncBuildState() {
+        const ind = document.getElementById('build-indicator');
+        const btn = document.getElementById('btn-build');
+        document.body.classList.toggle('build-mode', buildMode);
+        btn.classList.toggle('is-active', buildMode);
+        btn.textContent = buildMode ? '🎬 빌드 ON' : '🎬 빌드 OFF';
+        if (!buildMode || !buildItems.length) {
+          buildItems.forEach(el => { el.classList.remove('build-locked', 'build-active'); });
+          ind.hidden = true;
+          return;
+        }
+        buildItems.forEach((el, i) => {
+          const unlocked = i < buildStep;
+          el.classList.toggle('build-locked', !unlocked);
+          el.classList.toggle('build-active', unlocked);
+        });
+        ind.hidden = false;
+        ind.textContent = `빌드 ${buildStep}/${buildItems.length}`;
+      }
+
+      async function loadSlideHtml(sl) {
+        if (slideCache.has(sl.file)) return slideCache.get(sl.file);
+        const resp = await fetch(sl.file, { cache: 'no-store' });
+        const text = await resp.text();
+        slideCache.set(sl.file, text);
+        return text;
+      }
+
+      function executeMountedScripts(container) {
+        const scripts = [...container.querySelectorAll('script')];
+        scripts.forEach(old => {
+          const fresh = document.createElement('script');
+          fresh.textContent = `(function(root){\n${old.textContent}\n})(document.getElementById('slide-mount'));`;
+          old.replaceWith(fresh);
+        });
+      }
+
+      const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function runKeynoteMotion(container) {
+        container.classList.remove('k-motion-ready');
+        const items = [...container.querySelectorAll('[data-anim]')];
+        items.forEach((el, idx) => {
+          const d = el.dataset.delay ? Number(el.dataset.delay) : idx * 55;
+          el.style.setProperty('--anim-delay', `${Math.min(d, 420)}ms`);
+        });
+        if (prefersReducedMotion()) { container.classList.add('k-motion-ready'); return; }
+        requestAnimationFrame(() => requestAnimationFrame(() => container.classList.add('k-motion-ready')));
+        container.querySelectorAll('[data-count-to]').forEach(el => {
+          const target = parseFloat(el.dataset.countTo);
+          if (!Number.isFinite(target)) return;
+          const prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '', dec = Number(el.dataset.decimals || 0);
+          const start = performance.now();
+          const tick = now => {
+            if (!container.contains(el)) return;
+            const t = Math.min(1, (now - start) / 680);
+            const val = target * (1 - Math.pow(1 - t, 3));
+            el.textContent = prefix + (dec > 0 ? val.toFixed(dec) : Math.round(val).toLocaleString()) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }
+
+      let prevIdx = -1;
+      async function renderSlide(idx) {
+        if (typeof window.__slideCleanup === 'function') {
+          try { window.__slideCleanup(); } catch {}
+          window.__slideCleanup = null;
+        }
+        clearDrawing();
+        const nextIdx = Math.max(0, Math.min(idx, slides.length - 1));
+        const direction = prevIdx >= 0 && nextIdx < prevIdx ? 'prev' : 'next';
+        prevIdx = nextIdx;
+        curIdx = nextIdx;
+        const sl = slides[curIdx];
+        const mount = document.getElementById('slide-mount');
+        const html = await loadSlideHtml(sl);
+
+        mount.classList.remove('anim-next', 'anim-prev', 'k-motion-ready');
+        void mount.offsetWidth;
+        mount.innerHTML = html;
+        mount.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+        executeMountedScripts(mount);
+        runKeynoteMotion(mount);
+
+        buildItems = [...mount.querySelectorAll('[data-build]')];
+        if (!buildItems.length) {
+          buildItems = [...mount.querySelectorAll('.slide-root > [data-anim]')].slice(2);
+          buildItems.forEach(el => el.setAttribute('data-build', 'auto'));
+        }
+        buildStep = buildMode ? Math.min(1, buildItems.length) : buildItems.length;
+        syncBuildState();
+
+        const total = slides.length;
+        document.getElementById('deck-title-bar').textContent = `${manifest.title} (${curIdx + 1}/${total})`;
+        document.getElementById('slide-counter').textContent = `${String(curIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        document.getElementById('progress-fill').style.width = `${((curIdx + 1) / total) * 100}%`;
+        document.getElementById('btn-prev').disabled = curIdx <= 0 && (!buildMode || buildStep <= 1);
+        document.getElementById('btn-next').disabled = curIdx >= total - 1 && (!buildMode || buildStep >= buildItems.length);
+        document.getElementById('notes-body').textContent = notesMap[curIdx + 1] || sl.notes || '작성된 발표자 노트가 없습니다.';
+        const next = slides[curIdx + 1];
+        document.getElementById('next-preview').textContent = next ? `${curIdx + 2}. ${next.title}` : '마지막 슬라이드입니다.';
+        document.getElementById('stage-scroll').scrollTop = 0;
+
+        if (!standalone) history.replaceState(null, '', `#${curIdx + 1}`);
+        renderOverviewGrid();
+        pushSpeakerSync();
+      }
+
+      function stepForward() {
+        if (buildMode && buildStep < buildItems.length) {
+          buildStep += 1;
+          syncBuildState();
+          document.getElementById('btn-next').disabled = curIdx >= slides.length - 1 && buildStep >= buildItems.length;
+          return;
+        }
+        if (curIdx < slides.length - 1) renderSlide(curIdx + 1);
+      }
+      function stepBackward() {
+        if (buildMode && buildStep > 1) {
+          buildStep -= 1;
+          syncBuildState();
+          return;
+        }
+        if (curIdx > 0) renderSlide(curIdx - 1);
+      }
+
+      function renderOverviewGrid() {
+        const grid = document.getElementById('overview-grid');
+        grid.innerHTML = slides.map((s, i) => `
+          <button type="button" class="ov-tile ${i === curIdx ? 'active' : ''}" data-go="${i}">
+            <span style="font-family:var(--k-mono); font-size:11px; color:#64d2ff; font-weight:800;">SLIDE ${String(i + 1).padStart(2, '0')} · ${s.eyebrow || ''}</span>
+            <strong style="font-size:14px; line-height:1.35;">${s.title}</strong>
+            <span style="font-size:11px; opacity:0.7;">${s.file}</span>
+          </button>
+        `).join('');
+      }
+
+      const notesDrawer = document.getElementById('notes-drawer');
+      const refsDrawer = document.getElementById('refs-drawer');
+      const ovLayer = document.getElementById('overview-layer');
+      const helpLayer = document.getElementById('help-layer');
+      const blackoutEl = document.getElementById('blackout-curtain');
+
+      function toggleLaser() {
+        const on = document.body.classList.toggle('laser-mode');
+        if (on) { document.body.classList.remove('draw-mode'); document.getElementById('btn-draw').classList.remove('is-active'); }
+        document.getElementById('btn-laser').classList.toggle('is-active', on);
+        if (!on) laserDot.classList.remove('visible');
+      }
+      function toggleDraw() {
+        const on = document.body.classList.toggle('draw-mode');
+        if (on) { document.body.classList.remove('laser-mode'); document.getElementById('btn-laser').classList.remove('is-active'); laserDot.classList.remove('visible'); resizeDrawCanvas(); }
+        document.getElementById('btn-draw').classList.toggle('is-active', on);
+      }
+      function toggleBlackout() { blackoutEl.hidden = !blackoutEl.hidden; }
+      blackoutEl.onclick = () => { blackoutEl.hidden = true; };
+
+      // Auto-Hide HUD in Fullscreen (3s idle) or manual H key
+      let manualHudHide = false, idleTimer = null;
+      function scheduleHudIdle() {
+        clearTimeout(idleTimer);
+        if (!manualHudHide) document.body.classList.remove('hud-hidden');
+        if (getFsEl() && !manualHudHide) {
+          idleTimer = setTimeout(() => document.body.classList.add('hud-hidden'), 3000);
+        }
+      }
+      document.addEventListener('pointermove', scheduleHudIdle);
+
+      document.getElementById('btn-prev').onclick = stepBackward;
+      document.getElementById('btn-next').onclick = stepForward;
+      document.getElementById('btn-timer').onclick = e => { timerOn = !timerOn; e.currentTarget.textContent = timerOn ? '⏸' : '▶'; };
+      document.getElementById('btn-speaker').onclick = openDualSpeakerWindow;
+      document.getElementById('btn-laser').onclick = toggleLaser;
+      document.getElementById('btn-draw').onclick = toggleDraw;
+      document.getElementById('btn-draw-clear').onclick = clearDrawing;
+      document.getElementById('btn-draw-off').onclick = toggleDraw;
+      document.getElementById('btn-blackout').onclick = toggleBlackout;
+      document.getElementById('btn-build').onclick = () => {
+        buildMode = !buildMode;
+        buildStep = buildMode ? Math.min(1, buildItems.length) : buildItems.length;
+        syncBuildState();
+      };
+      document.getElementById('btn-notes').onclick = () => { refsDrawer.hidden = true; notesDrawer.hidden = !notesDrawer.hidden; };
+      document.getElementById('btn-notes-close').onclick = () => { notesDrawer.hidden = true; };
+      document.getElementById('btn-refs').onclick = () => { notesDrawer.hidden = true; refsDrawer.hidden = !refsDrawer.hidden; };
+      document.getElementById('btn-refs-close').onclick = () => { refsDrawer.hidden = true; };
+      document.getElementById('btn-overview').onclick = () => { helpLayer.hidden = true; ovLayer.hidden = !ovLayer.hidden; };
+      document.getElementById('btn-overview-close').onclick = () => { ovLayer.hidden = true; };
+      document.getElementById('btn-help').onclick = () => { ovLayer.hidden = true; helpLayer.hidden = !helpLayer.hidden; };
+      document.getElementById('btn-help-close').onclick = () => { helpLayer.hidden = true; };
+      document.getElementById('overview-grid').onclick = e => {
+        const tile = e.target.closest('[data-go]');
+        if (!tile) return;
+        ovLayer.hidden = true;
+        renderSlide(Number(tile.dataset.go));
+      };
+      document.getElementById('btn-theme').onclick = e => {
+        const light = document.body.classList.toggle('light-stage');
+        e.currentTarget.textContent = light ? '🌙' : '☀️';
+      };
+
+      // Stage width & zoom controls
+      const PREF_KEY = 'seminar_stage_prefs_v1';
+      let fitMode = 'wide', stageScale = 1;
+      try {
+        const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+        if (saved && ['wide', 'full', 'standard'].includes(saved.fitMode)) fitMode = saved.fitMode;
+        if (saved && Number.isFinite(Number(saved.scale))) stageScale = Math.max(0.8, Math.min(1.4, Number(saved.scale)));
+      } catch {}
+      const fitLabels = { wide: '↔ 와이드', full: '⤢ 꽉 차게', standard: '◫ 표준폭' };
+      function applyStageSize() {
+        document.body.classList.remove('fit-standard', 'fit-wide', 'fit-full');
+        document.body.classList.add(`fit-${fitMode}`);
+        document.documentElement.style.setProperty('--stage-scale', String(stageScale));
+        document.getElementById('btn-fit').textContent = fitLabels[fitMode] || '↔ 와이드';
+        document.getElementById('btn-zoom-reset').textContent = `${Math.round(stageScale * 100)}%`;
+        try { localStorage.setItem(PREF_KEY, JSON.stringify({ fitMode, scale: stageScale })); } catch {}
+      }
+      document.getElementById('btn-fit').onclick = () => {
+        const ord = ['wide', 'full', 'standard'];
+        fitMode = ord[(ord.indexOf(fitMode) + 1) % ord.length];
+        applyStageSize();
+      };
+      document.getElementById('btn-zoom-out').onclick = () => { stageScale = Math.max(0.8, Math.round((stageScale - 0.1) * 10) / 10); applyStageSize(); };
+      document.getElementById('btn-zoom-in').onclick = () => { stageScale = Math.min(1.4, Math.round((stageScale + 0.1) * 10) / 10); applyStageSize(); };
+      document.getElementById('btn-zoom-reset').onclick = () => { stageScale = 1; applyStageSize(); };
+      applyStageSize();
+
+      // Fullscreen (Chrome/Safari/Fallback)
+      const fsBtn = document.getElementById('btn-fs');
+      const getFsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+      const syncFsBtn = () => {
+        const active = Boolean(getFsEl()) || document.body.classList.contains('is-immersive-fs');
+        fsBtn.textContent = active ? '⤢ 종료' : '⛶ 전체화면';
+        scheduleHudIdle();
+      };
+      document.addEventListener('fullscreenchange', syncFsBtn);
+      document.addEventListener('webkitfullscreenchange', syncFsBtn);
+      fsBtn.onclick = () => {
+        if (getFsEl()) {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          return;
+        }
+        if (document.body.classList.contains('is-immersive-fs')) {
+          document.body.classList.remove('is-immersive-fs');
+          syncFsBtn();
+          return;
+        }
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (typeof req === 'function') {
+          try {
+            const p = req.call(el);
+            if (p && typeof p.catch === 'function') p.catch(() => { document.body.classList.add('is-immersive-fs'); syncFsBtn(); });
+          } catch { document.body.classList.add('is-immersive-fs'); syncFsBtn(); }
+        } else { document.body.classList.add('is-immersive-fs'); syncFsBtn(); }
+      };
+
+      window.addEventListener('keydown', e => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.target.closest('input, textarea, select')) return;
+        if (!blackoutEl.hidden) { e.preventDefault(); blackoutEl.hidden = true; return; }
+        const onCtrl = e.target.closest('button, a, summary, [role="tab"]');
+        const k = e.key.toLowerCase();
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stepForward(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); stepBackward(); }
+        else if (e.key === ' ' && !onCtrl) { e.preventDefault(); stepForward(); }
+        else if (e.key === 'Home') { e.preventDefault(); renderSlide(0); }
+        else if (e.key === 'End') { e.preventDefault(); renderSlide(slides.length - 1); }
+        else if (k === 'g') { e.preventDefault(); helpLayer.hidden = true; ovLayer.hidden = !ovLayer.hidden; }
+        else if (k === 's') { e.preventDefault(); refsDrawer.hidden = true; notesDrawer.hidden = !notesDrawer.hidden; }
+        else if (k === 'r') { e.preventDefault(); notesDrawer.hidden = true; refsDrawer.hidden = !refsDrawer.hidden; }
+        else if (k === 't') { e.preventDefault(); document.getElementById('btn-theme').click(); }
+        else if (k === 'f') { e.preventDefault(); fsBtn.click(); }
+        else if (k === 'w') { e.preventDefault(); document.getElementById('btn-fit').click(); }
+        else if (k === 'p') { e.preventDefault(); openDualSpeakerWindow(); }
+        else if (k === 'l') { e.preventDefault(); toggleLaser(); }
+        else if (k === 'd') { e.preventDefault(); toggleDraw(); }
+        else if (k === 'c') { e.preventDefault(); clearDrawing(); }
+        else if (k === 'b') { e.preventDefault(); toggleBlackout(); }
+        else if (k === 'v') { e.preventDefault(); document.getElementById('btn-build').click(); }
+        else if (k === 'h') { e.preventDefault(); manualHudHide = !manualHudHide; document.body.classList.toggle('hud-hidden', manualHudHide); }
+        else if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); ovLayer.hidden = true; helpLayer.hidden = !helpLayer.hidden; }
+        else if (e.key === '+' || e.key === '=') { e.preventDefault(); document.getElementById('btn-zoom-in').click(); }
+        else if (e.key === '-' || e.key === '_') { e.preventDefault(); document.getElementById('btn-zoom-out').click(); }
+        else if (e.key === '0') { e.preventDefault(); document.getElementById('btn-zoom-reset').click(); }
+        else if (e.key === 'Escape') { ovLayer.hidden = true; helpLayer.hidden = true; }
+      });
+
+      let tx = null, ty = null;
+      const stageEl = document.getElementById('stage-scroll');
+      stageEl.addEventListener('touchstart', e => { if (e.touches.length === 1 && !document.body.classList.contains('draw-mode')) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+      stageEl.addEventListener('touchend', e => {
+        if (tx === null || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+        tx = ty = null;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (dx < 0) stepForward(); else stepBackward(); }
+      }, { passive: true });
+
+      await renderSlide(curIdx);
+    })();
+  </script>
+</body>
+</html>

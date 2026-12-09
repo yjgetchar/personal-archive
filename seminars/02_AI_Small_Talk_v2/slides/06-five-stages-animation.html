@@ -1,0 +1,336 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">06 · AI ENGINEERING EVOLUTION (2/2 · LIVE PACKET SIMULATOR)</span>
+    <span class="k-slide-num">06 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">움직임으로 이해하는 5단계: 발광 패킷과 라이브 실행 로그로 보기</h1>
+  <p class="k-sub" data-anim="up">실제 요청 패킷이 회로를 타고 이동하는 모습과 하단 실시간 로그로 1→5단계의 구조적 차이를 바로 체감하세요.</p>
+
+  <div class="k-head-row" data-anim="up">
+    <div style="display:flex; gap:6px; flex-wrap:wrap;" role="tablist" aria-label="5단계 애니메이션 선택" id="s06-tabs"></div>
+    <button type="button" class="k-btn k-btn-soft" id="s06-auto">▶ 1→5 자동 재생</button>
+  </div>
+
+  <!-- Live Animated Circuit Stage with Glowing Packets -->
+  <div class="k-svg-box" data-anim="scale" data-build="1" id="s06-stage" style="padding:16px; min-height:252px; display:flex; align-items:center; justify-content:center;"></div>
+
+  <!-- Live Execution Log Ticker -->
+  <div class="k-ticker" data-anim="up" data-build="2" id="s06-ticker">
+    <span class="k-ticker-dot"></span>
+    <span id="s06-ticker-text">실행 로그 초기화 중...</span>
+  </div>
+
+  <div class="k-card" id="s06-caption" data-anim="up" data-build="3" style="padding:12px 16px; flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"></div>
+</section>
+
+<script>
+  const scenes = [
+    {
+      name: '1. Prompt',
+      badge: '단발 직선 호출',
+      color: '#2997ff',
+      takeaway: '지시문 1번 → 답 1번. 사내 최신 맥락이 없으면 벽(환각)에 부딪혀 끝납니다.',
+      logs: [
+        '[Prompt] User → LLM: "결제 모듈 버그 고쳐줘" (컨텍스트 없음)',
+        '[Prompt] LLM 응답 생성 완료 — 사내 스키마 미확인으로 추측 코드 반환 ⚠️',
+      ],
+      svg: `<svg viewBox="0 0 864 210" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>1단계 프롬프트 엔지니어링 발광 패킷 흐름</title>
+        <rect x="44" y="68" width="146" height="72" rx="14" fill="#2997ff" fill-opacity="0.16" stroke="#2997ff" stroke-width="2"/>
+        <text x="117" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">👤 사용자</text>
+        <text x="117" y="120" text-anchor="middle" font-size="10" fill="#2997ff">단일 프롬프트 1줄</text>
+
+        <path d="M196 104 L344 104" stroke="#2997ff" stroke-width="3.5" class="k-flow-line"/>
+        <polygon points="344,98 358,104 344,110" fill="#2997ff"/>
+        <circle r="5.5" fill="#64d2ff"><animateMotion dur="1.5s" repeatCount="indefinite" path="M196 104 L350 104"/></circle>
+
+        <rect x="362" y="56" width="160" height="96" rx="16" fill="#2997ff" fill-opacity="0.22" stroke="#2997ff" stroke-width="2.4"/>
+        <text x="442" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">LLM</text>
+        <text x="442" y="118" text-anchor="middle" font-size="10.2" fill="currentColor" opacity="0.78">기억 없음 · 도구 없음</text>
+
+        <path d="M528 104 L656 104" stroke="#ff9f0a" stroke-width="3.5" class="k-flow-line"/>
+        <polygon points="656,98 670,104 656,110" fill="#ff9f0a"/>
+        <circle r="5.5" fill="#ff9f0a"><animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite" path="M528 104 L662 104"/></circle>
+
+        <rect x="674" y="68" width="152" height="72" rx="14" fill="#ff9f0a" fill-opacity="0.16" stroke="#ff9f0a" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="750" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#ff9f0a">📄 텍스트 응답</text>
+        <text x="750" y="120" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.82">최신 정보 없음 · 환각 위험</text>
+      </svg>`,
+    },
+    {
+      name: '2. Context',
+      badge: '오픈북 · 메모리 큐레이션',
+      color: '#0ea5e9',
+      takeaway: '사내 문서(RAG) · 핵심 스킬 · 압축 메모리를 선별 주입해 정답률을 끌어올립니다.',
+      logs: [
+        '[Context] RAG 검색: 사내 결제 스펙 문서 3단락 선별 주입',
+        '[Context] SKILL.md 지연 로드 + 이전 대화 압축 → 컨텍스트 35% 유지 ✅',
+      ],
+      svg: `<svg viewBox="0 0 864 210" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>2단계 컨텍스트 엔지니어링 발광 패킷 주입</title>
+        <rect x="28" y="24" width="166" height="44" rx="10" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="1.6"/>
+        <text x="111" y="51" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0ea5e9">🔎 사내 문서 (RAG)</text>
+        <rect x="28" y="84" width="166" height="44" rx="10" fill="#30d158" fill-opacity="0.16" stroke="#30d158" stroke-width="1.6"/>
+        <text x="111" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#30d158">📋 SKILL.md (지연 로드)</text>
+        <rect x="28" y="144" width="166" height="44" rx="10" fill="#bf5af2" fill-opacity="0.16" stroke="#bf5af2" stroke-width="1.6"/>
+        <text x="111" y="171" text-anchor="middle" font-size="11.5" font-weight="800" fill="#bf5af2">🗜️ 요약된 작업 기억</text>
+
+        <path d="M198 46 L290 92" stroke="#0ea5e9" stroke-width="2.6" class="k-flow-line"/>
+        <path d="M198 106 L290 106" stroke="#30d158" stroke-width="2.6" class="k-flow-line"/>
+        <path d="M198 166 L290 120" stroke="#bf5af2" stroke-width="2.6" class="k-flow-line"/>
+        <circle r="4.8" fill="#38bdf8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M198 46 L290 92"/></circle>
+        <circle r="4.8" fill="#30d158"><animateMotion dur="1.4s" begin="0.3s" repeatCount="indefinite" path="M198 106 L290 106"/></circle>
+        <circle r="4.8" fill="#bf5af2"><animateMotion dur="1.4s" begin="0.6s" repeatCount="indefinite" path="M198 166 L290 120"/></circle>
+
+        <rect x="294" y="42" width="194" height="128" rx="16" fill="#0ea5e9" fill-opacity="0.14" stroke="#0ea5e9" stroke-width="2.2"/>
+        <text x="391" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0ea5e9">Context Window</text>
+        <rect x="314" y="84" width="154" height="18" rx="6" fill="#30d158" fill-opacity="0.85"/>
+        <text x="391" y="97" text-anchor="middle" font-size="9.5" font-weight="800" fill="#042f2e">핵심 신호만 35% 충전</text>
+        <rect x="314" y="112" width="154" height="40" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.24"/>
+        <text x="391" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">LLM 추론</text>
+
+        <path d="M494 106 L646 106" stroke="#30d158" stroke-width="3.2" class="k-flow-line"/>
+        <polygon points="646,100 660,106 646,112" fill="#30d158"/>
+        <circle r="5.5" fill="#30d158"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M494 106 L652 106"/></circle>
+
+        <rect x="664" y="68" width="166" height="76" rx="14" fill="#30d158" fill-opacity="0.18" stroke="#30d158" stroke-width="2"/>
+        <text x="747" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#30d158">✅ 근거 기반 응답</text>
+        <text x="747" y="122" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">아직 ‘실행’은 못 함</text>
+      </svg>`,
+    },
+    {
+      name: '3. Harness',
+      badge: '도구 · 샌드박스 · 승인 게이트',
+      color: '#5856d6',
+      takeaway: '하네스가 LLM에 손발(터미널·파일·MCP)과 안전장치(권한 승인)를 달아 실행합니다.',
+      logs: [
+        '[Harness] LLM 도구 호출 요청 → 정책 훅 검사(Read-Only MCP 허용, prod 쓰기 차단 🔒)',
+        '[Harness] 샌드박스 격리 실행 완료 → 터미널 · MCP · 브라우저 결과 수집 ✅',
+      ],
+      svg: `<svg viewBox="0 0 864 210" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>3단계 하네스 엔지니어링 안전 실행 패킷 흐름</title>
+        <rect x="44" y="20" width="440" height="170" rx="18" fill="#5856d6" fill-opacity="0.14" stroke="#5856d6" stroke-width="2.5"/>
+        <text x="66" y="46" font-size="12.5" font-weight="800" fill="#bf5af2">🛡️ HARNESS (샌드박스 · 권한 · 예산 가드레일)</text>
+
+        <rect x="70" y="68" width="144" height="94" rx="12" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.32"/>
+        <text x="142" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">LLM Core</text>
+        <text x="142" y="130" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.78">도구 호출 결정</text>
+
+        <path d="M218 115 L286 115" stroke="#bf5af2" stroke-width="3" class="k-flow-line"/>
+        <polygon points="286,109 298,115 286,121" fill="#bf5af2"/>
+        <circle r="5" fill="#d8b4fe"><animateMotion dur="1.3s" repeatCount="indefinite" path="M218 115 L292 115"/></circle>
+
+        <rect x="302" y="68" width="156" height="94" rx="12" fill="#ff9f0a" fill-opacity="0.18" stroke="#ff9f0a" stroke-width="2"/>
+        <text x="380" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ff9f0a">🔒 승인 &amp; 정책 훅</text>
+        <text x="380" y="126" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.82">위험 명령 차단</text>
+        <text x="380" y="144" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.82">샌드박스 격리 실행</text>
+
+        <path d="M488 115 L596 56" stroke="#2997ff" stroke-width="2.6" class="k-flow-line"/>
+        <path d="M488 115 L596 115" stroke="#30d158" stroke-width="2.6" class="k-flow-line"/>
+        <path d="M488 115 L596 172" stroke="#bf5af2" stroke-width="2.6" class="k-flow-line"/>
+        <circle r="4.8" fill="#64d2ff"><animateMotion dur="1.5s" repeatCount="indefinite" path="M488 115 L596 56"/></circle>
+        <circle r="4.8" fill="#30d158"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite" path="M488 115 L596 115"/></circle>
+        <circle r="4.8" fill="#d8b4fe"><animateMotion dur="1.5s" begin="0.8s" repeatCount="indefinite" path="M488 115 L596 172"/></circle>
+
+        <rect x="604" y="34" width="212" height="42" rx="10" fill="#2997ff" fill-opacity="0.16" stroke="#2997ff" stroke-width="1.6"/>
+        <text x="710" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">💻 터미널 · 코드 수정</text>
+        <rect x="604" y="94" width="212" height="42" rx="10" fill="#30d158" fill-opacity="0.16" stroke="#30d158" stroke-width="1.6"/>
+        <text x="710" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">🔌 사내 DB · API (MCP)</text>
+        <rect x="604" y="152" width="212" height="42" rx="10" fill="#bf5af2" fill-opacity="0.16" stroke="#bf5af2" stroke-width="1.6"/>
+        <text x="710" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">🌐 브라우저 자동 조작</text>
+      </svg>`,
+    },
+    {
+      name: '4. Loop',
+      badge: '실행 → 검증 → 자가 교정 순환',
+      color: '#bf5af2',
+      takeaway: '단발 50% 성공률도 테스트·린트 검증 루프를 3~4회 돌면 95%+ 신뢰도로 수렴합니다.',
+      logs: [
+        '[Loop #1] 코드 수정 완료 → pytest 실행: FAIL (TypeError at line 42) ❌',
+        '[Loop #2] 스택 트레이스 분석 → 자동 재수정 → pytest 14/14 PASS → 루프 종료 ✅',
+      ],
+      svg: `<svg viewBox="0 0 864 210" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>4단계 루프 엔지니어링 발광 패킷 순환</title>
+        <rect x="44" y="68" width="166" height="72" rx="14" fill="#2997ff" fill-opacity="0.18" stroke="#2997ff" stroke-width="2"/>
+        <text x="127" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#2997ff">1. 계획 &amp; 수정</text>
+        <text x="127" y="120" text-anchor="middle" font-size="10" fill="currentColor">코드/문서 작성</text>
+
+        <path d="M214 104 L318 104" stroke="#bf5af2" stroke-width="3.2" class="k-flow-line"/>
+        <polygon points="318,98 332,104 318,110" fill="#bf5af2"/>
+        <circle r="5.5" fill="#d8b4fe"><animateMotion dur="1.4s" repeatCount="indefinite" path="M214 104 L326 104"/></circle>
+
+        <rect x="336" y="60" width="196" height="88" rx="16" fill="#bf5af2" fill-opacity="0.20" stroke="#bf5af2" stroke-width="2.5"/>
+        <text x="434" y="96" text-anchor="middle" font-size="13.5" font-weight="800" fill="#bf5af2">2. 자동 검증기</text>
+        <text x="434" y="118" text-anchor="middle" font-size="10.5" fill="currentColor">Test · Lint · Type · Lean</text>
+
+        <path d="M434 56 L434 24 L127 24 L127 62" fill="none" stroke="#ff9f0a" stroke-width="3" class="k-flow-line"/>
+        <polygon points="121,60 127,72 133,60" fill="#ff9f0a"/>
+        <circle r="5.5" fill="#ff9f0a"><animateMotion dur="2.1s" repeatCount="indefinite" path="M434 56 L434 24 L127 24 L127 66"/></circle>
+        <rect x="218" y="10" width="132" height="24" rx="12" fill="#ff9f0a"/>
+        <text x="284" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#000000">❌ 실패 시 자동 수정</text>
+
+        <path d="M536 104 L650 104" stroke="#30d158" stroke-width="3.4" class="k-flow-line"/>
+        <polygon points="650,98 664,104 650,110" fill="#30d158"/>
+        <circle r="5.5" fill="#30d158"><animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite" path="M536 104 L658 104"/></circle>
+        <text x="598" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#30d158">✅ 통과 시 종료</text>
+
+        <rect x="668" y="68" width="160" height="72" rx="14" fill="#30d158" fill-opacity="0.22" stroke="#30d158" stroke-width="2.2"/>
+        <text x="748" y="100" text-anchor="middle" font-size="13.5" font-weight="800" fill="#30d158">3. 증빙 완료</text>
+        <text x="748" y="121" text-anchor="middle" font-size="10" fill="currentColor">신뢰도 95%+ 수렴</text>
+      </svg>`,
+    },
+    {
+      name: '5. Graph',
+      badge: 'Node · 조건부 Edge · 다중 Loop · State 체크포인트',
+      color: '#30d158',
+      takeaway: '전문 에이전트(Node)를 조건부 분기(Edge)로 연결하고, 내부 검증 Loop + 반려 재라우팅 Loop + 상태(State) 저장까지 결합한 지능형 그래프입니다.',
+      logs: [
+        '[Graph] Node A Router → Edge 1(Researcher) & Edge 2(Coder) 병렬 라우팅',
+        '[Graph] Node D Tester FAIL → ↺ 내부 Loop로 Node C Coder 자동 재수정',
+        '[Graph] Node E Reviewer 보안 게이트 검증 → State Checkpoint 저장 후 END 머지 ✅',
+      ],
+      svg: `<svg viewBox="0 0 864 252" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>5단계 그래프 엔지니어링 발광 패킷 시뮬레이터</title>
+
+        <!-- Outer Graph-Level Reject Loop -->
+        <path d="M636 74 L636 22 L92 22 L92 84" fill="none" stroke="#ff453a" stroke-width="2.4" class="k-flow-line"/>
+        <polygon points="86,82 92,94 98,82" fill="#ff453a"/>
+        <circle r="5" fill="#ff453a"><animateMotion dur="3.4s" repeatCount="indefinite" path="M636 74 L636 22 L92 22 L92 88"/></circle>
+        <rect x="284" y="10" width="194" height="22" rx="11" fill="#ff453a"/>
+        <text x="381" y="25" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">↺ Reject Edge: 기준 미달 시 재설계 루프</text>
+
+        <!-- Node A -->
+        <rect x="18" y="94" width="148" height="74" rx="13" fill="#2997ff" fill-opacity="0.22" stroke="#2997ff" stroke-width="2.2"/>
+        <text x="92" y="119" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2997ff">Node A · Router</text>
+        <text x="92" y="139" text-anchor="middle" font-size="9.8" fill="currentColor">상태 분석 · 분기 결정</text>
+        <text x="92" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#64d2ff">💾 State 초기화</text>
+
+        <!-- Conditional Edges + Glowing Packets -->
+        <path d="M168 118 L234 78" stroke="#0ea5e9" stroke-width="2.4" class="k-flow-line"/>
+        <circle r="4.5" fill="#38bdf8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M168 118 L234 78"/></circle>
+        <text x="196" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#0ea5e9">Edge 1</text>
+
+        <path d="M168 144 L234 170" stroke="#bf5af2" stroke-width="2.4" class="k-flow-line"/>
+        <circle r="4.5" fill="#d8b4fe"><animateMotion dur="1.4s" begin="0.3s" repeatCount="indefinite" path="M168 144 L234 170"/></circle>
+        <text x="196" y="170" text-anchor="middle" font-size="9" font-weight="800" fill="#bf5af2">Edge 2</text>
+
+        <!-- Node B -->
+        <rect x="238" y="48" width="290" height="54" rx="12" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="1.8"/>
+        <text x="383" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0ea5e9">Node B · Researcher (격리 세션)</text>
+        <text x="383" y="90" text-anchor="middle" font-size="9.6" fill="currentColor">사내 RAG · MCP 근거 수집 → State 기록</text>
+
+        <!-- Node C & Node D + Inner Verification Loop -->
+        <rect x="238" y="140" width="134" height="58" rx="12" fill="#bf5af2" fill-opacity="0.18" stroke="#bf5af2" stroke-width="1.8"/>
+        <text x="305" y="165" text-anchor="middle" font-size="11.2" font-weight="800" fill="#bf5af2">Node C · Coder</text>
+        <text x="305" y="183" text-anchor="middle" font-size="9.4" fill="currentColor">코드 구현 · 수정</text>
+
+        <path d="M374 166 L402 166" stroke="#bf5af2" stroke-width="2.4" class="k-flow-line"/>
+        <polygon points="400,161 410,166 400,171" fill="#bf5af2"/>
+
+        <rect x="412" y="140" width="124" height="58" rx="12" fill="#ff9f0a" fill-opacity="0.18" stroke="#ff9f0a" stroke-width="1.8"/>
+        <text x="474" y="165" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ff9f0a">Node D · Tester</text>
+        <text x="474" y="183" text-anchor="middle" font-size="9.4" fill="currentColor">자동 테스트 검증</text>
+
+        <path d="M474 200 L474 218 L305 218 L305 202" fill="none" stroke="#ff9f0a" stroke-width="2.2" class="k-flow-line"/>
+        <polygon points="300,204 305,194 310,204" fill="#ff9f0a"/>
+        <circle r="4.5" fill="#ff9f0a"><animateMotion dur="1.8s" repeatCount="indefinite" path="M474 200 L474 218 L305 218 L305 198"/></circle>
+        <text x="390" y="214" text-anchor="middle" font-size="9" font-weight="800" fill="#ff9f0a">↺ 내부 Loop: Fail 시 Coder 재수정</text>
+
+        <!-- Fan-in to Node E -->
+        <path d="M530 75 L574 114" stroke="#30d158" stroke-width="2.4" class="k-flow-line"/>
+        <path d="M538 168 L574 140" stroke="#30d158" stroke-width="2.4" class="k-flow-line"/>
+        <circle r="4.5" fill="#30d158"><animateMotion dur="1.5s" repeatCount="indefinite" path="M530 75 L574 114"/></circle>
+        <circle r="4.5" fill="#30d158"><animateMotion dur="1.5s" begin="0.5s" repeatCount="indefinite" path="M538 168 L574 140"/></circle>
+
+        <!-- Node E -->
+        <rect x="576" y="76" width="144" height="104" rx="13" fill="#30d158" fill-opacity="0.20" stroke="#30d158" stroke-width="2.2"/>
+        <text x="648" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#30d158">Node E · Reviewer</text>
+        <text x="648" y="126" text-anchor="middle" font-size="9.6" fill="currentColor">품질 · 보안 게이트</text>
+        <text x="648" y="145" text-anchor="middle" font-size="9.4" font-weight="700" fill="#64d2ff">💾 Checkpoint 저장</text>
+        <text x="648" y="165" text-anchor="middle" font-size="9" fill="#ff9f0a">반려↑ / 승인→</text>
+
+        <!-- Approve Edge to END -->
+        <path d="M722 128 L754 128" stroke="#30d158" stroke-width="3" class="k-flow-line"/>
+        <polygon points="754,122 766,128 754,134" fill="#30d158"/>
+        <circle r="5" fill="#30d158"><animateMotion dur="1.2s" repeatCount="indefinite" path="M722 128 L762 128"/></circle>
+
+        <!-- END -->
+        <rect x="768" y="96" width="80" height="64" rx="14" fill="#30d158" fill-opacity="0.30" stroke="#30d158" stroke-width="2.4"/>
+        <text x="808" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#30d158">END</text>
+        <text x="808" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">머지·배포</text>
+
+        <text x="432" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.78">Graph 구성: Node(전문 에이전트) + Conditional Edge(조건 분기) + Nested Loop(내부·외부 회귀) + State Checkpoint</text>
+      </svg>`,
+    },
+  ];
+
+  let idx = 0;
+  let autoTimer = null;
+  let logTimer = null;
+  let logStep = 0;
+
+  const tabsEl = root.querySelector('#s06-tabs');
+  const stageEl = root.querySelector('#s06-stage');
+  const capEl = root.querySelector('#s06-caption');
+  const tickerText = root.querySelector('#s06-ticker-text');
+  const autoBtn = root.querySelector('#s06-auto');
+
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    autoBtn.textContent = '▶ 1→5 자동 재생';
+    autoBtn.className = 'k-btn k-btn-soft';
+  }
+  function stopLog() {
+    if (logTimer) { clearInterval(logTimer); logTimer = null; }
+  }
+  function startLog() {
+    stopLog();
+    const list = scenes[idx].logs || [];
+    logStep = 0;
+    if (tickerText && list.length) tickerText.textContent = list[0];
+    if (list.length > 1) {
+      logTimer = setInterval(() => {
+        logStep = (logStep + 1) % list.length;
+        if (tickerText) tickerText.textContent = list[logStep];
+      }, 2400);
+    }
+  }
+
+  function render() {
+    tabsEl.innerHTML = scenes.map((sc, i) => `
+      <button type="button" role="tab" class="k-btn ${i === idx ? 'k-btn-primary' : ''}" aria-selected="${i === idx}" data-i="${i}">${sc.name}</button>
+    `).join('');
+    const sc = scenes[idx];
+    stageEl.innerHTML = sc.svg;
+    capEl.innerHTML = `
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="k-pill" style="color:${sc.color};">${sc.name} · ${sc.badge}</span>
+        <strong style="font-size:13.8px;">${sc.takeaway}</strong>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="k-btn" id="s06-prev" ${idx <= 0 ? 'disabled' : ''}>←</button>
+        <button type="button" class="k-btn k-btn-soft" id="s06-next" ${idx >= scenes.length - 1 ? 'disabled' : ''}>다음 단계 →</button>
+      </div>
+    `;
+    capEl.querySelector('#s06-prev').onclick = () => { stopAuto(); idx = Math.max(0, idx - 1); render(); };
+    capEl.querySelector('#s06-next').onclick = () => { stopAuto(); idx = Math.min(scenes.length - 1, idx + 1); render(); };
+    startLog();
+  }
+
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    stopAuto();
+    idx = Number(b.dataset.i);
+    render();
+  });
+  autoBtn.addEventListener('click', () => {
+    if (autoTimer) { stopAuto(); return; }
+    autoBtn.textContent = '⏸ 자동 재생 중지';
+    autoBtn.className = 'k-btn k-btn-primary';
+    autoTimer = setInterval(() => { idx = (idx + 1) % scenes.length; render(); }, 3000);
+  });
+
+  window.__slideCleanup = () => { stopAuto(); stopLog(); };
+  render();
+</script>

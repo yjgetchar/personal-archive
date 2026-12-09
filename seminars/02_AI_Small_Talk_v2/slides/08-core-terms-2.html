@@ -1,0 +1,62 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">08 · CORE CONCEPTS (2/2) — MUST-KNOW 3 MORE</span>
+    <span class="k-slide-num">08 / 13</span>
+  </div>
+  <h1 class="k-title" data-anim="up">핵심 개념 ②: RAG · WORKTREE · EVALS 3축 지도 &amp; 10초 선택표</h1>
+  <p class="k-sub" data-anim="up">사내 실무에서 에이전트를 안정적으로 굴리려면 <strong>근거 읽기(RAG) → 격리 실행(WORKTREE) → 점수 검증(EVALS)</strong> 3축이 맞물려야 합니다.</p>
+
+  <!-- v2 Added: Visual 3-Axis SVG Diagram matching Slide 07 -->
+  <div class="k-svg-box" data-anim="scale" data-build="1" style="padding:11px 14px;">
+    <svg viewBox="0 0 864 116" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>RAG 근거 읽기에서 WORKTREE 격리 실행, EVALS 자동 채점으로 이어지는 3축 흐름</title>
+      <rect x="20" y="14" width="246" height="88" rx="13" fill="#0ea5e9" fill-opacity="0.16" stroke="#0ea5e9" stroke-width="2"/>
+      <text x="143" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0ea5e9">📚 1. RAG (오픈북 검색)</text>
+      <text x="143" y="64" text-anchor="middle" font-size="10.2" fill="currentColor">사내 위키 · PDF · 코드 근거 검색</text>
+      <text x="143" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0ea5e9">환각 차단 · 최신 지식 주입</text>
+
+      <path d="M270 58 L306 58" stroke="#0ea5e9" stroke-width="2.8" class="k-flow-line"/>
+      <polygon points="304,52 316,58 304,64" fill="#0ea5e9"/>
+      <circle r="4.8" fill="#38bdf8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M270 58 L312 58"/></circle>
+
+      <rect x="318" y="14" width="234" height="88" rx="13" fill="#ff375f" fill-opacity="0.16" stroke="#ff375f" stroke-width="2"/>
+      <text x="435" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ff375f">🚪 2. WORKTREE (독립 방)</text>
+      <text x="435" y="64" text-anchor="middle" font-size="10.2" fill="currentColor">git worktree · 서브에이전트 격리</text>
+      <text x="435" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ff375f">파일 충돌 · 컨텍스트 오염 방지</text>
+
+      <path d="M556 58 L592 58" stroke="#ff9f0a" stroke-width="2.8" class="k-flow-line"/>
+      <polygon points="590,52 602,58 590,64" fill="#ff9f0a"/>
+      <circle r="4.8" fill="#ff9f0a"><animateMotion dur="1.4s" begin="0.5s" repeatCount="indefinite" path="M556 58 L598 58"/></circle>
+
+      <rect x="604" y="14" width="240" height="88" rx="13" fill="#ff9f0a" fill-opacity="0.16" stroke="#ff9f0a" stroke-width="2"/>
+      <text x="724" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ff9f0a">📝 3. EVALS (자동 시험지)</text>
+      <text x="724" y="64" text-anchor="middle" font-size="10.2" fill="currentColor">고정 케이스 15~20개 점수 회귀 검증</text>
+      <text x="724" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ff9f0a">“느낌”이 아닌 숫자로 품질 판단</text>
+    </svg>
+  </div>
+
+  <!-- 10-Second 6-Term Quick Selector Grid -->
+  <div class="k-card" data-anim="up" data-build="2" style="padding:14px 18px; gap:10px;">
+    <strong style="font-size:13.8px; color:var(--k-accent);">🧭 10초 선택표 — 우리 팀에 이런 문제가 생기면 6가지 중 무엇부터 도입할까?</strong>
+    <div class="k-grid-3">
+      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #30d158; font-size:12.4px;">
+        <span style="color:var(--k-muted);">업무 양식·절차를 매번 까먹음</span><br><strong style="color:#30d158;">→ SKILL.md 작성</strong>
+      </div>
+      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #0ea5e9; font-size:12.4px;">
+        <span style="color:var(--k-muted);">사내 문서·정책을 몰라서 환각</span><br><strong style="color:#0ea5e9;">→ RAG 검색 연결</strong>
+      </div>
+      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #2997ff; font-size:12.4px;">
+        <span style="color:var(--k-muted);">DB·Jira·GitHub 실시간 조회 필요</span><br><strong style="color:#2997ff;">→ 읽기 전용 MCP 연결</strong>
+      </div>
+      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #bf5af2; font-size:12.4px;">
+        <span style="color:var(--k-muted);">위험 명령·무검증 완료가 불안</span><br><strong style="color:#bf5af2;">→ HARNESS 승인·검증 훅</strong>
+      </div>
+      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #ff9f0a; font-size:12.4px;">
+        <span style="color:var(--k-muted);">바꿨는데 성능이 올랐는지 모름</span><br><strong style="color:#ff9f0a;">→ 미니 EVALS 구축</strong>
+      </div>
+      <div style="padding:10px 13px; border-radius:10px; background:var(--k-surface); border-left:3.5px solid #ff375f; font-size:12.4px;">
+        <span style="color:var(--k-muted);">여러 에이전트가 동시에 충돌</span><br><strong style="color:#ff375f;">→ WORKTREE 병렬 격리</strong>
+      </div>
+    </div>
+  </div>
+</section>

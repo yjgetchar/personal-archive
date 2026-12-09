@@ -1,0 +1,107 @@
+{
+  "id": "ai-small-talk-v2",
+  "folder": "02_AI_Small_Talk_v2",
+  "title": "AI Small Talk v2 — 2026 AI 패러다임 오버뷰 (Pro Edition)",
+  "subtitle": "v1 전체 구성을 유지하면서 발광 패킷 모션 · 라이브 로그 티커 · herdr 운영 병목/보안 3선 · 복붙용 황금 프롬프트 3종 · 듀얼 모니터 발표자 콘솔(P) · 레이저(L)/판서(D)/블랙아웃(B) · 단계 빌드(V)까지 탑재한 확장 버전",
+  "category": "AI Overview Keynote · v2 Pro",
+  "speaker": "YJ",
+  "date": "2026-12-09",
+  "duration": "30~40분 (발표 25분 + Q&A 15분)",
+  "theme": "apple-keynote-cinema",
+  "publish_pages": true,
+  "tags": [
+    "v2 Pro Edition",
+    "AI Small Talk",
+    "발광 패킷 모션",
+    "듀얼 모니터 콘솔",
+    "레이저 · 판서 · 블랙아웃",
+    "단계 빌드 Reveal",
+    "herdr 보안 3선",
+    "황금 프롬프트 3종",
+    "Prompt → Graph",
+    "HARNESS · SKILL · MCP · RAG"
+  ],
+  "description": "기존 v1(01_AI_Small_Talk)을 그대로 보존한 채, 현장 발표용 프로 도구(레이저·판서·블랙아웃·듀얼 모니터 콘솔·HUD 자동 숨김·단계 빌드)와 발광 패킷 애니메이션·운영 병목/보안 3선·복붙 프롬프트 템플릿을 강화한 v2 패키지입니다.",
+  "notes_file": "notes.md",
+  "references_file": "references.md",
+  "slides": [
+    {
+      "id": "01-cover",
+      "file": "slides/01-cover.html",
+      "eyebrow": "01 · OPENING ICE BREAKER (v2 PRO)",
+      "title": "AI Small Talk v2 — 마지막 지루한 슬라이드에서 시작하다"
+    },
+    {
+      "id": "02-shockwaves-2026",
+      "file": "slides/02-shockwaves-2026.html",
+      "eyebrow": "02 · 2026 AI SHOCKWAVES",
+      "title": "2026년, 수학의 최후 보루가 열리다 — 그리고 테렌스 타오의 낙담"
+    },
+    {
+      "id": "03-millennium-dartmouth",
+      "file": "slides/03-millennium-dartmouth.html",
+      "eyebrow": "03 · FACT-CHECKED TIMELINE (1956 → 2026)",
+      "title": "70년의 수미상관: 다트머스에서 탄생한 AI, 수학의 정점에 서다"
+    },
+    {
+      "id": "04-lazy-developer",
+      "file": "slides/04-lazy-developer.html",
+      "eyebrow": "04 · FACT-CHECKED — THE LAZY DEVELOPER",
+      "title": "로렌 탄(@poteto) — 공장이 아니라 ‘미슐랭 주방’을 설계하라"
+    },
+    {
+      "id": "05-five-stages-map",
+      "file": "slides/05-five-stages-map.html",
+      "eyebrow": "05 · AI ENGINEERING EVOLUTION (1/2)",
+      "title": "AI 엔지니어링 5단계 진화: 프롬프트 → 컨텍스트 → 하네스 → 루프 → 그래프"
+    },
+    {
+      "id": "06-five-stages-animation",
+      "file": "slides/06-five-stages-animation.html",
+      "eyebrow": "06 · AI ENGINEERING EVOLUTION (2/2 · LIVE PACKET SIMULATOR)",
+      "title": "움직임으로 이해하는 5단계: 발광 패킷과 라이브 실행 로그로 보기"
+    },
+    {
+      "id": "07-core-terms-1",
+      "file": "slides/07-core-terms-1.html",
+      "eyebrow": "07 · CORE CONCEPTS (1/2) — THE BIG 3",
+      "title": "핵심 개념 ①: HARNESS · SKILL · MCP 한눈에 구분하기"
+    },
+    {
+      "id": "08-core-terms-2",
+      "file": "slides/08-core-terms-2.html",
+      "eyebrow": "08 · CORE CONCEPTS (2/2) — MUST-KNOW 3 MORE",
+      "title": "핵심 개념 ②: RAG · EVALS · WORKTREE 3축 지도 & 10초 선택표"
+    },
+    {
+      "id": "09-build-your-own-harness",
+      "file": "slides/09-build-your-own-harness.html",
+      "eyebrow": "09 · WHY HARNESS DESIGN MATTERS MOST",
+      "title": "핵심 결론: ‘어떤 모델을 쓰느냐’보다 ‘자신만의 하네스 설계’가 승부를 가른다"
+    },
+    {
+      "id": "10-my-harness-architecture",
+      "file": "slides/10-my-harness-architecture.html",
+      "eyebrow": "10 · REAL-WORLD CASE STUDY · MY LIVE HARNESS (v2)",
+      "title": "실전 공유: herdr 수직 하네스 라이브 통신 & 운영 병목 · 보안 3선"
+    },
+    {
+      "id": "11-engineer-how-to-build",
+      "file": "slides/11-engineer-how-to-build.html",
+      "eyebrow": "11 · HANDS-ON BLUEPRINT FOR ENGINEERS",
+      "title": "실무 엔지니어 예시: “이슈 수정 → PR 검증 자동화” 4단계로 만들기"
+    },
+    {
+      "id": "12-practical-tips",
+      "file": "slides/12-practical-tips.html",
+      "eyebrow": "12 · QUICK & HIGH-ROI DAILY TIPS + GOLDEN PROMPTS",
+      "title": "오늘 당장 써먹는 실무 AI 꿀팁 6선 & 복붙용 황금 프롬프트 3종"
+    },
+    {
+      "id": "13-internal-resources",
+      "file": "slides/13-internal-resources.html",
+      "eyebrow": "13 · INTERNAL RESOURCES HUB",
+      "title": "사내 참고 자료 및 시작하기"
+    }
+  ]
+}
