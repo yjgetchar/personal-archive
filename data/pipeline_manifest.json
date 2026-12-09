@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-11-20T10:55:01.319373",
+  "generated_at": "2026-12-09T15:55:53.768326",
   "pipeline_version": "3.0.0-hierarchical-deep-study",
   "study_rule_version": "3.0 (Deep-Study & Full Session Hierarchy Standard)",
   "public_notes_count": 124,
+  "seminars_count": 1,
   "total_tracks_count": 24,
   "private_excluded_count": 47,
   "total_qna_count": 600,
