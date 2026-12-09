@@ -1,0 +1,90 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">08 · EMPIRICAL PROOF &amp; THE PARADOX</span>
+    <span class="k-slide-num">08 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">실증 데이터: 왜 ‘모델 교체’보다 ‘하네스 설계’가 먼저인가?</h1>
+  <p class="k-sub" data-anim="up">방금 본 HARNESS · SKILL · 검증 루프를 바꾸는 것만으로 <strong>동일 모델 성능이 극적으로 달라지며</strong>, 반대로 과잉 설계는 비용 폭탄(Harness Tax)을 부릅니다.</p>
+
+  <!-- Big Visual KPIs -->
+  <div class="k-grid-3" data-anim="up">
+    <div class="k-card" style="padding:13px 16px; border-top:3px solid var(--k-green);">
+      <div class="k-kpi-num" style="color:var(--k-green);" data-count-to="13.7" data-prefix="+" data-suffix="%p" data-decimals="1">+13.7%p</div>
+      <strong style="font-size:13px;">모델 고정 · 하네스만 개선</strong>
+      <span style="font-size:11.8px; color:var(--k-muted);">LangChain TerminalBench 2.0 (52.8% → 66.5%)</span>
+    </div>
+    <div class="k-card" style="padding:13px 16px; border-top:3px solid var(--k-accent);">
+      <div class="k-kpi-num" data-count-to="6" data-prefix="최대 " data-suffix="×">최대 6×</div>
+      <strong style="font-size:13px;">동일 모델 내 하네스 성능 격차</strong>
+      <span style="font-size:11.8px; color:var(--k-muted);">도구 설계 · 복구 루프 · 컨텍스트 압축 효과</span>
+    </div>
+    <div class="k-card" style="padding:13px 16px; border-top:3px solid var(--k-amber);">
+      <div class="k-kpi-num" style="color:var(--k-amber);" data-count-to="5" data-prefix="최대 " data-suffix="×">최대 5×</div>
+      <strong style="font-size:13px;">과잉 래퍼의 Harness Tax</strong>
+      <span style="font-size:11.8px; color:var(--k-muted);">구형 모델용 강제 래퍼 → 토큰 낭비 (Build to Delete)</span>
+    </div>
+  </div>
+
+  <!-- Clean Visual Bar Chart SVG -->
+  <div class="k-svg-box" data-anim="scale">
+    <svg viewBox="0 0 864 142" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>LangChain TerminalBench 2.0 고정 모델 하네스 개선 실증 비교</title>
+      <text x="24" y="18" font-size="11.5" font-weight="800" fill="currentColor" opacity="0.86">동일 모델(gpt-5.2-codex) 완전 고정 · 하네스만 튜닝한 결과</text>
+
+      <text x="24" y="42" font-size="11.5" font-weight="800" fill="currentColor">Baseline Harness (기본 루프)</text>
+      <rect x="24" y="50" width="720" height="22" rx="7" fill="currentColor" fill-opacity="0.09"/>
+      <rect x="24" y="50" width="380" height="22" rx="7" fill="#64748b" fill-opacity="0.86"/>
+      <text x="760" y="66" font-size="13.5" font-weight="800" fill="#94a3b8">52.8%</text>
+
+      <text x="24" y="94" font-size="11.5" font-weight="800" fill="currentColor">Tuned Harness (검증 훅 · Context 압축 · Trace Analyzer Skill)</text>
+      <rect x="24" y="102" width="720" height="22" rx="7" fill="currentColor" fill-opacity="0.09"/>
+      <rect x="24" y="102" width="479" height="22" rx="7" fill="#30d158" fill-opacity="0.90"/>
+      <text x="760" y="118" font-size="13.5" font-weight="800" fill="#30d158">66.5%</text>
+    </svg>
+  </div>
+
+  <div class="k-tablist" role="tablist" aria-label="하네스 실증과 역설" id="s08-tabs" data-anim="up">
+    <button type="button" role="tab" class="k-tab" aria-selected="true" data-v="gains">📈 Context Rot 방어 4대 원칙</button>
+    <button type="button" role="tab" class="k-tab" aria-selected="false" data-v="paradox">⚠️ 역설: Harness Decay &amp; Build to Delete</button>
+  </div>
+  <div class="k-grid-4" id="s08-cards" role="tabpanel" data-anim="up"></div>
+</section>
+
+<script>
+  const views = {
+    gains: [
+      { icon: '🗜️', title: 'Compaction', desc: '오래된 도구 출력을 요약해 핵심 신호만 유지', col: '#2997ff' },
+      { icon: '🚪', title: 'Sub-agent 격리', desc: '조사·구현·검증 컨텍스트를 세션별로 분리', col: '#bf5af2' },
+      { icon: '📖', title: 'SKILL 지연 로드', desc: '필요한 순간에만 해당 매뉴얼을 읽어 토큰 절약', col: '#30d158' },
+      { icon: '💾', title: '파일 체크포인트', desc: '긴 작업 상태를 파일로 저장해 기억 소실 방지', col: '#0ea5e9' },
+    ],
+    paradox: [
+      { icon: '⛓️', title: 'Harness Decay', desc: '구형 모델용 경직된 래퍼가 신형 모델의 추론을 방해', col: '#ff9f0a' },
+      { icon: '💸', title: 'Harness Tax (5×)', desc: '과도한 핸드오프·시스템 프롬프트가 토큰 비용 폭증 유발', col: '#ff453a' },
+      { icon: '✂️', title: 'Build to Delete', desc: '새 모델 출시마다 불필요해진 보조바퀴를 과감히 제거', col: '#30d158' },
+      { icon: '📝', title: 'Evals 기반 판단', desc: '느낌이 아니라 평가셋 점수로 남길 규칙과 지울 규칙 판별', col: '#2997ff' },
+    ],
+  };
+
+  let cur = 'gains';
+  const tabs = root.querySelector('#s08-tabs');
+  const cardsEl = root.querySelector('#s08-cards');
+
+  function render() {
+    tabs.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === cur)));
+    cardsEl.innerHTML = views[cur].map(c => `
+      <div class="k-card" style="padding:12px 14px; border-top:3px solid ${c.col};">
+        <strong style="font-size:13.5px; color:${c.col};">${c.icon} ${c.title}</strong>
+        <div style="font-size:12px; color:var(--k-muted); line-height:1.5;">${c.desc}</div>
+      </div>
+    `).join('');
+  }
+
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    cur = b.dataset.v;
+    render();
+  });
+  render();
+</script>

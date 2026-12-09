@@ -1,0 +1,124 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">03 · FACT-CHECKED TIMELINE (1956 → 2026)</span>
+    <span class="k-slide-num">03 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">70년의 수미상관: 다트머스에서 탄생한 AI, 수학의 정점에 서다</h1>
+  <p class="k-sub" data-anim="up">1956년 ‘AI’가 명명된 곳에서 2026년 11월 수학과 박사 모집이 중단되기까지 — 팩트 기반으로 핵심 변곡점만 짚습니다.</p>
+
+  <!-- Visual Timeline Diagram -->
+  <div class="k-svg-box" data-anim="scale" id="s03-svg-wrap"></div>
+
+  <div class="k-card" id="s03-panel" role="tabpanel" data-anim="up" style="gap:10px;"></div>
+
+  <div class="k-grid-2" data-anim="up">
+    <div style="padding:11px 14px; border-radius:11px; background:var(--k-accent-soft); border-left:4px solid var(--k-accent); font-size:12.2px; line-height:1.55;">
+      <strong>✓ 팩트체크 ① 밀레니엄 난제</strong>: 리만 가설(GRH) Lean 코드는 2026.11.21 독립 커널 검증을 통과했으나, CMI 공식 상금은 <strong>학술지 게재 + 2년 대기 기간</strong>이 필요해 현재 ‘Active’ 상태입니다.
+    </div>
+    <div style="padding:11px 14px; border-radius:11px; background:rgba(255,159,10,0.10); border-left:4px solid var(--k-amber); font-size:12.2px; line-height:1.55;">
+      <strong>✓ 팩트체크 ② 다트머스 중단</strong>: 공식 사유는 <strong>학과 내부 재검토 + $50M 예산 감축 기조</strong>(재학생 지원 유지)이며, AI만 명시하진 않았으나 70년 상징성과 맞물려 큰 반향을 낳았습니다.
+    </div>
+  </div>
+</section>
+
+<script>
+  const milestones = [
+    {
+      year: '1956', tag: '탄생', title: '다트머스 워크숍', color: '#64748b',
+      metric: '‘Artificial Intelligence’ 명명',
+      summary: '존 매카시·민스키·섀넌이 다트머스 대학에 모여 논리 추론과 수학 증명의 기계화를 선언.',
+      impact: 'AI의 첫 번째 꿈 = 수학적 논리 추론',
+    },
+    {
+      year: '1997', tag: '탐색', title: 'IBM Deep Blue', color: '#0ea5e9',
+      metric: '초당 2억 수 탐색 · 체스 승리',
+      summary: '닫힌 규칙의 체스에서 기계 연산력이 인간 세계 챔피언을 최초로 추월.',
+      impact: '규칙 기반 탐색의 인간 초월',
+    },
+    {
+      year: '2016', tag: '직관', title: 'AlphaGo', color: '#2997ff',
+      metric: '강화학습 + 트리 탐색',
+      summary: '명시적 규칙 없이 보상 신호만으로 바둑의 직관과 형세 판단을 학습.',
+      impact: '직관 영역으로 확장된 AI',
+    },
+    {
+      year: '2022', tag: '언어', title: 'ChatGPT 대중화', color: '#8b5cf6',
+      metric: '2개월 만에 MAU 1억 명',
+      summary: '자연어가 곧 소프트웨어·코딩·리서치의 기본 인터페이스로 전환.',
+      impact: '대화형 코파일럿 시대 개막',
+    },
+    {
+      year: '2026.09~11', tag: '형식 증명', title: '밀레니엄 Lean 돌파', color: '#30d158',
+      metric: '88h 스웜 · 11.21 커널 검증',
+      summary: 'OpenAI 외력 나비에-스토크스(9월) · Claude × Levent Alpöge GRH Lean 라이브러리(11월, 독립 커널 검증 통과).',
+      impact: '기계 검증 가능한 최상위 수학 증명 생산',
+    },
+    {
+      year: '2026.11', tag: '학계 재편', title: '다트머스 PhD 중단', color: '#ff9f0a',
+      metric: '64년 만의 2027–28 모집 중단',
+      summary: '매년 7~9명 뽑던 수학과 박사 신입생 모집 일시 중단(학과 재검토·$50M 예산 감축 + AI 연구 전환 시점 교차).',
+      impact: '전통적 연구자 양성 모델의 재설계 신호',
+    },
+  ];
+
+  let idx = 4;
+  const svgWrap = root.querySelector('#s03-svg-wrap');
+  const panel = root.querySelector('#s03-panel');
+
+  function buildSvg(active) {
+    const startX = 24, stepX = 138;
+    const nodes = milestones.map((m, i) => {
+      const x = startX + i * stepX;
+      const cx = x + 62;
+      const on = i === active;
+      const line = i < milestones.length - 1
+        ? `<line x1="${cx + 16}" y1="54" x2="${cx + stepX - 16}" y2="54" stroke="${i < active ? '#2997ff' : 'rgba(130,140,160,0.35)'}" stroke-width="${i < active ? 2.6 : 1.5}"/>`
+        : '';
+      return `
+        ${line}
+        <g data-i="${i}" style="cursor:pointer;">
+          <rect x="${x}" y="12" width="124" height="114" rx="12" fill="${m.color}" fill-opacity="${on ? 0.22 : 0.06}" stroke="${on ? m.color : 'rgba(130,140,160,0.30)'}" stroke-width="${on ? 2.4 : 1}"/>
+          <circle cx="${cx}" cy="54" r="${on ? 15 : 11}" fill="${m.color}" fill-opacity="${on ? 1 : 0.35}"/>
+          <text x="${cx}" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${i + 1}</text>
+          <text x="${cx}" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="${m.color}">${m.year}</text>
+          <text x="${cx}" y="90" text-anchor="middle" font-size="10.8" font-weight="800" fill="currentColor">${m.title}</text>
+          <text x="${cx}" y="110" text-anchor="middle" font-size="9.2" font-weight="700" fill="${m.color}">${on ? '● 선택됨' : m.tag}</text>
+        </g>
+      `;
+    }).join('');
+    return `<svg viewBox="0 0 864 138" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>1956 다트머스 워크숍에서 2026 밀레니엄 난제 및 다트머스 PhD 중단까지의 6단계 타임라인</title>
+      ${nodes}
+    </svg>`;
+  }
+
+  function render() {
+    svgWrap.innerHTML = buildSvg(idx);
+    const m = milestones[idx];
+    panel.innerHTML = `
+      <div class="k-head-row">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="k-pill">${m.year} · ${m.tag}</span>
+          <strong style="font-size:18px;">${m.title}</strong>
+          <span class="k-pill k-pill-green">${m.metric}</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="k-btn" id="s03-prev" ${idx <= 0 ? 'disabled' : ''}>← 이전</button>
+          <button type="button" class="k-btn k-btn-soft" id="s03-next" ${idx >= milestones.length - 1 ? 'disabled' : ''}>다음 →</button>
+        </div>
+      </div>
+      <div style="font-size:14px; color:var(--k-fg); line-height:1.6;">${m.summary}</div>
+      <div style="font-size:12.8px; font-weight:700; color:var(--k-green);">✦ 전환점: ${m.impact}</div>
+    `;
+    panel.querySelector('#s03-prev').onclick = () => { if (idx > 0) { idx -= 1; render(); } };
+    panel.querySelector('#s03-next').onclick = () => { if (idx < milestones.length - 1) { idx += 1; render(); } };
+  }
+
+  svgWrap.addEventListener('click', e => {
+    const g = e.target.closest('[data-i]');
+    if (!g) return;
+    idx = Number(g.dataset.i);
+    render();
+  });
+  render();
+</script>

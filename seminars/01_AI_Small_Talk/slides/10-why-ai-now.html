@@ -1,0 +1,86 @@
+<section class="slide-root">
+  <div class="k-head-row" data-anim="fade">
+    <span class="k-eyebrow">10 · WHY WE MUST UNDERSTAND AI NOW</span>
+    <span class="k-slide-num">10 / 12</span>
+  </div>
+  <h1 class="k-title" data-anim="up">이제 우리는 AI를 ‘툴 사용법’이 아니라 ‘구조’로 알아야 한다</h1>
+  <p class="k-sub" data-anim="up">특정 툴 버튼과 모델 이름은 6개월이면 바뀌지만, 방금 본 <strong>컨텍스트 · 하네스 · 검증 · 격리 원리</strong>는 모델이 바뀌어도 남습니다.</p>
+
+  <!-- Visual Contrast Diagram: 6-Month Shelf Life vs 5-Year Structural Literacy -->
+  <div class="k-svg-box" data-anim="scale">
+    <svg viewBox="0 0 864 114" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>유통기한 6개월 툴 암기와 유통기한 5년 구조적 문해력 비교</title>
+      <rect x="20" y="16" width="380" height="82" rx="13" fill="#64748b" fill-opacity="0.12" stroke="#64748b" stroke-width="1.4"/>
+      <text x="40" y="42" font-size="11" font-weight="800" fill="#94a3b8">⏳ 유통기한 6개월 · 표면 사용법</text>
+      <text x="40" y="68" font-size="14" font-weight="800" fill="currentColor">모델 이름 · 단축 프롬프트 요령 암기</text>
+      <text x="40" y="88" font-size="10.2" fill="currentColor" opacity="0.72">새 버전이 나오면 바로 쓸모없어지는 지식</text>
+
+      <path d="M408 57 L454 57" stroke="#30d158" stroke-width="3" class="k-flow-line"/>
+      <polygon points="454,51 466,57 454,63" fill="#30d158"/>
+
+      <rect x="470" y="16" width="374" height="82" rx="13" fill="#30d158" fill-opacity="0.16" stroke="#30d158" stroke-width="2"/>
+      <text x="490" y="42" font-size="11" font-weight="800" fill="#30d158">🚀 유통기한 5년+ · 구조적 문해력</text>
+      <text x="490" y="68" font-size="14" font-weight="800" fill="currentColor">컨텍스트 · SKILL · MCP · RAG · 검증 루프</text>
+      <text x="490" y="88" font-size="10.2" fill="currentColor" opacity="0.86">어떤 모델·사내 에이전트가 와도 즉시 조립하는 힘</text>
+    </svg>
+  </div>
+
+  <div class="k-tablist" role="tablist" aria-label="역할별 전환 관점" id="s10-tabs" data-anim="up"></div>
+  <div class="k-grid-3" id="s10-panel" role="tabpanel" data-anim="up"></div>
+</section>
+
+<script>
+  const roles = [
+    {
+      icon: '🧭', name: '기획 · 운영 실무자',
+      before: '매번 채팅창에 길게 설명하며 초안 요청',
+      after: '사내 정책·양식을 담은 SKILL 플레이북 설계',
+      action: '주간 반복 업무 1개를 입력→기준→출력 1페이지 SKILL.md로 정리',
+    },
+    {
+      icon: '💻', name: '소프트웨어 엔지니어',
+      before: '직접 타이핑 + 사람 눈으로 한 줄씩 리뷰',
+      after: '하네스 · 워크트리 · 자동 검증 아티팩트 설계',
+      action: '반복 리뷰 지적 1건을 린트·테스트·스킬 규칙으로 코드화',
+    },
+    {
+      icon: '🎯', name: '팀장 · 테크 리더',
+      before: '개인별 라이선스만 배포 후 방치',
+      after: '사내 모델·MCP·공유 SKILL·Evals 인프라 구축',
+      action: '팀 병목 1개 선정 → 4주 소규모 파일럿(SKILL→MCP→Loop)',
+    },
+  ];
+
+  let idx = 0;
+  const tabsEl = root.querySelector('#s10-tabs');
+  const panelEl = root.querySelector('#s10-panel');
+
+  function render() {
+    tabsEl.innerHTML = roles.map((r, i) => `
+      <button type="button" role="tab" class="k-tab" aria-selected="${i === idx}" data-i="${i}">${r.icon} ${r.name}</button>
+    `).join('');
+    const r = roles[idx];
+    panelEl.innerHTML = `
+      <div class="k-card" style="padding:14px 16px;">
+        <span style="font-size:11px; font-weight:800; color:var(--k-subtle);">BEFORE</span>
+        <strong style="font-size:14.2px; color:var(--k-muted); line-height:1.5;">${r.before}</strong>
+      </div>
+      <div class="k-card" style="padding:14px 16px; border-color:rgba(41,151,255,0.4);">
+        <span style="font-size:11px; font-weight:800; color:var(--k-accent);">AFTER · 역할 전환</span>
+        <strong style="font-size:14.2px; line-height:1.5;">${r.after}</strong>
+      </div>
+      <div class="k-card" style="padding:14px 16px; background:var(--k-green-soft); border-color:rgba(48,209,88,0.4);">
+        <span style="font-size:11px; font-weight:800; color:var(--k-green);">🚀 오늘의 1가지 액션</span>
+        <strong style="font-size:14px; line-height:1.5;">${r.action}</strong>
+      </div>
+    `;
+  }
+
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    idx = Number(b.dataset.i);
+    render();
+  });
+  render();
+</script>
