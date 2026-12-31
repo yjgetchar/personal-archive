@@ -1,22 +1,29 @@
 {
-  "generated_at": "2026-12-09T20:50:40.037545",
+  "generated_at": "2026-12-31T17:02:02.643264",
   "pipeline_version": "3.0.0-hierarchical-deep-study",
   "study_rule_version": "3.0 (Deep-Study & Full Session Hierarchy Standard)",
-  "public_notes_count": 124,
+  "public_notes_count": 234,
+  "study_room_count": 110,
   "seminars_count": 2,
   "seminar_packs_count": 2,
-  "total_tracks_count": 24,
+  "total_tracks_count": 36,
   "private_excluded_count": 47,
-  "total_qna_count": 600,
+  "total_qna_count": 1590,
   "session_qna_count": 597,
   "live_qna_count": 32,
   "study_qna_count": 565,
-  "total_char_count": 1272995,
-  "avg_char_per_note": 10266,
+  "total_char_count": 2762390,
+  "avg_char_per_note": 11805,
+  "domains": {
+    "AI": 124,
+    "공부방": 110
+  },
   "sections": {
     "컨퍼런스": 112,
     "Youtuber": 11,
-    "Vibe_Cording": 1
+    "Vibe_Cording": 1,
+    "임베디드 설계": 10,
+    "반도체·SoC·메모리": 100
   },
   "conference_qna_count": 532,
   "conferences": {

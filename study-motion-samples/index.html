@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공부방 모션 디자인 스타일 20선 — 샘플 선택 갤러리</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #1d1d1f;
+      --muted: #52525b;
+      --divider: rgba(15, 23, 42, 0.10);
+      --blue: #007aff;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0 0 96px;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--divider);
+      padding: 12px 20px;
+    }
+    .header-inner {
+      max-width: 1420px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand-col h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-col p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .ctrl-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .pill-btn {
+      border: 1px solid var(--divider); background: var(--surface); color: var(--text);
+      border-radius: 99px; padding: 6px 13px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { background: var(--subtle); }
+    .pill-btn.is-active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .gallery-wrap {
+      max-width: 1420px; margin: 22px auto 0; padding: 0 20px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .gallery-grid.is-single {
+      grid-template-columns: minmax(0, 920px);
+      justify-content: center;
+    }
+    @media (max-width: 860px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-wrap { padding: 0 12px; }
+    }
+
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sample-card.is-picked {
+      border: 2px solid var(--blue);
+      box-shadow: 0 8px 28px rgba(0, 122, 255, 0.18);
+    }
+    .sample-card[hidden] { display: none !important; }
+
+    .card-head {
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--divider);
+    }
+    .card-title-row { display: flex; align-items: center; gap: 8px; }
+    .num-badge {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px; font-weight: 900;
+      padding: 3px 8px; border-radius: 7px;
+      background: #0f172a; color: #fff;
+    }
+    .card-title { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .card-badges { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .group-pill {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+    }
+    .group-pill.is-editorial { background: rgba(0,122,255,0.12); color: #0066cc; }
+    .group-pill.is-hybrid { background: rgba(124,58,237,0.12); color: #6d28d9; }
+    .group-pill.is-cinema { background: rgba(219,39,119,0.12); color: #be185d; }
+    .fit-pill {
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      background: var(--subtle); color: var(--muted);
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .stage-box svg, .stage-box img, .stage-box video {
+      width: 100%; height: 100%; display: block; object-fit: cover;
+    }
+    .hybrid-motion-svg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .h-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: 4px 10px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; white-space: nowrap;
+      line-height: 1.3; pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+    .h-pin.is-cyan { background: rgba(15,23,42,0.86); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.65); }
+    .h-pin.is-amber { background: rgba(15,23,42,0.86); color: #fde68a; border: 1px solid rgba(251,191,36,0.65); }
+    .h-pin.is-green { background: rgba(15,23,42,0.86); color: #86efac; border: 1px solid rgba(74,222,128,0.65); }
+    .h-pin.is-light-blue { background: rgba(255,255,255,0.92); color: #1d4ed8; border: 1px solid rgba(37,99,235,0.35); }
+    .h-pin.is-light-amber { background: rgba(255,255,255,0.92); color: #b45309; border: 1px solid rgba(217,119,6,0.35); }
+    .h-pin.is-light-green { background: rgba(255,255,255,0.92); color: #15803d; border: 1px solid rgba(22,163,74,0.35); }
+
+    .card-foot {
+      padding: 12px 16px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      border-top: 1px solid var(--divider);
+      background: #fafafa;
+    }
+    .card-tagline { margin: 0; font-size: 12.6px; line-height: 1.55; color: var(--text); font-weight: 500; }
+    .card-meta-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .ref-text { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .btn-pick {
+      border: 1px solid var(--divider); background: var(--surface); color: var(--text);
+      border-radius: 8px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-pick:hover { border-color: var(--blue); color: var(--blue); }
+    .sample-card.is-picked .btn-pick {
+      background: var(--blue); border-color: var(--blue); color: #fff;
+    }
+
+    /* Motion keyframes opted-in under prefers-reduced-motion: no-preference */
+    @keyframes mFlow { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+    @keyframes mPulse { 0%,100% { opacity: 0.45; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes mBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .m-flow-fast { animation: mFlow 1.4s linear infinite; }
+      .m-pulse { transform-box: fill-box; transform-origin: center; animation: mPulse 2s ease-in-out infinite; }
+      .m-bob { transform-box: fill-box; transform-origin: center; animation: mBob 2.2s ease-in-out infinite; }
+    }
+    body.motion-paused svg * { animation-play-state: paused !important; }
+
+    /* Floating Pick Tray */
+    .pick-tray[hidden] { display: none !important; }
+    .pick-tray {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 99px;
+      padding: 8px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      max-width: calc(100vw - 24px);
+      font-size: 12.5px; font-weight: 700;
+    }
+    .pick-copy-btn {
+      border: 0; background: #007aff; color: #fff;
+      padding: 6px 13px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .pick-clear-btn {
+      border: 1px solid rgba(148,163,184,0.35); background: transparent; color: #cbd5e1;
+      padding: 5px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-col">
+        <h1>🎨 공부방 모션 디자인 스타일 20선 — 샘플 선택 갤러리</h1>
+        <p>동일한 핵심 주제(5V → 220Ω → 13.6mA → LED)를 20가지 깔끔한 비주얼·모션 언어로 비교하고 원하는 번호를 선택하세요.</p>
+      </div>
+      <div class="ctrl-bar">
+        <a class="pill-btn" href="../#/notes/study-embedded-01-voltage-current-resistance">← 1강으로 돌아가기</a>
+        <button type="button" class="pill-btn is-active" data-filter="all" onclick="filterGroup('all', this)">전체 (20)</button>
+        <button type="button" class="pill-btn" data-filter="editorial" onclick="filterGroup('editorial', this)">깔끔한 에디토리얼·벡터 (12)</button>
+        <button type="button" class="pill-btn" data-filter="hybrid" onclick="filterGroup('hybrid', this)">나노바나나+모션 합성 (4)</button>
+        <button type="button" class="pill-btn" data-filter="cinema" onclick="filterGroup('cinema', this)">Omni 1.2 시네마 영상 (4)</button>
+        <button type="button" class="pill-btn" id="btn-cols" onclick="toggleCols()">⊞ 1열 크게 보기</button>
+        <button type="button" class="pill-btn" id="btn-pause" onclick="toggleGlobalMotion()">⏸ 전체 모션 일시정지</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery-wrap">
+    <section class="gallery-grid" id="gallery-grid" aria-label="20가지 모션 디자인 스타일 샘플">
+      
+      <article class="sample-card" data-num="01" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#01</span>
+            <h2 class="card-title">Brilliant.org Crisp Interactive</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.1 · Lv.2</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#ffffff;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Brilliant style motion">
+  <defs>
+    <radialGradient id="s01-led" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="#ffffff"/>
+  <path d="M120 112 H520 A24 24 0 0 1 544 136 V240 A24 24 0 0 1 520 264 H120 A24 24 0 0 1 96 240 V136 A24 24 0 0 1 120 112 Z" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+  <path d="M120 112 H520 A24 24 0 0 1 544 136 V240 A24 24 0 0 1 520 264 H120 A24 24 0 0 1 96 240 V136 A24 24 0 0 1 120 112 Z" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 26" class="m-flow-fast"/>
+  <!-- Battery Pill -->
+  <rect x="46" y="142" width="100" height="92" rx="20" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <rect x="78" y="132" width="36" height="10" rx="5" fill="#2563eb"/>
+  <text x="96" y="182" fill="#1d4ed8" font-size="13" font-weight="800" text-anchor="middle">전압 V</text>
+  <text x="96" y="209" fill="#0f172a" font-size="22" font-weight="900" text-anchor="middle">5.0V</text>
+  <!-- Resistor Zigzag Pill -->
+  <rect x="234" y="78" width="172" height="68" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+  <polyline points="262,112 276,96 292,128 308,96 324,128 340,96 356,128 370,112" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="64" fill="#b45309" font-size="13" font-weight="800" text-anchor="middle">저항 R = 220 Ω</text>
+  <!-- LED Glow -->
+  <circle cx="544" cy="188" r="56" fill="url(#s01-led)" class="m-pulse"/>
+  <circle cx="544" cy="188" r="28" fill="#10b981" stroke="#059669" stroke-width="3"/>
+  <text x="544" y="193" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle">LED</text>
+  <!-- Bottom Pill -->
+  <rect x="210" y="242" width="220" height="44" rx="22" fill="#0f172a"/>
+  <text x="320" y="269" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">I = 13.6 mA · 안전 점등</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">순백 배경 위 명쾌한 원색 도형과 부드러운 펄스 흐름 — 군더더기 없는 최고 가독성</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Brilliant.org / 인터랙티브 과학 교과서</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="01" onclick="togglePick('01', 'Brilliant.org Crisp Interactive')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="02" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#02</span>
+            <h2 class="card-title">Apple Keynote White Minimal</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.1 · Lv.2 · Lv.3</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#f5f5f7;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Apple White Minimal motion">
+  <defs>
+    <linearGradient id="s02-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f1f4"/>
+    </linearGradient>
+    <filter id="s02-sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f5f5f7"/>
+  <text x="44" y="48" fill="#86868b" font-size="12" font-weight="700" letter-spacing="1.2">OHM'S LAW · PRECISION FLOW</text>
+  <text x="44" y="76" fill="#1d1d1f" font-size="22" font-weight="800">5V 압력이 220Ω을 만나 13.6mA로 정제됩니다.</text>
+  <!-- Hairline bus -->
+  <line x1="120" y1="204" x2="520" y2="204" stroke="#d2d2d7" stroke-width="2"/>
+  <line x1="120" y1="204" x2="520" y2="204" stroke="#007aff" stroke-width="2.5" stroke-dasharray="18 72" stroke-linecap="round" class="m-flow-fast"/>
+  <!-- 3 Minimal Hardware Tiles -->
+  <g filter="url(#s02-sh)">
+    <rect x="44" y="138" width="146" height="132" rx="22" fill="url(#s02-card)" stroke="#e5e5ea"/>
+    <circle cx="117" cy="182" r="22" fill="#007aff" fill-opacity="0.1"/>
+    <text x="117" y="188" fill="#007aff" font-size="16" font-weight="800" text-anchor="middle">5V</text>
+    <text x="117" y="232" fill="#1d1d1f" font-size="14" font-weight="700" text-anchor="middle">Power Rail</text>
+    <text x="117" y="250" fill="#86868b" font-size="11" text-anchor="middle">전압 공급</text>
+  </g>
+  <g filter="url(#s02-sh)">
+    <rect x="247" y="138" width="146" height="132" rx="22" fill="url(#s02-card)" stroke="#e5e5ea"/>
+    <rect x="282" y="170" width="76" height="24" rx="12" fill="#e5e5ea"/>
+    <rect x="295" y="170" width="8" height="24" fill="#ff3b30"/>
+    <rect x="310" y="170" width="8" height="24" fill="#ff3b30"/>
+    <rect x="325" y="170" width="8" height="24" fill="#a2845e"/>
+    <text x="320" y="232" fill="#1d1d1f" font-size="14" font-weight="700" text-anchor="middle">220 Ω</text>
+    <text x="320" y="250" fill="#86868b" font-size="11" text-anchor="middle">전류 제한</text>
+  </g>
+  <g filter="url(#s02-sh)">
+    <rect x="450" y="138" width="146" height="132" rx="22" fill="url(#s02-card)" stroke="#e5e5ea"/>
+    <circle cx="523" cy="182" r="28" fill="#34c759" fill-opacity="0.22" class="m-pulse"/>
+    <circle cx="523" cy="182" r="14" fill="#34c759"/>
+    <text x="523" y="232" fill="#1d1d1f" font-size="14" font-weight="700" text-anchor="middle">13.6 mA</text>
+    <text x="523" y="250" fill="#86868b" font-size="11" text-anchor="middle">LED 안전 점등</text>
+  </g>
+  <text x="320" y="324" fill="#86868b" font-size="12" font-weight="600" text-anchor="middle">P = 0.041 W · 1/4W 정격의 16% (50% 디레이팅 통과)</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">극도로 절제된 #F5F5F7 라이트 실버 톤, 얇은 티타늄 라인과 단 하나의 청량한 블루 광점</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Apple Silicon / Cupertino 하드웨어 페이지</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="02" onclick="togglePick('02', 'Apple Keynote White Minimal')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="03" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#03</span>
+            <h2 class="card-title">Kurzgesagt Vibrant Flat</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.1 (초·중등 직관)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#0f172a;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Kurzgesagt Vibrant Flat motion">
+  <defs>
+    <linearGradient id="s03-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131b3a"/>
+      <stop offset="100%" stop-color="#0b1026"/>
+    </linearGradient>
+    <linearGradient id="s03-pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#s03-bg)"/>
+  <!-- Ambient stars -->
+  <circle cx="80" cy="54" r="3" fill="#38bdf8" opacity="0.5"/>
+  <circle cx="568" cy="64" r="4" fill="#fbbf24" opacity="0.5"/>
+  <circle cx="490" cy="306" r="2.5" fill="#f472b6" opacity="0.6"/>
+  <!-- Bold rounded circuit track -->
+  <rect x="92" y="96" width="456" height="176" rx="44" fill="none" stroke="#1e294f" stroke-width="18"/>
+  <rect x="92" y="96" width="456" height="176" rx="44" fill="none" stroke="url(#s03-pipe)" stroke-width="8" stroke-linecap="round" stroke-dasharray="22 30" class="m-flow-fast"/>
+  <!-- Friendly stylized Battery -->
+  <rect x="44" y="130" width="96" height="108" rx="24" fill="#0ea5e9"/>
+  <rect x="44" y="130" width="48" height="108" rx="24" fill="#38bdf8" opacity="0.45"/>
+  <rect x="74" y="116" width="36" height="16" rx="7" fill="#fbbf24"/>
+  <text x="92" y="180" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle">5V</text>
+  <text x="92" y="206" fill="#e0f2fe" font-size="11.5" font-weight="800" text-anchor="middle">에너지 펌프</text>
+  <!-- Cute Striped Resistor + Floating Heat Bubbles -->
+  <rect x="234" y="64" width="172" height="64" rx="32" fill="#fb923c"/>
+  <rect x="272" y="64" width="14" height="64" fill="#ef4444"/>
+  <rect x="302" y="64" width="14" height="64" fill="#ef4444"/>
+  <rect x="332" y="64" width="14" height="64" fill="#92400e"/>
+  <rect x="368" y="64" width="12" height="64" fill="#fde047"/>
+  <circle cx="295" cy="46" r="6" fill="#fb7185" class="m-bob"/>
+  <circle cx="322" cy="36" r="8" fill="#fbbf24" class="m-bob"/>
+  <circle cx="350" cy="48" r="5" fill="#fb7185" class="m-bob"/>
+  <!-- Vibrant LED Sun -->
+  <circle cx="548" cy="184" r="58" fill="#34d399" opacity="0.24" class="m-pulse"/>
+  <circle cx="548" cy="184" r="38" fill="#10b981"/>
+  <circle cx="536" cy="172" r="10" fill="#a7f3d0" opacity="0.8"/>
+  <text x="548" y="190" fill="#ffffff" font-size="15" font-weight="900" text-anchor="middle">LED</text>
+  <!-- Center Tag -->
+  <rect x="206" y="176" width="228" height="44" rx="22" fill="#1e294f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="320" y="203" fill="#e0f2fe" font-size="13.5" font-weight="800" text-anchor="middle">⚡ 13.6 mA 부드럽게 순환!</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">딥 네이비 배경 + 선명한 코랄·민트·골드 플랫 일러스트 + 생동감 넘치는 입자 모션</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Kurzgesagt – In a Nutshell 과학 애니메이션</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="03" onclick="togglePick('03', 'Kurzgesagt Vibrant Flat')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="04" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#04</span>
+            <h2 class="card-title">3Blue1Brown Math Elegance</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.2 (고등·대학 수식)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#08090c;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="3Blue1Brown style motion">
+  <rect width="640" height="360" fill="#08090c"/>
+  <!-- Subtle Manim coordinate axes -->
+  <line x1="48" y1="286" x2="592" y2="286" stroke="#27272a" stroke-width="1.2"/>
+  <line x1="88" y1="54" x2="88" y2="308" stroke="#27272a" stroke-width="1.2"/>
+  <!-- Manim glowing equation headline -->
+  <text x="320" y="64" fill="#58c4dd" font-size="28" font-weight="700" font-family="Georgia, serif" text-anchor="middle">
+    I = <tspan fill="#fc6255">V</tspan> / <tspan fill="#f0ac5f">R</tspan> = <tspan fill="#83c167">13.6 mA</tspan>
+  </text>
+  <!-- Smooth Potential Drop Curve (V vs Path) -->
+  <path d="M88 122 L240 122 C280 122 300 206 340 206 L460 206 C490 206 505 286 540 286" fill="none" stroke="#58c4dd" stroke-width="3.5"/>
+  <path d="M88 122 L240 122 C280 122 300 206 340 206 L460 206 C490 206 505 286 540 286" fill="none" stroke="#ffff00" stroke-width="5" stroke-dasharray="10 62" stroke-linecap="round" class="m-flow-fast"/>
+  <!-- Dashed reference lines -->
+  <line x1="88" y1="122" x2="560" y2="122" stroke="#fc6255" stroke-dasharray="4 6" opacity="0.5"/>
+  <line x1="88" y1="206" x2="560" y2="206" stroke="#83c167" stroke-dasharray="4 6" opacity="0.5"/>
+  <text x="74" y="127" fill="#fc6255" font-size="13" font-family="Georgia, serif" text-anchor="end">5.0V</text>
+  <text x="74" y="211" fill="#83c167" font-size="13" font-family="Georgia, serif" text-anchor="end">2.0V</text>
+  <text x="74" y="290" fill="#a1a1aa" font-size="13" font-family="Georgia, serif" text-anchor="end">0.0V</text>
+  <!-- Clean calligraphic annotations -->
+  <text x="295" y="156" fill="#f0ac5f" font-size="13" font-weight="700">ΔV_R = −3.0V (220Ω)</text>
+  <text x="488" y="242" fill="#83c167" font-size="13" font-weight="700" text-anchor="middle">ΔV_LED = −2.0V</text>
+  <text x="320" y="330" fill="#a1a1aa" font-size="12.5" text-anchor="middle">KVL 에너지 보존: +5.0V − 3.0V − 2.0V = 0</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">칠흑 배경 위 황금·시안 세필 벡터와 실시간 수식 변환 — 원리가 머리에 각인되는 몰입감</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: 3Blue1Brown (Manim) 수식·기하 모션</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="04" onclick="togglePick('04', '3Blue1Brown Math Elegance')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="05" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#05</span>
+            <h2 class="card-title">Linear / Vercel Dark Glow UI</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.2 · Lv.3 (SW 개발자 친화)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#09090b;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Linear Dark Glow UI motion">
+  <defs>
+    <radialGradient id="s05-spot" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s05-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#09090b"/>
+  <rect width="640" height="360" fill="url(#s05-spot)"/>
+  <!-- Precision circuit bus -->
+  <path d="M168 180 H472" stroke="#27272a" stroke-width="2"/>
+  <path d="M168 180 H472" stroke="url(#s05-beam)" stroke-width="3.5" stroke-dasharray="90 120" stroke-linecap="round" class="m-flow-fast"/>
+  <!-- Node 1 -->
+  <rect x="38" y="128" width="136" height="104" rx="14" fill="#111114" stroke="#27272a" stroke-width="1.2"/>
+  <text x="56" y="156" fill="#71717a" font-size="10.5" font-weight="700">SOURCE</text>
+  <text x="56" y="186" fill="#fafafa" font-size="22" font-weight="800">5.0 V</text>
+  <text x="56" y="212" fill="#38bdf8" font-size="11" font-weight="600">VDD Rail · Active</text>
+  <!-- Node 2 -->
+  <rect x="252" y="128" width="136" height="104" rx="14" fill="#111114" stroke="#3f3f46" stroke-width="1.4"/>
+  <text x="270" y="156" fill="#71717a" font-size="10.5" font-weight="700">LIMITER</text>
+  <text x="270" y="186" fill="#fbbf24" font-size="22" font-weight="800">220 Ω</text>
+  <text x="270" y="212" fill="#a1a1aa" font-size="11" font-weight="600">P = 41mW (16%)</text>
+  <!-- Node 3 -->
+  <rect x="466" y="128" width="136" height="104" rx="14" fill="#111114" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="578" cy="152" r="6" fill="#10b981" class="m-pulse"/>
+  <text x="484" y="156" fill="#71717a" font-size="10.5" font-weight="700">LOAD · LED</text>
+  <text x="484" y="186" fill="#34d399" font-size="21" font-weight="800">13.6 mA</text>
+  <text x="484" y="212" fill="#a1a1aa" font-size="11" font-weight="600">Vf = 2.0V · Normal</text>
+  <!-- Bottom status chip -->
+  <rect x="190" y="278" width="260" height="32" rx="16" fill="#18181b" stroke="#27272a"/>
+  <text x="320" y="298" fill="#d4d4d8" font-size="11.5" font-weight="600" text-anchor="middle">DERATING CHECK · PASS (≤ 50%)</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">극도로 세련된 #09090B 다크 UI, 1px 그라디언트 보더와 레이저 광선 트레이스 펄스</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Linear · Vercel · Stripe 개발자 랜딩 다이어그램</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="05" onclick="togglePick('05', 'Linear / Vercel Dark Glow UI')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="06" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#06</span>
+            <h2 class="card-title">Swiss Bauhaus Editorial</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">핵심 개념 포스터 · 요약</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#f7f4ec;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Swiss Bauhaus motion">
+  <rect width="640" height="360" fill="#f7f4ec"/>
+  <!-- Swiss grid hairlines -->
+  <line x1="36" y1="68" x2="604" y2="68" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="36" y1="296" x2="604" y2="296" stroke="#1a1a1a" stroke-width="1.2"/>
+  <text x="36" y="52" fill="#1a1a1a" font-size="22" font-weight="900" letter-spacing="-0.5">01 / OHM'S LAW</text>
+  <text x="604" y="52" fill="#e11d48" font-size="13" font-weight="800" text-anchor="end">V = I · R</text>
+  <!-- Geometric blocks -->
+  <rect x="44" y="102" width="132" height="156" fill="#1d4ed8"/>
+  <text x="60" y="142" fill="#ffffff" font-size="36" font-weight="900">5V</text>
+  <text x="60" y="238" fill="#dbeafe" font-size="12" font-weight="700">VOLTAGE</text>
+  <!-- Animated bold kinetic bar -->
+  <line x1="176" y1="180" x2="464" y2="180" stroke="#1a1a1a" stroke-width="12"/>
+  <line x1="176" y1="180" x2="464" y2="180" stroke="#f7f4ec" stroke-width="5" stroke-dasharray="18 22" class="m-flow-fast"/>
+  <!-- Center vermilion resistor circle/square -->
+  <rect x="266" y="126" width="108" height="108" fill="#e11d48"/>
+  <text x="320" y="186" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle">220Ω</text>
+  <!-- Right LED Bauhaus circle -->
+  <circle cx="530" cy="180" r="64" fill="#f59e0b" class="m-pulse"/>
+  <circle cx="530" cy="180" r="34" fill="#1a1a1a"/>
+  <text x="530" y="185" fill="#f7f4ec" font-size="14" font-weight="900" text-anchor="middle">13.6mA</text>
+  <text x="36" y="328" fill="#1a1a1a" font-size="12.5" font-weight="700">FIG. 01 — VOLTAGE PRESSURE / RESISTANCE BOTTLENECK / CURRENT OUTPUT</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">따뜻한 크림 페이퍼, 강렬한 버밀리온 레드·코발트 블루 기하학 블록과 단단한 그리드</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: 스위스 국제 타이포그래피 · 디자인 매거진</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="06" onclick="togglePick('06', 'Swiss Bauhaus Editorial')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="07" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#07</span>
+            <h2 class="card-title">Engineering CAD Blueprint</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.2 · Lv.3 (회로·기계 도면)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#0a2a5e;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="CAD Blueprint motion">
+  <defs>
+    <pattern id="s07-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 L0 0 0 24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#0a2a5e"/>
+  <rect width="640" height="360" fill="url(#s07-grid)"/>
+  <rect x="18" y="18" width="604" height="324" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+  <!-- Schematic loop -->
+  <path d="M110 112 H530 V252 H110 Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2.5"/>
+  <path d="M110 112 H530 V252 H110 Z" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 18" class="m-flow-fast"/>
+  <!-- Battery symbol -->
+  <rect x="84" y="156" width="52" height="52" fill="#0a2a5e"/>
+  <line x1="90" y1="174" x2="130" y2="174" stroke="#ffffff" stroke-width="3.5"/>
+  <line x1="100" y1="190" x2="120" y2="190" stroke="#ffffff" stroke-width="2"/>
+  <text x="64" y="186" fill="#ffffff" font-size="13" font-family="monospace" font-weight="700" text-anchor="end">5.0V</text>
+  <!-- IEC Resistor box -->
+  <rect x="262" y="94" width="116" height="36" fill="#0a2a5e" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="320" y="117" fill="#ffffff" font-size="13" font-family="monospace" font-weight="700" text-anchor="middle">R1 220Ω 1%</text>
+  <!-- LED diode symbol -->
+  <polygon points="512,168 548,168 530,198" fill="#0a2a5e" stroke="#ffffff" stroke-width="2.5"/>
+  <line x1="512" y1="198" x2="548" y2="198" stroke="#ffffff" stroke-width="2.5"/>
+  <circle cx="530" cy="184" r="28" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="4 4" class="m-pulse"/>
+  <!-- Title block bottom right -->
+  <rect x="392" y="286" width="218" height="44" fill="#071e45" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+  <text x="404" y="304" fill="#7dd3fc" font-size="10.5" font-family="monospace" font-weight="700">DWG NO: EMB-01-OHM</text>
+  <text x="404" y="321" fill="#ffffff" font-size="11" font-family="monospace">I=13.6mA · P=41mW · TOL±1%</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">프러시안 블루 청사진 격자 위 정밀 치수선, 도면 기호, 그리고 흐르는 화이트 전류선</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: 건축·기계·전자 정밀 청사진 도면</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="07" onclick="togglePick('07', 'Engineering CAD Blueprint')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="08" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#08</span>
+            <h2 class="card-title">iPad Apple Pencil Sketch</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.1 · Lv.2 (친근한 노트 필기)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#fffdf7;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="iPad Sketch motion">
+  <defs>
+    <pattern id="s08-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.2" fill="#d6d3d1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#fffdf7"/>
+  <rect width="640" height="360" fill="url(#s08-dots)"/>
+  <!-- Highlighter swipe behind title -->
+  <rect x="42" y="34" width="290" height="24" rx="6" fill="#fef08a" opacity="0.85"/>
+  <text x="50" y="52" fill="#1c1917" font-size="18" font-weight="800">✏️ 핵심 공식: 전류 = 전압 ÷ 저항</text>
+  <!-- Hand-drawn rounded loop -->
+  <path d="M112 118 Q320 108 524 118 Q536 184 524 252 Q320 260 112 250 Q100 184 112 118 Z" fill="none" stroke="#292524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M112 118 Q320 108 524 118 Q536 184 524 252 Q320 260 112 250 Q100 184 112 118 Z" fill="none" stroke="#2563eb" stroke-width="6" stroke-opacity="0.32" stroke-dasharray="18 28" stroke-linecap="round" class="m-flow-fast"/>
+  <!-- Sketch battery -->
+  <rect x="74" y="152" width="70" height="66" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.6"/>
+  <text x="109" y="191" fill="#1e3a8a" font-size="18" font-weight="900" text-anchor="middle">5V</text>
+  <!-- Sketch zigzag resistor with pink highlighter -->
+  <rect x="254" y="92" width="132" height="44" rx="10" fill="#fed7aa" opacity="0.85"/>
+  <polyline points="264,114 278,98 294,130 310,98 326,130 342,98 358,130 374,114" fill="none" stroke="#9a3412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="82" fill="#c2410c" font-size="14" font-weight="800" text-anchor="middle">220Ω (브레이크!)</text>
+  <!-- Sketch LED -->
+  <circle cx="526" cy="184" r="38" fill="#bbf7d0" opacity="0.7" class="m-pulse"/>
+  <circle cx="526" cy="184" r="22" fill="#4ade80" stroke="#166534" stroke-width="2.6"/>
+  <text x="526" y="189" fill="#14532d" font-size="12" font-weight="900" text-anchor="middle">LED</text>
+  <!-- Sticky note callout -->
+  <rect x="206" y="282" width="248" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="330" y="309" fill="#065f46" font-size="13.5" font-weight="800" text-anchor="middle">💡 전류 I = (5-2)÷220 = 13.6mA</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">도트 그리드 노트 위 손그림 펜 선과 형광펜 하이라이트 — 1:1 과외 받는 듯한 직관적 친숙함</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: GoodNotes / 아이패드 필기 강의 스타일</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="08" onclick="togglePick('08', 'iPad Apple Pencil Sketch')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="09" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#09</span>
+            <h2 class="card-title">Clean 2.5D Isometric Vector</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.1 · Lv.2 · 시스템 구조도</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#eef6ff;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Isometric 2.5D Vector motion">
+  <rect width="640" height="360" fill="#eef6ff"/>
+  <!-- Isometric Base Platform -->
+  <polygon points="320,88 572,194 320,300 68,194" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <polygon points="68,194 320,300 320,316 68,210" fill="#dbeafe"/>
+  <polygon points="572,194 320,300 320,316 572,210" fill="#bfdbfe"/>
+  <!-- Isometric Copper Bus Path -->
+  <polyline points="196,194 320,142 444,194 320,246 196,194" fill="none" stroke="#93c5fd" stroke-width="8" stroke-linejoin="round"/>
+  <polyline points="196,194 320,142 444,194 320,246 196,194" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="12 18" class="m-flow-fast"/>
+  <!-- Isometric Blue Battery Tower (Left) -->
+  <polygon points="196,120 242,140 196,160 150,140" fill="#60a5fa"/>
+  <polygon points="150,140 196,160 196,210 150,190" fill="#2563eb"/>
+  <polygon points="242,140 196,160 196,210 242,190" fill="#1d4ed8"/>
+  <text x="196" y="108" fill="#1d4ed8" font-size="13" font-weight="800" text-anchor="middle">5.0V 전원</text>
+  <!-- Isometric Amber Resistor Block (Top Center) -->
+  <polygon points="320,104 364,122 320,140 276,122" fill="#fcd34d"/>
+  <polygon points="276,122 320,140 320,164 276,146" fill="#f59e0b"/>
+  <polygon points="364,122 320,140 320,164 364,146" fill="#d97706"/>
+  <text x="320" y="92" fill="#b45309" font-size="13" font-weight="800" text-anchor="middle">220Ω 저항</text>
+  <!-- Isometric Green LED Pillar (Right) -->
+  <circle cx="444" cy="156" r="44" fill="#34d399" opacity="0.28" class="m-pulse"/>
+  <polygon points="444,132 484,150 444,168 404,150" fill="#6ee7b7"/>
+  <polygon points="404,150 444,168 444,210 404,192" fill="#10b981"/>
+  <polygon points="484,150 444,168 444,210 484,192" fill="#059669"/>
+  <text x="444" y="114" fill="#047857" font-size="13" font-weight="800" text-anchor="middle">LED 13.6mA</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">파스텔 아이스블루 위 30° 각도의 깔끔한 플랫 아이소메트릭 블록과 입체 신호 흐름</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Stripe · AWS 아키텍처 아이소메트릭 벡터</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="09" onclick="togglePick('09', 'Clean 2.5D Isometric Vector')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="10" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#10</span>
+            <h2 class="card-title">Apple Liquid Glassmorphism</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">모바일·현대적 대시보드 톤</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#eef2ff;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Liquid Glassmorphism motion">
+  <defs>
+    <linearGradient id="s10-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="50%" stop-color="#f3e8ff"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="s10-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.42"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#s10-bg)"/>
+  <circle cx="130" cy="110" r="90" fill="#60a5fa" opacity="0.25"/>
+  <circle cx="510" cy="240" r="100" fill="#34d399" opacity="0.28"/>
+  <circle cx="330" cy="180" r="85" fill="#c084fc" opacity="0.22"/>
+  <!-- Glass Bus -->
+  <line x1="120" y1="180" x2="520" y2="180" stroke="#ffffff" stroke-width="10" stroke-opacity="0.65" stroke-linecap="round"/>
+  <line x1="120" y1="180" x2="520" y2="180" stroke="#6366f1" stroke-width="4" stroke-dasharray="14 28" stroke-linecap="round" class="m-flow-fast"/>
+  <!-- 3 Frosted Glass Cards -->
+  <rect x="44" y="114" width="144" height="132" rx="26" fill="url(#s10-glass)" stroke="#ffffff" stroke-width="2"/>
+  <text x="116" y="172" fill="#3730a3" font-size="26" font-weight="900" text-anchor="middle">5.0V</text>
+  <text x="116" y="206" fill="#4338ca" font-size="12" font-weight="700" text-anchor="middle">전원 압력</text>
+
+  <rect x="248" y="114" width="144" height="132" rx="26" fill="url(#s10-glass)" stroke="#ffffff" stroke-width="2"/>
+  <text x="320" y="172" fill="#9a3412" font-size="25" font-weight="900" text-anchor="middle">220Ω</text>
+  <text x="320" y="206" fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle">저항 제어</text>
+
+  <rect x="452" y="114" width="144" height="132" rx="26" fill="url(#s10-glass)" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="524" cy="162" r="24" fill="#10b981" opacity="0.28" class="m-pulse"/>
+  <text x="524" y="172" fill="#065f46" font-size="22" font-weight="900" text-anchor="middle">13.6mA</text>
+  <text x="524" y="206" fill="#047857" font-size="12" font-weight="700" text-anchor="middle">LED 점등</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">부드러운 파스텔 오로라 배경 위 프로스트 유리 카드와 은은하게 빛나는 오브 펄스</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: macOS / visionOS 반투명 리퀴드 글래스</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="10" onclick="togglePick('10', 'Apple Liquid Glassmorphism')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="11" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#11</span>
+            <h2 class="card-title">Keysight Phosphor Oscilloscope</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.2 · Lv.3 (신호·파형 디버깅)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#04110b;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Phosphor Oscilloscope motion">
+  <defs>
+    <pattern id="s11-gr" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="rgba(52,211,153,0.16)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#04110b"/>
+  <rect x="24" y="44" width="592" height="256" fill="url(#s11-gr)" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="28" y="30" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">CH1: 5.00V/div   CH2: 13.6mA   TRIG: AUTO · RUNNING</text>
+  <!-- CH1 steady 5V line -->
+  <line x1="24" y1="108" x2="616" y2="108" stroke="#fbbf24" stroke-width="2.6"/>
+  <text x="40" y="98" fill="#fbbf24" font-size="11" font-family="monospace" font-weight="700">CH1 VDD = +5.00V</text>
+  <!-- CH2 live traveling current pulse wave -->
+  <path d="M24 228 L120 228 L130 156 L260 156 L270 228 L380 228 L390 156 L520 156 L530 228 L616 228" fill="none" stroke="#10b981" stroke-width="3.2"/>
+  <path d="M24 228 L120 228 L130 156 L260 156 L270 228 L380 228 L390 156 L520 156 L530 228 L616 228" fill="none" stroke="#a7f3d0" stroke-width="5" stroke-dasharray="16 54" stroke-linecap="round" class="m-flow-fast"/>
+  <text x="40" y="148" fill="#34d399" font-size="11" font-family="monospace" font-weight="700">CH2 I_LED = 13.6mA (PWM / ON)</text>
+  <!-- Bottom measurement bar -->
+  <rect x="24" y="312" width="184" height="30" rx="6" fill="#06281c" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="116" y="331" fill="#6ee7b7" font-size="11.5" font-family="monospace" font-weight="700" text-anchor="middle">V_R: 3.00 V</text>
+  <rect x="228" y="312" width="184" height="30" rx="6" fill="#06281c" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="320" y="331" fill="#6ee7b7" font-size="11.5" font-family="monospace" font-weight="700" text-anchor="middle">I_RMS: 13.6 mA</text>
+  <rect x="432" y="312" width="184" height="30" rx="6" fill="#06281c" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="524" y="331" fill="#6ee7b7" font-size="11.5" font-family="monospace" font-weight="700" text-anchor="middle">P_R: 40.9 mW</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">실제 계측기 CRT 형광 그린/시안 파형과 트리거 커서 — 임베디드 현업 감성 극대화</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: 현업 계측기 · 오실로스코프 계측 화면</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="11" onclick="togglePick('11', 'Keysight Phosphor Oscilloscope')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="12" data-group="editorial">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#12</span>
+            <h2 class="card-title">Japanese Technical Book Ink</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-editorial">에디토리얼·벡터</span>
+            <span class="fit-pill">Lv.1 · Lv.2 · Lv.3 (체계적 단계 학습)</span>
+          </div>
+        </div>
+        <div class="stage-box" style="background:#ffffff;">
+<svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Japanese Technical Textbook style motion">
+  <rect width="640" height="360" fill="#ffffff"/>
+  <rect x="20" y="20" width="600" height="320" rx="12" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <!-- 4 clean step cards connected by ink arrows -->
+  <line x1="158" y1="176" x2="482" y2="176" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="158" y1="176" x2="482" y2="176" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="10 22" class="m-flow-fast"/>
+  <!-- Step 1 -->
+  <rect x="44" y="106" width="122" height="140" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <circle cx="66" cy="128" r="12" fill="#0d9488"/><text x="66" y="132" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">1</text>
+  <text x="105" y="176" fill="#134e4a" font-size="22" font-weight="900" text-anchor="middle">5.0V</text>
+  <text x="105" y="218" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">전압(밀기)</text>
+  <!-- Step 2 -->
+  <rect x="190" y="106" width="122" height="140" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="212" cy="128" r="12" fill="#ea580c"/><text x="212" y="132" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">2</text>
+  <text x="251" y="176" fill="#9a3412" font-size="22" font-weight="900" text-anchor="middle">220Ω</text>
+  <text x="251" y="218" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">저항(조절)</text>
+  <!-- Step 3 -->
+  <rect x="336" y="106" width="122" height="140" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <circle cx="358" cy="128" r="12" fill="#0d9488"/><text x="358" y="132" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">3</text>
+  <text x="397" y="176" fill="#0f766e" font-size="19" font-weight="900" text-anchor="middle">13.6mA</text>
+  <text x="397" y="218" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">전류(흐름)</text>
+  <!-- Step 4 -->
+  <rect x="482" y="106" width="114" height="140" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="504" cy="128" r="12" fill="#1e293b"/><text x="504" y="132" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">4</text>
+  <circle cx="539" cy="170" r="22" fill="#0d9488" opacity="0.22" class="m-pulse"/>
+  <circle cx="539" cy="170" r="11" fill="#0d9488"/>
+  <text x="539" y="218" fill="#1e293b" font-size="12" font-weight="800" text-anchor="middle">LED 점등</text>
+  <text x="320" y="302" fill="#475569" font-size="12.5" font-weight="700" text-anchor="middle">그림으로 이해하는 4단계 전기 흐름 · 발열 P = 41mW (안전)</text>
+</svg>
+</div>
+        <div class="card-foot">
+          <p class="card-tagline">순백 지면, 정갈한 차콜 잉크 선화와 2색(틸+테라코타) 포인트 + ①→②→③→④ 단계별 펄스</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: 일본 '그림으로 배우는' 기술서적 · 2도 인쇄</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="12" onclick="togglePick('12', 'Japanese Technical Book Ink')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="13" data-group="hybrid">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#13</span>
+            <h2 class="card-title">Nano Banana Kurzgesagt + Motion</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-hybrid">나노바나나+모션 합성</span>
+            <span class="fit-pill">Lv.1 (초·중등 최고 몰입)</span>
+          </div>
+        </div>
+        
+<div class="stage-box hybrid-stage">
+  <img src="../assets/study/motion-samples/s13_kurzgesagt_flat.jpg" alt="Nano Banana Kurzgesagt + Motion" loading="lazy">
+  <svg class="hybrid-motion-svg" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M124 180 H508 Q514 180 514 186 V278 Q514 298 494 298 H144 Q124 298 124 278 Z" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="12 36" stroke-linecap="round" opacity="0.92" class="m-flow-fast"/><circle cx="504" cy="128" r="34" fill="#4ade80" opacity="0.22" class="m-pulse"/>
+  </svg>
+  <span class="h-pin is-cyan" style="left:19%; top:20%;">🔋 전압 5.0V</span><span class="h-pin is-amber" style="left:50%; top:34%;">🚧 저항 220Ω</span><span class="h-pin is-green" style="left:79%; top:14%;">💡 LED 13.6mA</span>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">Nano Banana 3가 그린 고퀄 플랫 벡터 아트워크 위에 실제 회로 경로를 따라 흐르는 전류 펄스와 한글 콜아웃 합성</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 플랫 일러스트 + 라이브 모션 레이어</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="13" onclick="togglePick('13', 'Nano Banana Kurzgesagt + Motion')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="14" data-group="hybrid">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#14</span>
+            <h2 class="card-title">Nano Banana Apple White + Motion</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-hybrid">나노바나나+모션 합성</span>
+            <span class="fit-pill">Lv.1 · Lv.2 · Lv.3 (만능 프리미엄)</span>
+          </div>
+        </div>
+        
+<div class="stage-box hybrid-stage">
+  <img src="../assets/study/motion-samples/s14_apple_white_studio.jpg" alt="Nano Banana Apple White + Motion" loading="lazy">
+  <svg class="hybrid-motion-svg" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="16" y1="181" x2="624" y2="181" stroke="#007aff" stroke-width="3.5" stroke-dasharray="16 58" stroke-linecap="round" opacity="0.82" class="m-flow-fast"/><circle cx="516" cy="148" r="36" fill="#22c55e" opacity="0.22" class="m-pulse"/>
+  </svg>
+  <span class="h-pin is-light-blue" style="left:22%; top:26%;">5.0V Power</span><span class="h-pin is-light-amber" style="left:54%; top:26%;">220Ω Precision</span><span class="h-pin is-light-green" style="left:81%; top:18%;">13.6mA LED</span>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">애플 공식 제품 페이지 같은 순백 스튜디오 렌더 위에 구리 레일을 타고 흐르는 미니멀 광점과 얇은 한글 핀 결합</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 화이트 스튜디오 + 미니멀 모션 레이어</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="14" onclick="togglePick('14', 'Nano Banana Apple White + Motion')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="15" data-group="hybrid">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#15</span>
+            <h2 class="card-title">Nano Banana Pastel Clay 3D + Motion</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-hybrid">나노바나나+모션 합성</span>
+            <span class="fit-pill">Lv.1 (초·중등 친근함 1위)</span>
+          </div>
+        </div>
+        
+<div class="stage-box hybrid-stage">
+  <img src="../assets/study/motion-samples/s15_pastel_clay_3d.jpg" alt="Nano Banana Pastel Clay 3D + Motion" loading="lazy">
+  <svg class="hybrid-motion-svg" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M180 264 C236 264 268 206 324 206 C384 206 424 266 472 266 C488 266 492 252 492 238" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-dasharray="8 28" stroke-linecap="round" opacity="0.92" class="m-flow-fast"/><circle cx="490" cy="142" r="46" fill="#4ade80" opacity="0.18" class="m-pulse"/>
+  </svg>
+  <span class="h-pin is-light-blue" style="left:24%; top:14%;">💧 수압 5.0V</span><span class="h-pin is-light-amber" style="left:51%; top:38%;">🤏 좁은 병목 220Ω</span><span class="h-pin is-light-green" style="left:77%; top:14%;">✨ 밝은 LED</span>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">듀오링고·픽사 감성의 말랑한 파스텔 클레이 3D 아트워크 튜브 곡선을 따라 흐르는 물방울 펄스 오버레이</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 소프트 클레이 3D + 버블 모션</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="15" onclick="togglePick('15', 'Nano Banana Pastel Clay 3D + Motion')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="16" data-group="hybrid">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#16</span>
+            <h2 class="card-title">Nano Banana Isometric Art + Motion</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-hybrid">나노바나나+모션 합성</span>
+            <span class="fit-pill">Lv.2 · Lv.3 (깔끔한 아키텍처)</span>
+          </div>
+        </div>
+        
+<div class="stage-box hybrid-stage">
+  <img src="../assets/study/motion-samples/s16_isometric_infographic.jpg" alt="Nano Banana Isometric Art + Motion" loading="lazy">
+  <svg class="hybrid-motion-svg" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="212,188 320,248 430,188" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.9" class="m-flow-fast"/><polyline points="244,146 320,104 416,158" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-dasharray="10 26" stroke-linecap="round" opacity="0.85" class="m-flow-fast"/><circle cx="442" cy="108" r="32" fill="#22c55e" opacity="0.24" class="m-pulse"/>
+  </svg>
+  <span class="h-pin is-light-blue" style="left:29%; top:28%;">⚡ 5.0V Rail</span><span class="h-pin is-light-amber" style="left:50%; top:14%;">🔥 220Ω · 41mW</span><span class="h-pin is-light-green" style="left:76%; top:16%;">✅ 13.6mA ON</span>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">정교한 아이소메트릭 3D 인포그래픽의 은색 버스 레일 경로를 그대로 따라 흐르는 정밀 시그널 펄스 합성</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 아이소메트릭 인포그래픽 + 펄스</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="16" onclick="togglePick('16', 'Nano Banana Isometric Art + Motion')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="17" data-group="cinema">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#17</span>
+            <h2 class="card-title">Cinema AI — 물탱크·물레방아 물리</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-cinema">Omni 1.2 시네마 영상</span>
+            <span class="fit-pill">Lv.1 (최고 시각적 임팩트)</span>
+          </div>
+        </div>
+        
+<div class="stage-box video-stage">
+  <video class="sample-vid" src="../assets/study/embedded-01/lv1_water_analogy.mp4" poster="../assets/study/embedded-01/lv1_water_analogy.jpg" loop muted playsinline preload="metadata" controls></video>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">실제 물보라·기포·황동 물레방아 회전·LED 발광을 720p 시네마 영상으로 자동 루프 재생</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 → Omni 1.2 Flash 720p 영상</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="17" onclick="togglePick('17', 'Cinema AI — 물탱크·물레방아 물리')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="18" data-group="cinema">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#18</span>
+            <h2 class="card-title">Cinema AI — 저항 원자 격자 절개</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-cinema">Omni 1.2 시네마 영상</span>
+            <span class="fit-pill">Lv.1 · Lv.2 (미시 물리 시각화)</span>
+          </div>
+        </div>
+        
+<div class="stage-box video-stage">
+  <video class="sample-vid" src="../assets/study/embedded-01/lv1_resistor_heat.mp4" poster="../assets/study/embedded-01/lv1_resistor_heat.jpg" loop muted playsinline preload="metadata" controls></video>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">세라믹 저항 절개 단면 속 전자 충돌·스파크·적외선 열파 상승을 다큐멘터리급 매크로 영상으로 구현</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 → Omni 1.2 Flash 720p 영상</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="18" onclick="togglePick('18', 'Cinema AI — 저항 원자 격자 절개')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="19" data-group="cinema">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#19</span>
+            <h2 class="card-title">Cinema AI — PCB 전압 분배·풀업</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-cinema">Omni 1.2 시네마 영상</span>
+            <span class="fit-pill">Lv.2 (실제 보드 감각)</span>
+          </div>
+        </div>
+        
+<div class="stage-box video-stage">
+  <video class="sample-vid" src="../assets/study/embedded-01/lv2_divider_pullup.mp4" poster="../assets/study/embedded-01/lv2_divider_pullup.jpg" loop muted playsinline preload="metadata" controls></video>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">다크 네이비 평가 보드 위에서 12V→3.3V 강압 펄스와 택트 스위치 풀업 동작을 시네마틱하게 연출</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 → Omni 1.2 Flash 720p 영상</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="19" onclick="togglePick('19', 'Cinema AI — PCB 전압 분배·풀업')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sample-card" data-num="20" data-group="cinema">
+        <div class="card-head">
+          <div class="card-title-row">
+            <span class="num-badge">#20</span>
+            <h2 class="card-title">Cinema AI — 4층 PCB Kelvin 션트</h2>
+          </div>
+          <div class="card-badges">
+            <span class="group-pill is-cinema">Omni 1.2 시네마 영상</span>
+            <span class="fit-pill">Lv.3 (현업 하드웨어 실물감)</span>
+          </div>
+        </div>
+        
+<div class="stage-box video-stage">
+  <video class="sample-vid" src="../assets/study/embedded-01/lv3_pcb_shunt_macro.mp4" poster="../assets/study/embedded-01/lv3_pcb_shunt_macro.jpg" loop muted playsinline preload="metadata" controls></video>
+</div>
+
+        <div class="card-foot">
+          <p class="card-tagline">0201~2512 SMD 실물 스케일과 ENIG 골드 패드·Kelvin 보라색 차동 펄스를 초접사 매크로 영상으로 구현</p>
+          <div class="card-meta-row">
+            <span class="ref-text">레퍼런스: Nano Banana 3 → Omni 1.2 Flash 720p 영상</span>
+            <div class="card-actions">
+              <button type="button" class="btn-pick" data-pick-btn="20" onclick="togglePick('20', 'Cinema AI — 4층 PCB Kelvin 션트')">☆ 이 스타일 선택</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="pick-tray" id="pick-tray" hidden>
+    <span id="pick-summary">선택한 스타일: 없음</span>
+    <button type="button" class="pick-copy-btn" onclick="copyPicks()">📋 선택 번호 복사</button>
+    <button type="button" class="pick-clear-btn" onclick="clearPicks()">초기화</button>
+  </div>
+
+  <script>
+    const picks = new Map();
+    let globalPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function filterGroup(group, btn) {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('is-active', b === btn));
+      document.querySelectorAll('.sample-card').forEach(card => {
+        const show = group === 'all' || card.dataset.group === group;
+        card.hidden = !show;
+        if (!show) card.querySelectorAll('video').forEach(v => v.pause());
+      });
+    }
+
+    function toggleCols() {
+      const grid = document.getElementById('gallery-grid');
+      const single = grid.classList.toggle('is-single');
+      document.getElementById('btn-cols').textContent = single ? '⊞ 2열 비교 보기' : '⊞ 1열 크게 보기';
+    }
+
+    function toggleGlobalMotion() {
+      globalPaused = !globalPaused;
+      document.body.classList.toggle('motion-paused', globalPaused);
+      document.getElementById('btn-pause').textContent = globalPaused ? '▶ 전체 모션 재생' : '⏸ 전체 모션 일시정지';
+      document.querySelectorAll('video.sample-vid').forEach(v => {
+        if (globalPaused) v.pause();
+        else v.play().catch(() => {});
+      });
+    }
+
+    function togglePick(num, name) {
+      const card = document.querySelector(`.sample-card[data-num="${num}"]`);
+      const btn = document.querySelector(`[data-pick-btn="${num}"]`);
+      if (picks.has(num)) {
+        picks.delete(num);
+        if (card) card.classList.remove('is-picked');
+        if (btn) btn.textContent = '☆ 이 스타일 선택';
+      } else {
+        picks.set(num, name);
+        if (card) card.classList.add('is-picked');
+        if (btn) btn.textContent = '★ 선택됨';
+      }
+      syncTray();
+    }
+
+    function syncTray() {
+      const tray = document.getElementById('pick-tray');
+      const sum = document.getElementById('pick-summary');
+      if (!picks.size) { tray.hidden = true; return; }
+      tray.hidden = false;
+      const list = [...picks.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, nm]) => `#${n} ${nm}`).join(' · ');
+      sum.textContent = `⭐ 선택한 스타일 (${picks.size}개): ${list}`;
+    }
+
+    function copyPicks() {
+      const text = [...picks.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, nm]) => `#${n} ${nm}`).join(', ');
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.pick-copy-btn');
+        btn.textContent = '✅ 복사됨!';
+        setTimeout(() => { btn.textContent = '📋 선택 번호 복사'; }, 1500);
+      });
+    }
+
+    function clearPicks() {
+      [...picks.keys()].forEach(n => togglePick(n, ''));
+    }
+
+    // Auto-play visible videos cleanly when not reduced-motion
+    if (globalPaused) {
+      document.body.classList.add('motion-paused');
+      document.getElementById('btn-pause').textContent = '▶ 전체 모션 재생';
+    }
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting && !globalPaused && !v.closest('.sample-card')?.hidden) {
+            v.play().catch(() => {});
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll('video.sample-vid').forEach(v => io.observe(v));
+    }
+  </script>
+</body>
+</html>
